@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -35,8 +35,15 @@ for m in re.finditer(r'classList\.add\(\s*(["\'])\1\s*\)', src):
 assert_('classList.add("")' not in src and "classList.add('')" not in src,
         "empty classList.add token")
 
+# no duplicate ids. getElementById returns the first match, so a second
+# element sharing an id silently hands one instrument's panel to another
+# and both appear to work until you watch them. v1.5.0 shipped two.
+_all_ids = re.findall(r'\bid="([^"]+)"', src)
+_dupes = sorted({i for i in _all_ids if _all_ids.count(i) > 1})
+assert_(not _dupes, "duplicate id(s): %s" % ", ".join(_dupes))
+
 # every in-page anchor must resolve to a real id
-ids = set(re.findall(r'\bid="([^"]+)"', src))
+ids = set(_all_ids)
 for href in re.findall(r'href="#([^"]+)"', src):
     assert_(href in ids or href == "top", "dangling anchor #%s" % href)
 
@@ -87,6 +94,35 @@ for phrase in ("What is not built", "listed in the runbooks",
     assert_(phrase.lower() not in low_early(src),
             "build-state disclosure removed by request: %s" % phrase)
 assert_("2,933" not in src, "stale test count still present")
+
+# ---- v1.5.0: enactment, consequence, metering ---------------------------
+for sec in ("enact", "consequence", "metering"):
+    assert_('id="%s"' % sec in src, "v1.5.0 section #%s missing" % sec)
+
+# the three findings these sections exist for must survive an edit
+assert_("cannot be adjudicated against a reservation" in src,
+        "the no-walltime finding is the point of the batch path")
+assert_("A wrong statement that balances is worse than no statement" in src,
+        "the label-refusal rationale is the point of the metering section")
+assert_("preemptible flag is not a waiver" in src.replace("&nbsp;", " "),
+        "the consent-vs-promise distinction is the point of the second pass")
+
+# vendor material on the site stays at the level of procedure, never raw
+# exporter internals — those read as leaked plumbing and date instantly
+for raw in ("DCGM_FI_DEV_", "GPU_ENERGY_CONSUMED", "GPU_POWER_USAGE",
+            "GPU_PACKAGE_POWER", "isvctl", "NGC_API_KEY", "ISV_CLIENT_SECRET",
+            "device-metrics-exporter", "srt-slurm", "MAX_SAMPLE_GAP_S"):
+    assert_(raw.lower() not in low_early(src),
+            "raw vendor/internal identifier on a public page: %s" % raw)
+
+# the published metering tolerance is the one vendor number worth quoting
+assert_("0.5%" in src and "0.1%" in src, "the metering tolerance figures are missing")
+
+# table.tb carries min-width:620px, so an unwrapped one drags the whole page
+# into horizontal scroll on a phone. Every one must sit inside a .tbwrap.
+assert_(src.count("<table class=\"tb\"") == src.count('class="tbwrap'),
+        "%d tb table(s) but %d tbwrap(s) — an unwrapped table overflows on mobile"
+        % (src.count("<table class=\"tb\""), src.count('class="tbwrap')))
 
 # every layer in the repository's module table must appear
 for mod in ("vyuha-infra", "vyuha-cluster", "vyuha-nvidia", "vyuha-tenancy",

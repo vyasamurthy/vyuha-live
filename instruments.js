@@ -493,4 +493,158 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   btn.addEventListener("click",run);
   onView($("lf"),run,.2);
 })();
+
+/* ============================================================
+   10 — BATCH ADMISSION (partition, reservation, walltime)
+   Four deterministic submissions. Figures are illustrative; the
+   checks and their order are the engine's.
+   ============================================================ */
+(function(){
+  var host=$("bqChk");if(!host)return;
+  var st=$("bqSt"),vd=$("bqVd"),why=$("bqWhy"),root=$("bq");
+  var F={gang:$("bqGang"),wt:$("bqWt"),part:$("bqPart"),acct:$("bqAcct")};
+  var S=[
+    {gang:"4 nodes × 8 · all measured",wt:"06:00:00",part:"gpu-a100 · UP · ceiling 24:00:00",acct:"prod",
+     c:[["partition state is <b>UP</b>","ok"],
+        ["walltime <b>06:00</b> within ceiling <b>24:00</b>","ok"],
+        ["account <b>prod</b> on the partition list","ok"],
+        ["gang of 32 placeable on 4 measured nodes","ok"],
+        ["ends 8h before reservation <b>maint-win</b> opens","ok"]],
+     v:"ADMISSIBLE",k:"pass",
+     w:"submittable · the engine emits the batch script; <span class=\"g\">slurmctld still runs the queue</span>"},
+    {gang:"4 nodes × 8 · all measured",wt:"48:00:00",part:"gpu-a100 · UP · ceiling 24:00:00",acct:"prod",
+     c:[["partition state is <b>UP</b>","ok"],
+        ["walltime <b>48:00</b> exceeds ceiling <b>24:00</b>","no"]],
+     v:"VIOLATION · rejected at submission",k:"viol",
+     w:"not queued, <span class=\"r\">rejected</span> · a partition ceiling is refused at submission rather than held"},
+    {gang:"2 nodes × 8 · all measured",wt:"none declared",part:"gpu-a100 · UP · ceiling 24:00:00",acct:"research",
+     c:[["partition state is <b>UP</b>","ok"],
+        ["account <b>research</b> on the partition list","ok"],
+        ["gang of 16 placeable on 2 measured nodes","ok"],
+        ["no walltime — <b>cannot be adjudicated against a reservation</b>","un"]],
+     v:"UNEVALUABLE",k:"unev",
+     w:"not fine, not infinite — <span class=\"w\">unknown</span> · the site cannot say whether its reservations will be honoured"},
+    {gang:"6 nodes × 8 · all measured",wt:"12:00:00",part:"gpu-h100 · DRAIN · ceiling 24:00:00",acct:"prod",
+     c:[["partition state is <b>DRAIN</b>","no"],
+        ["12 nodes report <b>free</b> and nothing new will start","no"]],
+     v:"VIOLATION · partition draining",k:"viol",
+     w:"the same trap as a draining node, <span class=\"r\">caught at partition level too</span> · free is not available"}
+  ];
+  var i=-1,t=[],run=false;
+  function clear(){t.forEach(clearTimeout);t=[];}
+  function go(){
+    if(run)return;run=true;clear();
+    i=(i+1)%S.length;var s=S[i];
+    F.gang.textContent=s.gang;F.wt.textContent=s.wt;
+    F.part.textContent=s.part;F.acct.textContent=s.acct;
+    st.textContent="adjudicating";
+    vd.textContent="—";vd.className="vd";why.innerHTML="evaluating submission…";
+    var h="";s.c.forEach(function(c){
+      h+='<div class="bq-r"><span>'+c[0]+'</span><span class="bq-t '+c[1]+'">'+
+         (c[1]==="ok"?"satisfied":c[1]==="no"?"refused":"unknown")+'</span></div>';});
+    host.innerHTML=h;
+    var rows=host.querySelectorAll(".bq-r");
+    rows.forEach(function(r,k){t.push(setTimeout(function(){r.classList.add("on");},
+      reduce?0:300+k*520));});
+    t.push(setTimeout(function(){
+      vd.textContent=s.v;vd.className="vd "+s.k;
+      why.innerHTML=s.w;st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},4200));
+    },reduce?0:300+rows.length*520+280));
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   11 — CONSEQUENCE: the second pass over an admitted schedule
+   ============================================================ */
+(function(){
+  var host=$("cqRows");if(!host)return;
+  var st=$("cqSt"),pre=$("cqPre"),why=$("cqWhy"),root=$("cq");
+  var S=[
+    {pre:'scheduler returned <span class="g">ADMITTED</span> · 3 placements · 1 eviction of a job declaring <b>preemptible</b>',
+     r:[["OBLIGATION","tenant floor <b>64</b> accelerators, penalty attached; after the eviction the tenant holds <b>58</b>","no","breach"],
+        ["ELECTRICAL","rack bus at <b>71%</b> of its boundary after the placement","ok","within"]],
+     w:"the job consented. <span class=\"r\">The tenant did not.</span>\nthe flag is in a pod spec and the floor is in a contract · remedy is commercial, so the operator decides"},
+    {pre:'scheduler returned <span class="g">ADMITTED</span> · 12 free devices found in rack R4',
+     r:[["OBLIGATION","no floor applies to this account","ok","none"],
+        ["ELECTRICAL","rack bus already at <b>94%</b> of its boundary; the placement adds <b>9%</b>","no","breach"]],
+     w:"the devices were found and <span class=\"r\">the breaker decides</span>\na placement is a claim on accelerators; an electrical boundary is a claim on the building"},
+    {pre:'scheduler returned <span class="g">ADMITTED</span> · 1 placement on an unprofiled workload',
+     r:[["OBLIGATION","obligation set could not be established for this account","un","not found"],
+        ["ELECTRICAL","workload never profiled — no draw to add to the bus","un","unknown"]],
+     w:"<span class=\"w\">not carryable</span> · no promise was <b>found</b> is not the same finding as no promise <b>exists</b>\nand only one of the two is safe to act on"}
+  ];
+  var i=-1,t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    i=(i+1)%S.length;var s=S[i];
+    pre.innerHTML=s.pre;st.textContent="second pass";why.innerHTML="carrying the schedule out…";
+    var h="";s.r.forEach(function(r){
+      h+='<div class="cq-r"><span class="cq-l">'+r[0]+'</span><span class="cq-b">'+r[1]+
+         '</span><span class="cq-v '+r[2]+'">'+r[3]+'</span></div>';});
+    host.innerHTML=h;
+    var rows=host.querySelectorAll(".cq-r");
+    rows.forEach(function(r,k){t.push(setTimeout(function(){r.classList.add("on");},
+      reduce?0:420+k*760));});
+    t.push(setTimeout(function(){
+      why.innerHTML=s.w;st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},4600));
+    },reduce?0:420+rows.length*760+300));
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   12 — ENERGY DERIVATION, three-valued
+   Watt-hour figures are illustrative. The refusals are the
+   engine's, and every one of them is tested.
+   ============================================================ */
+(function(){
+  var host=$("mtRows");if(!host)return;
+  var st=$("mtSt"),vd=$("mtVd"),why=$("mtWhy"),root=$("mt");
+  var S=[
+    {r:[["VISIBILITY","bare metal · per-device series readable","ok"],
+        ["WINDOW","<b>stated</b> · 300.0 s stamped by the harness","ok"],
+        ["SERIES","301 samples · widest gap <b>1.0 s</b> within ceiling","ok"],
+        ["DERIVATION","trapezoidal integration over the stated window","ok"]],
+     v:"PASS · energy derived",k:"pass",
+     w:"<span class=\"g\">obtainable</span> · derivation recorded alongside the figure, so the arithmetic is inspectable later"},
+    {r:[["VISIBILITY","bare metal · per-device series readable","ok"],
+        ["WINDOW","<b>stated</b> · 300.0 s stamped by the harness","ok"],
+        ["SERIES","287 samples · widest gap <b>4.1 s</b> exceeds the ceiling","no"]],
+     v:"UNEVALUABLE · hole in the series",k:"unev",
+     w:"the integral is <span class=\"w\">not attempted across the gap</span>\nthe ceiling comes from the vendors' own stated collection interval, not from a tuning pass"},
+    {r:[["VISIBILITY","<b>guest tenancy</b> · per-device series is bare-metal only","no"],
+        ["WINDOW","stated · 300.0 s","ok"],
+        ["SERIES","absent — nothing to configure, the series does not exist here","no"]],
+     v:"UNEVALUABLE · impossible, not missing",k:"unev",
+     w:"a property of <span class=\"w\">how the capacity was carved up</span>, not a gap in the pipeline\nthe pool is unmetered rather than metered at zero, and a watts-aware decision on it stays unevaluable while it is sold this way"},
+    {r:[["VISIBILITY","bare metal · accumulated counter readable","ok"],
+        ["READINGS","2 readings · second is <b>lower</b> than the first","no"],
+        ["DERIVATION","device reset or register wrap — two readings cannot tell them apart","no"]],
+     v:"UNEVALUABLE · counter went backwards",k:"unev",
+     w:"<span class=\"w\">refused rather than guessed</span> · either cause would produce a plausible number and only one of them would be true"}
+  ];
+  var i=-1,t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    i=(i+1)%S.length;var s=S[i];
+    st.textContent="deriving";vd.textContent="—";vd.className="vd";
+    why.innerHTML="reading the series…";
+    var h="";s.r.forEach(function(r){
+      h+='<div class="en-r"><span class="en-k">'+r[0]+'</span><span class="en-b">'+r[1]+
+         '</span><span class="en-t '+r[2]+'">'+(r[2]==="ok"?"ok":"refused")+'</span></div>';});
+    host.innerHTML=h;
+    var rows=host.querySelectorAll(".en-r");
+    rows.forEach(function(r,k){t.push(setTimeout(function(){r.classList.add("on");},
+      reduce?0:340+k*600));});
+    t.push(setTimeout(function(){
+      vd.textContent=s.v;vd.className="vd "+s.k;
+      why.innerHTML=s.w;st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},4400));
+    },reduce?0:340+rows.length*600+300));
+  }
+  onView(root,go,.2);
+})();
 })();

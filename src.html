@@ -394,6 +394,117 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
   html{scroll-behavior:auto}
 }
 @media(max-width:620px){.brand .bn{display:none}.nav-links{gap:14px;width:100%;margin-left:0}}
+
+/* ================= v1.5.0 additions ================= */
+.mono{font-family:"IBM Plex Mono",monospace}
+blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
+  font-family:"Newsreader",Georgia,serif;font-size:clamp(18px,2.1vw,23px);line-height:1.42;
+  color:var(--navy-deep);max-width:62ch;font-weight:300}
+.dark blockquote{color:var(--bone)}
+
+/* shared instrument chrome */
+.inst{margin-top:36px;border:1px solid var(--rule);border-top:3px solid var(--gold);background:var(--paper)}
+.inst.dk{border-color:var(--rule-dk);background:var(--navy-ink)}
+.inst-hd{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 16px;
+  border-bottom:1px solid var(--rule-soft);font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.05em;color:var(--gold-deep)}
+.inst.dk .inst-hd{border-color:var(--rule-dk);color:var(--gold-lt)}
+.inst-hd .st{margin-left:auto;color:var(--slate-lt)}
+.inst.dk .inst-hd .st{color:#8A93B4}
+.inst-ft{padding:13px 16px;border-top:1px solid var(--rule-soft);font-size:11.5px;
+  line-height:1.7;color:var(--slate);white-space:pre-wrap;min-height:3.2em}
+.inst.dk .inst-ft{border-color:var(--rule-dk);color:#9AA3C2}
+.inst-ft .w{color:var(--gold-deep)}.inst-ft .r{color:var(--crit)}.inst-ft .g{color:var(--ok)}
+.inst.dk .inst-ft .w{color:var(--gold-lt)}
+.inst.dk .inst-ft .r{color:var(--crit-lt)}
+.inst.dk .inst-ft .g{color:var(--ok-lt)}
+
+/* verdict strip, shared */
+.vd{padding:15px 16px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;
+  border-top:1px solid var(--rule-soft);color:var(--slate-lt);transition:color .4s,background .4s}
+.vd.pass{color:#1A6E4F;background:rgba(26,110,79,.07)}
+.vd.viol{color:var(--crit);background:rgba(192,57,43,.07)}
+.vd.unev{color:var(--gold-deep);background:rgba(240,144,24,.09)}
+.inst.dk .vd{border-color:var(--rule-dk)}
+.inst.dk .vd.pass{color:var(--ok-lt);background:rgba(91,209,174,.1)}
+.inst.dk .vd.viol{color:var(--crit-lt);background:rgba(255,122,104,.1)}
+.inst.dk .vd.unev{color:var(--gold-lt);background:rgba(247,185,72,.1)}
+
+/* batch admission */
+.bq-g{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:1px;background:var(--rule-soft)}
+.bq-g>*{background:var(--paper);padding:18px 16px 20px}
+.bq-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  color:var(--slate-lt);margin-bottom:13px}
+.bq-f{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;align-items:baseline}
+.bq-f dt{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;color:var(--slate-lt)}
+.bq-f dd{margin:0;font-size:12.5px;color:var(--navy-deep)}
+.bq-chk{display:flex;flex-direction:column;gap:0}
+.bq-r{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 0;
+  border-bottom:1px solid var(--rule-soft);font-size:12.5px;color:var(--slate);opacity:.3;transition:opacity .4s}
+.bq-r:last-child{border-bottom:0}
+.bq-r.on{opacity:1}
+.bq-r b{color:var(--navy-deep);font-weight:500}
+.bq-t{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;padding:3px 8px;
+  border:1px solid var(--rule);white-space:nowrap;color:var(--slate-lt)}
+.bq-t.ok{color:var(--ok);border-color:rgba(46,125,82,.4)}
+.bq-t.no{color:var(--crit);border-color:rgba(192,57,43,.4);background:rgba(192,57,43,.06)}
+.bq-t.un{color:var(--gold-deep);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
+
+/* consequence */
+.cq-pre{padding:14px 16px;border-bottom:1px solid var(--rule-soft);font-size:11.5px;
+  line-height:1.65;color:var(--slate);white-space:pre-wrap;min-height:2.8em}
+.cq-pre .g{color:var(--ok)}
+.cq-rows{padding:4px 16px 10px}
+.cq-r{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--rule-soft);opacity:.28;transition:opacity .45s}
+.cq-r:last-child{border-bottom:0}
+.cq-r.on{opacity:1}
+.cq-l{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.05em;color:var(--gold-deep)}
+.cq-b{font-size:12.5px;line-height:1.45;color:var(--slate)}
+.cq-b b{color:var(--navy-deep);font-weight:500}
+.cq-v{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;padding:3px 8px;
+  border:1px solid var(--rule);white-space:nowrap;color:var(--slate-lt)}
+.cq-v.no{color:var(--crit);border-color:rgba(192,57,43,.4);background:rgba(192,57,43,.06)}
+.cq-v.un{color:var(--gold-deep);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
+.cq-v.ok{color:var(--ok);border-color:rgba(46,125,82,.4)}
+
+/* vendor dialects */
+.dial{display:grid;grid-template-columns:repeat(auto-fit,minmax(286px,1fr));gap:1px;
+  background:var(--rule-dk);border:1px solid var(--rule-dk);margin-top:34px}
+.dial>div{background:var(--navy-ink);padding:22px 20px 24px}
+.dial-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.07em;
+  color:var(--gold-lt);margin-bottom:12px}
+.dial h4{margin-bottom:10px;font-size:16px}
+.dial p{font-size:13.5px;line-height:1.55;color:#A2ABCC;max-width:46ch}
+.dial-l{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--rule-dk)}
+.dial-l li{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#79839F;
+  padding:5px 0;line-height:1.5}
+.dial-l b{color:var(--bone);font-weight:400}
+
+/* energy derivation */
+.en-rows{padding:5px 16px 10px}
+.en-r{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(246,247,251,.07);opacity:.28;transition:opacity .4s}
+.en-r:last-child{border-bottom:0}
+.en-r.on{opacity:1}
+.en-k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.05em;color:var(--gold-lt)}
+.en-b{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8A93B4;line-height:1.45}
+.en-b b{color:#fff;font-weight:500}
+.en-t{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;padding:3px 8px;
+  border:1px solid var(--rule-dk);white-space:nowrap;color:#69739A}
+.en-t.ok{color:var(--ok-lt);border-color:rgba(91,209,174,.4)}
+.en-t.no{color:var(--crit-lt);border-color:rgba(255,122,104,.45);background:rgba(255,122,104,.1)}
+
+@media(max-width:860px){
+  .bq-g{grid-template-columns:1fr}
+  .cq-r{grid-template-columns:1fr auto;gap:9px}
+  .cq-l{grid-column:1 / -1}
+  .en-r{grid-template-columns:1fr auto;gap:9px}
+  .en-k{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:reduce){
+  .bq-r,.cq-r,.en-r{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -406,8 +517,8 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
       <a href="#category">The hand-off</a>
       <a href="#problem">Where it breaks</a>
       <a href="#chain">The chain</a>
-      <a href="#adjudication">Adjudication</a>
-      <a href="#energization">Energization</a>
+      <a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
+      <a href="#energization">Energization</a><a href="#metering">Metering</a>
       <a href="#fabric">Lab fabric</a>
       <a href="#evidence">Evidence</a>
       <a href="#insights">Insights</a>
@@ -592,6 +703,82 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
   </div>
 </section>
 
+<section class="pad" id="enact">
+  <div class="wrap act">
+    <div class="act-tag reveal">STAGE 5<br>ENACTMENT</div>
+    <div style="width:100%">
+      <h2 class="reveal">A decision nobody can carry out is <span class="em">an opinion</span>.</h2>
+      <p class="reveal">The adjudicator can be right about every constraint and still produce nothing, because the thing that actually starts work is a scheduler, and a scheduler will not read a verdict. So the engine emits what the scheduler consumes &mdash; Kubernetes with Kueue for the serving estate, Slurm for the batch estate &mdash; and carries the finding out alongside the plan, so the operator sees the breach and the manifest together rather than one of them.</p>
+      <p class="reveal note">What this is not: a scheduler. Nothing here submits, holds or cancels work, and <span class="mono">scontrol</span> is never called. The engine decides what should be submittable and says why; the cluster's own controller still runs the queue.</p>
+
+      <div class="cols" style="margin-top:34px">
+        <div>
+          <h3 class="reveal">A gang is not a sum</h3>
+          <p class="reveal">Eight accelerators spread across five nodes do not run a job that needs eight on one. The arithmetic carries over unchanged whatever the submission path, and an unmeasured node is not a placeable node &mdash; a node whose device inventory was never confirmed cannot be counted toward a gang just because the label says it should have them.</p>
+          <p class="reveal">A node the plan filled is in use, not withheld. A node draining reports free and will never start anything new, which is the same trap at partition level as at node level, and it is caught at both.</p>
+        </div>
+        <div>
+          <h3 class="reveal">Batch has a clock</h3>
+          <p class="reveal">A container has no declared end, so nothing in the Kubernetes path asks when work finishes. Slurm does. A partition carries a state, a walltime ceiling and an account list, and a job violating any of them is rejected at submission rather than queued.</p>
+          <p class="reveal">A reservation is a promise, so it converts into an obligation rather than being modelled twice in two vocabularies that would drift apart. Which produces the finding this path exists for.</p>
+        </div>
+      </div>
+
+      <div class="inst reveal" id="bq">
+        <div class="inst-hd"><span>BATCH ADMISSION &middot; PARTITION, RESERVATION, WALLTIME</span><span class="st mono" id="bqSt">idle</span></div>
+        <div class="bq-g">
+          <div class="bq-job">
+            <span class="bq-k">SUBMITTED JOB</span>
+            <dl class="bq-f">
+              <dt>GANG</dt><dd class="mono" id="bqGang">&mdash;</dd>
+              <dt>WALLTIME</dt><dd class="mono" id="bqWt">&mdash;</dd>
+              <dt>PARTITION</dt><dd class="mono" id="bqPart">&mdash;</dd>
+              <dt>ACCOUNT</dt><dd class="mono" id="bqAcct">&mdash;</dd>
+            </dl>
+          </div>
+          <div class="bq-chk" id="bqChk"></div>
+        </div>
+        <div class="vd" id="bqVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="bqWhy">awaiting submission</span></div>
+      </div>
+
+      <blockquote class="reveal">A job with no walltime cannot be adjudicated against a reservation at all. Not fine, not infinite &mdash; unknown. A site that lets work submit without a time limit has given up the ability to say whether its reservations will be honoured.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="pad paper2" id="consequence">
+  <div class="wrap act">
+    <div class="act-tag reveal">SECOND PASS<br>CONSEQUENCE</div>
+    <div style="width:100%">
+      <h2 class="reveal">A scheduler answers one question well: <span class="em">does this job fit</span>.</h2>
+      <p class="reveal">It runs in milliseconds inside the data path, and the facts it can reach are the ones the cluster holds &mdash; nodes, devices, queues, labels. Two things that decide whether a placement should actually happen are not in the cluster at all, and no scheduler is wrong for missing them.</p>
+
+      <div class="cols" style="margin-top:30px">
+        <div>
+          <h3 class="reveal">A preemptible flag is not a waiver</h3>
+          <p class="reveal">An engineer ticks preemptible on a training run because the run checkpoints. The company that engineer works for bought a floor of sixty-four accelerators with a penalty attached. Evicting the run is consented to; dropping the tenant under its floor is not.</p>
+          <p class="reveal">Those two facts live in different systems &mdash; one in a pod spec, one in a contract &mdash; so nothing inside the cluster can put them together. The scheduler is right that the placement fits. It cannot be right or wrong about the promise, because the promise was never visible to it.</p>
+        </div>
+        <div>
+          <h3 class="reveal">Watts are not devices</h3>
+          <p class="reveal">A placement is a claim on accelerators. An electrical boundary is a claim on the building. A fleet can have free devices in a rack whose bus is already oversubscribed, and the devices will be found, and the breaker is what decides.</p>
+          <p class="reveal">So this runs as a second pass over a schedule the scheduler already produced, deliberately rather than as another constraint inside placement. A placement that fits and breaches is more useful to an operator than one that silently never happened, because the remedy is usually commercial &mdash; renegotiate, buy relief, accept the penalty &mdash; and the operator is the one who decides which.</p>
+        </div>
+      </div>
+
+      <div class="inst reveal" id="cq">
+        <div class="inst-hd"><span>CONSEQUENCE &middot; SECOND PASS OVER AN ADMITTED SCHEDULE</span><span class="st mono" id="cqSt">idle</span></div>
+        <div class="cq-pre mono" id="cqPre">&mdash;</div>
+        <div class="cq-rows" id="cqRows"></div>
+        <div class="inst-ft"><span class="mono" id="cqWhy">awaiting schedule</span></div>
+      </div>
+
+      <p class="reveal note" style="margin-top:28px">Three values, as everywhere, and the third carries more weight here than most. An obligation the owning module could not establish, or a workload nobody profiled, makes a placement unevaluable rather than carryable. <span class="em">No promise was found</span> and <span class="em">no promise exists</span> are different findings, and only one of them is safe to act on.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="energization">
   <div class="wrap act">
     <div class="act-tag reveal">STAGE 4<br>ENERGIZATION</div>
@@ -617,6 +804,57 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
           <span class="rp"><button id="enBtn" type="button">Re-run the gate</button></span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="metering">
+  <div class="wrap act">
+    <div class="act-tag reveal">STAGE 9<br>METERING</div>
+    <div style="width:100%">
+      <h2 class="reveal">The two vendors do not report <span class="em">the same quantity</span>.</h2>
+      <p class="reveal">A product that multiplies mean watts by a wall-clock duration has not integrated anything. It has guessed at the sampling interval and inherited an error nobody can see afterwards. So energy is derived from what an exporter actually reported, over a window the harness actually stamped, and refused where either is missing.</p>
+
+      <div class="dial">
+        <div class="reveal">
+          <span class="dial-k">NVIDIA &middot; DCGM</span>
+          <h4>Instantaneous watts</h4>
+          <p>Energy is the integral, so it depends on the sampling interval and on there being no hole in the series. The vendor's own batch reference states that its power provider never integrates power into energy and leaves that to the consumer &mdash; while the window the consumer needs is the thing the harness does not stamp.</p>
+          <ul class="dial-l">
+            <li>Derivation <b>integrate over the window</b></li>
+            <li>Sensitive to sampling interval <b>yes</b></li>
+            <li>Fails on <b>a hole in the series, an unstamped window</b></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <span class="dial-k">AMD &middot; DEVICE METRICS</span>
+          <h4>Accumulated microjoules</h4>
+          <p>The counter already did the accumulating, so energy is the difference of two readings and does not depend on the sampling interval at all. Two readings are enough. A counter that decreased is either a device reset or a register wrap, and two readings cannot tell those apart.</p>
+          <ul class="dial-l">
+            <li>Derivation <b>difference two readings</b></li>
+            <li>Sensitive to sampling interval <b>no</b></li>
+            <li>Fails on <b>a counter that went backwards</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inst dk reveal" id="mt">
+        <div class="inst-hd"><span>ENERGY DERIVATION &middot; THREE-VALUED</span><span class="st mono" id="mtSt">idle</span></div>
+        <div class="en-rows" id="mtRows"></div>
+        <div class="vd" id="mtVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="mtWhy">awaiting series</span></div>
+      </div>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">Absent telemetry and impossible telemetry are different findings</h3>
+      <p class="reveal">The per-device power series on one vendor is documented bare-metal only. So on a pool sold as guest tenancies there is no power series to collect &mdash; not a gap in the pipeline, a property of how the capacity was carved up, with a commercial consequence: a watts-aware admission decision on a guest pool is permanently unevaluable while it is sold that way.</p>
+      <p class="reveal">Two causes share one symptom and they have opposite remedies. Bare metal with no power series means the exporter is not exporting power, so check its counter set. Guest tenancy with no power series means there is nothing to configure, because the series does not exist to be read. Both are reported in one gap, because the symptom is identical at collection time and only the operator knows which they have.</p>
+
+      <blockquote class="reveal">A query for a label that does not exist does not fail. It returns the series with that label empty, every device keys identically, the fleet collapses into one row, and the statement reconciles to the last decimal while attributing one tenant's consumption to all of them. A wrong statement that balances is worse than no statement, so the collector refuses before it queries, and an unrecorded label leaves a lab unmetered rather than metered at zero.</blockquote>
+
+      <h3 class="reveal">The cheapest flattering number in this market</h3>
+      <p class="reveal">Comparing two vendors on one workload returns watt-hours per million tokens &mdash; the billable unit, and the one that does not move with fleet size. It is refused where either side's energy is unevaluable, where a side produced no tokens, or where the two runs disagree on model family, precision, batch regime or runtime.</p>
+      <p class="reveal">That last refusal is the point of the type. A ratio computed across regimes is the easiest favourable figure to produce here, every vendor benchmark page computes one, and the disclosure sits in a footnote nobody carries forward. A comparison with one measured side and one unmeasured side is not reported as half an answer either: the measured side is carried so the refusal stays inspectable, but no ratio is computed, because printing one figure beside a blank invites the reader to supply the missing number themselves.</p>
+      <p class="reveal note">The maximum tolerable gap between samples is taken from the vendors' own stated collection ceiling rather than chosen, and is not tuned without a vendor document to point at.</p>
     </div>
   </div>
 </section>
@@ -741,6 +979,22 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
           <p class="reveal note">Where a figure rests on an unmeasured coefficient the arithmetic still runs and the figures are still shown &mdash; labelled unproven, with every finding derived from them withdrawn, except where the finding holds at the best coefficient physics allows. A shortfall the memory floor forces is geometry rather than a guess.</p>
         </div>
       </div>
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">Asserting against the requirement, not the badge</h3>
+      <p class="reveal">The cloud-provider requirements published for AI clouds are mostly platform operation &mdash; provisioning clusters, running a network fabric, serving models &mdash; and this engine is honestly out of scope on most of them. It is a decision and adjudication layer that emits to Kubernetes and Slurm; it does not provision clusters or serve inference. Pursuing a badge that certifies platform operation would mean building a different product.</p>
+      <p class="reveal">Five of those requirements are this engine's own stages, and these are the ones worth asserting against by name, because operators care about the requirement rather than the logo.</p>
+      <div class="tbwrap reveal">
+        <table class="tb">
+        <thead><tr><th>Requirement</th><th>Published criterion</th><th>Stage</th></tr></thead>
+        <tbody>
+          <tr><td>Metering accuracy</td><td>within &plusmn;0.5% per month on shared capacity, &plusmn;0.1% dedicated</td><td>09 Account</td></tr>
+          <tr><td>Exemplar performance</td><td>within 5% of a vendor-provided target per scalable unit</td><td>01 Plan</td></tr>
+          <tr><td>Capacity reporting</td><td>in-use and total active capacity per account, project and tenant</td><td>06 Allocate</td></tr>
+          <tr><td>Utilisation</td><td>monitored <em>and forecast</em></td><td>01 Plan</td></tr>
+          <tr><td>Telemetry delivery</td><td>at least 99.95% of required records within 120 seconds</td><td>09 Account</td></tr>
+        </tbody>
+        </table>
+      </div>
+      <p class="reveal note">The metering tolerance is the most useful of the five: it is a number, it is the vendor's, and the reconciliation already reported a residual against the same figure before anyone went looking for it. The vendor also states that the full telemetry metric list is supplied later and that a provider must answer in writing with metric names, label names and label values &mdash; so the collector's declared series set is the artifact that answers it.</p>
     </div>
   </div>
 </section>
@@ -803,15 +1057,15 @@ table.tb td.n{font-family:"IBM Plex Mono",monospace;text-align:right;white-space
     <div class="foot-top">
       <img src="LOGO_SRC" alt="Venture Vertex">
       <div class="foot-nav">
-        <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a>
-        <a href="#energization">Energization</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a>
+        <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
     </div>
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication</span>
-      <span class="r">vyuha.live &middot; site v1.4.0 &middot; engine v0.19.0</span>
+      <span class="r">vyuha.live &middot; site v1.5.0 &middot; engine v0.19.0</span>
     </div>
   </div>
 </footer>
