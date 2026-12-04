@@ -44,3 +44,31 @@ No measured coefficient values appear anywhere in this site.
 
 GitHub Pages from `main`, custom domain `vyuha.live` (CNAME in repo root).
 Apex A records → 185.199.108–111.153; `www` CNAME → `vyasamurthy.github.io`.
+
+## v1.6.0 — two corrections and the instrument layer
+
+**Corrections.** Both from the vendor's own exporter team, in writing, and both
+were live on the site:
+
+- The AMD energy accumulator is not microjoules. The API returns the accumulator
+  alongside a per-device resolution and the energy is the product; reading it raw
+  understates by roughly fifteen-fold while still looking like plausible watt-hours.
+- The guest-tenancy conclusion is withdrawn. The Hypervisor column in the metrics
+  reference describes a hypervisor-host exporter, not guest-VM support. What
+  replaced it is narrower: which series a guest can read, not whether it can be
+  metered at all.
+
+The withdrawal is stated on the page rather than quietly deleted, and build.py
+now refuses to ship if either retired claim reappears or if the withdrawal is
+removed.
+
+**New sections.** `#instrument` — releasing capacity outward as a transferable
+right, why it is not capacity minus contracted, four-state re-attestation with
+impaired deliberately tradeable, and a published refusal rate. `#book` — a
+ceiling is not a commitment, firm backlog refusing to total rather than reporting
+a flattering partial, concentration reported and deliberately not graded, and
+idleness partitioned by cause for a federated site owner.
+
+`#fabric` gained achieved rate as a three-valued outcome, and congestion that is
+chargeable to nobody under a shared traffic class.
+

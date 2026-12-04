@@ -505,6 +505,43 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 @media(prefers-reduced-motion:reduce){
   .bq-r,.cq-r,.en-r{opacity:1}
 }
+
+/* ================= v1.6.0 additions ================= */
+/* attestation rail */
+.att-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(246,247,251,.09)}
+.att-s{background:var(--navy-ink);padding:15px 13px 17px;opacity:.3;transition:opacity .45s,background .45s}
+.att-s.on{opacity:1;background:#141C44}
+.att-s.hit{background:#1A2454}
+.att-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;color:#69739A}
+.att-s.on .att-k{color:var(--gold-lt)}
+.att-n{display:block;font-size:13.5px;font-weight:600;color:#fff;margin-top:6px;letter-spacing:-.01em}
+.att-d{display:block;font-size:12px;color:#8A93B4;margin-top:8px;line-height:1.45;min-height:5.2em}
+.att-t{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.05em;
+  margin-top:10px;padding:2px 7px;border:1px solid var(--rule-dk);color:#69739A}
+.att-s.on .att-t.tr{color:var(--ok-lt);border-color:rgba(91,209,174,.42)}
+.att-s.on .att-t.nt{color:var(--crit-lt);border-color:rgba(255,122,104,.45)}
+
+/* book rows */
+.bk-rows{padding:5px 16px 10px}
+.bk-r{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--rule-soft);opacity:.28;transition:opacity .45s}
+.bk-r:last-child{border-bottom:0}
+.bk-r.on{opacity:1}
+.bk-c{font-size:13px;color:var(--navy-deep);line-height:1.4}
+.bk-c i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  color:var(--slate-lt);margin-top:3px}
+.bk-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--navy);white-space:nowrap}
+.bk-v{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;padding:3px 8px;
+  border:1px solid var(--rule);white-space:nowrap;color:var(--slate-lt)}
+.bk-v.firm{color:var(--ok);border-color:rgba(46,125,82,.4)}
+.bk-v.none{color:var(--gold-deep);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
+
+@media(max-width:900px){
+  .att-rail{grid-template-columns:repeat(2,1fr)}
+  .bk-r{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  .bk-n{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:reduce){.att-s,.bk-r{opacity:1}}
 </style>
 </head>
 <body>
@@ -518,7 +555,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <a href="#problem">Where it breaks</a>
       <a href="#chain">The chain</a>
       <a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-      <a href="#energization">Energization</a><a href="#metering">Metering</a>
+      <a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#instrument">Release</a>
       <a href="#fabric">Lab fabric</a>
       <a href="#evidence">Evidence</a>
       <a href="#insights">Insights</a>
@@ -828,12 +865,12 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         </div>
         <div class="reveal">
           <span class="dial-k">AMD &middot; DEVICE METRICS</span>
-          <h4>Accumulated microjoules</h4>
-          <p>The counter already did the accumulating, so energy is the difference of two readings and does not depend on the sampling interval at all. Two readings are enough. A counter that decreased is either a device reset or a register wrap, and two readings cannot tell those apart.</p>
+          <h4>An accumulator and a resolution</h4>
+          <p>The counter accumulates, so the sampling interval does not matter &mdash; but the accumulator is not energy on its own. The API returns it alongside a per-device resolution in microjoules and the energy is the product. Read the accumulator as though it were already microjoules and you understate by whatever the resolution is, reported as 15.3 on the devices in the vendor's own issue tracker, while every derived figure still looks like a plausible number of watt-hours.</p>
           <ul class="dial-l">
-            <li>Derivation <b>difference two readings</b></li>
+            <li>Derivation <b>difference two readings, times the resolution</b></li>
             <li>Sensitive to sampling interval <b>no</b></li>
-            <li>Fails on <b>a counter that went backwards</b></li>
+            <li>Fails on <b>a reading published without its resolution</b></li>
           </ul>
         </div>
       </div>
@@ -845,11 +882,14 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="inst-ft"><span class="mono" id="mtWhy">awaiting series</span></div>
       </div>
 
-      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">Absent telemetry and impossible telemetry are different findings</h3>
-      <p class="reveal">The per-device power series on one vendor is documented bare-metal only. So on a pool sold as guest tenancies there is no power series to collect &mdash; not a gap in the pipeline, a property of how the capacity was carved up, with a commercial consequence: a watts-aware admission decision on a guest pool is permanently unevaluable while it is sold that way.</p>
-      <p class="reveal">Two causes share one symptom and they have opposite remedies. Bare metal with no power series means the exporter is not exporting power, so check its counter set. Guest tenancy with no power series means there is nothing to configure, because the series does not exist to be read. Both are reported in one gap, because the symptom is identical at collection time and only the operator knows which they have.</p>
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">A conclusion withdrawn, and the narrower one that replaced it</h3>
+      <p class="reveal">This section used to argue that a pool sold as guest tenancies could never produce a per-device power figure &mdash; a fact about how the pool had been sold rather than a gap anyone could fix. That rested on a Hypervisor column in the vendor's published metrics reference. The vendor's own exporter team has since stated, in writing, that the column describes a hypervisor-host exporter rather than guest-VM support, and that a guest can expose some GPU metrics. <strong>The conclusion is withdrawn.</strong></p>
+      <p class="reveal">What replaced it is narrower and more useful. The question is not whether a guest can be metered, it is <em>which series</em> a guest can read. A guest that reads activity but not the energy counter is a pool that can be scheduled and cannot be billed for what it drew &mdash; which is a commercial fact, not a telemetry one. A guest that reads both needs no special case at all. The published table cannot tell those two apart, and one scrape from inside a guest settles it.</p>
+      <p class="reveal">So the guest case still refuses, which is right while the answer is unknown: a pool that <em>might</em> be readable is not a pool that was read. But it now refuses on uncertainty rather than on a documented impossibility, and those are different claims. Being able to tell which one you are making is most of the value of writing refusals down.</p>
 
       <blockquote class="reveal">A query for a label that does not exist does not fail. It returns the series with that label empty, every device keys identically, the fleet collapses into one row, and the statement reconciles to the last decimal while attributing one tenant's consumption to all of them. A wrong statement that balances is worse than no statement, so the collector refuses before it queries, and an unrecorded label leaves a lab unmetered rather than metered at zero.</blockquote>
+
+      <p class="reveal note">That guard has since changed shape rather than retired. The vendor's Kubernetes configuration reference names its label array outright, so those labels are now recorded and an Instinct lab is no longer refused for want of them. What the guard catches now is the subtler version: one of those labels is opt-in, so keying on it would query a label a large share of fleets do not emit &mdash; the same empty-string collapse, reached by choosing the wrong label rather than by having none.</p>
 
       <h3 class="reveal">The cheapest flattering number in this market</h3>
       <p class="reveal">Comparing two vendors on one workload returns watt-hours per million tokens &mdash; the billable unit, and the one that does not move with fleet size. It is refused where either side's energy is unevaluable, where a side produced no tokens, or where the two runs disagree on model family, precision, batch regime or runtime.</p>
@@ -927,6 +967,13 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="reveal"><h4>The portal competes with its own promises</h4><p>Outstanding grants are subtracted from available capacity, because observed utilisation lags every grant by however long the holder takes to start work. That is how a self-service platform approves six requests in a morning that all collide in the afternoon.</p></div>
         <div class="reveal"><h4>No SKU is hardcoded</h4><p>Every hardware fact comes from a generation table keyed by the string the blueprint supplied, with per-entry provenance. Lookup is exact or case-insensitive, never fuzzy. A MIG request on a generation whose geometry is not recorded reports untested rather than being validated against a neighbour's profiles.</p></div>
       </div>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">What was built, and what it is doing</h3>
+      <p class="reveal">The estate knew what fabric was <em>specified</em> and nothing about what it was carrying. Lossless flags are rendered from a manifest into a switch configuration and never read back, so a manifest asserting losslessness and a switch that is dropping were indistinguishable from inside this engine.</p>
+      <p class="reveal">That mattered commercially rather than aesthetically. A contract sold with a rate in its performance term was being adjudicated entirely on its accelerator ceiling &mdash; and a collective crossing nodes is bounded by the interconnect, which the accelerator count bounds nothing about. Such a contract was passing a check that never looked at the thing it depends on.</p>
+      <p class="reveal">So achieved rate is derived from a byte counter over a stated window &mdash; a difference, like the energy path, refusing on a decrease where a reset and a wrap are indistinguishable &mdash; and returns unevaluable where no interconnect counters are read at all. Which is every estate that configured lossless from a manifest and never scraped a switch.</p>
+
+      <blockquote class="reveal">Whether a window congested is measurable. Who caused it is not. Priority flow control acts per priority and explicit congestion notification marks a shared queue, so under a shared traffic class the finding is that the fabric congested and that it is chargeable to nobody. Per-tenant attribution needs a declared per-tenant class &mdash; declared, because the available inference is wrong in exactly the common configuration.</blockquote>
     </div>
   </div>
 </section>
@@ -956,6 +1003,89 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="instrument">
+  <div class="wrap act">
+    <div class="act-tag reveal">STAGE 11<br>RELEASE</div>
+    <div style="width:100%">
+      <h2 class="reveal">An operator holding four months they will not use has <span class="em">nobody to ask</span>.</h2>
+      <p class="reveal">Every module here was monotonic in commitments. Underwriting adjudicates promises coming in, commitment holds them, reclaim takes capacity back from a tenant, renewal asks whether an asset can be let go at term end. Nothing gave capacity away on purpose, to a counterparty outside the estate, with a right that outlives the handover. So the operator who over-reserved and wants to sell the surplus had no module to put the question to.</p>
+      <p class="reveal">Release is underwriting with the sign reversed. What it is <em>not</em> is the obvious subtraction &mdash; capacity minus what is contracted &mdash; and the three reasons it is not are each expensive in the same direction.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">01</div><div class="lyr-v"><b>Capacity not sold is not capacity you can give away</b>The estate stays standing partly because it can shed. A counterparty is not in the shed order, so headroom that exists to absorb failure is not surplus.</div></div>
+        <div class="lyr-r"><div class="lyr-k">02</div><div class="lyr-v"><b>A firm right beyond headroom is capacity promised twice</b>The same defect as overbooking a tenant, under a new name and sold to someone with no operational relationship to the estate.</div></div>
+        <div class="lyr-r"><div class="lyr-k">03</div><div class="lyr-v"><b>A recallable right creates two notice periods at once</b>Offer thirty minutes to the holder while owing on-demand tenants sixty, and both promises cannot be kept. Nothing else in the estate would surface that.</div></div>
+      </div>
+
+      <p class="reveal note" style="margin-top:26px">The binding moment of a window is its start. Headroom only grows across a term because contracts expire and none appear &mdash; and the engine cannot know about a contract not yet signed. Pretending otherwise is forecasting, which is a different product.</p>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">A right is only worth what it is still worth</h3>
+      <p class="reveal">An instrument stamps what stood behind it on the day it was cut, and then the estate carries on. A contract gets signed, a node fails, an exporter stops answering &mdash; and the right in somebody's hands, with a fingerprint and a term running to April, quietly stops being true. Whether anyone notices is what decides if an instrument issued here is worth anything to a second buyer. The holder's question is not whether the seller's books balanced in January.</p>
+      <p class="reveal">So rights are re-attested, and the attestation returns four states rather than two. The third is the one that earns its place: collapse it into standing and a holder learns nothing until the day of a recall, collapse it into void and ordinary fluctuation in a busy estate reads as default.</p>
+
+      <div class="inst dk reveal" id="att">
+        <div class="inst-hd"><span>RE-ATTESTATION &middot; RIGHT ISSUED 14 OCT, TERM TO APRIL</span><span class="st mono" id="attSt">idle</span></div>
+        <div class="att-rail" id="attRail"></div>
+        <div class="vd" id="attVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="attWhy">awaiting attestation</span></div>
+      </div>
+
+      <blockquote class="reveal">Impaired is deliberately tradeable. A market that can only price good and worthless cannot price.</blockquote>
+
+      <h3 class="reveal">What the last market like this got wrong</h3>
+      <p class="reveal">Carbon credit verification put the auditor on the developer's payroll, let the developer choose from a small pool of them, and published nothing about how often verification failed. The result was a market where the rating carried no information, and everyone discovered that at once rather than gradually.</p>
+      <p class="reveal">The ledger here is built from reading how that happened. Attestations are recorded whether they pass or fail, and <strong>the refusal rate is published</strong> &mdash; because a verifier that never refuses is indistinguishable from one that cannot, and the only party who can tell the difference is the one holding the paper.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="book">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE BOOK<br>WHAT IT CONCEALS</div>
+    <div style="width:100%">
+      <h2 class="reveal">A contracted figure is a ceiling. <span class="em">A lender reads it as a floor.</span></h2>
+      <p class="reveal">The contracted number is what customers <em>may</em> draw. What is underwritten is what they must pay whether they draw it or not. Those are different quantities and most books report only the first, which is the larger one.</p>
+      <p class="reveal">So revenue firmness is declared separately, carried beside the contract rather than inside it, because the fact lives in a signed document and arrives from another system on another day. A contract with no such terms is not draw-only &mdash; it is a contract nobody has read.</p>
+
+      <div class="inst reveal" id="bk">
+        <div class="inst-hd"><span>FIRM BACKLOG &middot; ONE QUARTER</span><span class="st mono" id="bkSt">idle</span></div>
+        <div class="bk-rows" id="bkRows"></div>
+        <div class="vd" id="bkVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="bkWhy">awaiting the book</span></div>
+      </div>
+
+      <div class="cols" style="margin-top:34px">
+        <div>
+          <h3 class="reveal">Tier is not firmness</h3>
+          <p class="reveal">Summing the ceilings of everything at the committed tier and calling it the real floor is true of a different quantity: capacity shed last. It says nothing about whether a customer owes money in a month they drew nothing. Both halves are pinned by tests, because the confusion is natural enough that the engine itself invited it.</p>
+        </div>
+        <div>
+          <h3 class="reveal">A book can pass every capacity test and be one counterparty</h3>
+          <p class="reveal">Concentration is reported by counterparty and deliberately not graded. The limit is taken as an argument with no default, because a threshold invented here would end up obeyed by somebody who never chose it. Where any live contract names no counterparty the whole figure is unevaluable, since an anonymous tenant can be anyone, including the one already at the limit.</p>
+        </div>
+      </div>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">And a site somebody else owns</h3>
+      <p class="reveal">Every module assumed the operator owns the iron: one capacity, one book, one party who both sells the capacity and carries the asset. In a federated estate that fails. A site owner supplies the building and sometimes the hardware, an operator supplies demand and operations and takes a share, and the owner's only question is why the site was empty.</p>
+      <p class="reveal">The naive answer exonerates the operator by construction &mdash; nothing ran, so record absent demand. For one site in a federation that is true. For the rest the demand existed and was placed at a sibling, and nothing in this category distinguishes the two.</p>
+
+      <div class="tbwrap reveal">
+        <table class="tb">
+          <thead><tr><th>Idleness</th><th>What it means</th><th>Operator's doing</th></tr></thead>
+          <tbody>
+            <tr><td>NO DEMAND</td><td>Nothing to place anywhere in the federation</td><td>No</td></tr>
+            <tr><td>PLACED ELSEWHERE</td><td>Demand existed and went to a sibling site</td><td><strong>Yes</strong></td></tr>
+            <tr><td>UNFIT</td><td>Declared unsuitable for the work that arrived</td><td>No</td></tr>
+            <tr><td>WITHHELD</td><td>Held back deliberately, under a stated reason</td><td>Yes</td></tr>
+            <tr><td>UNEVALUABLE</td><td>Fitness was never declared for this site</td><td>Unknown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal note" style="margin-top:22px">Fitness is declared, never inferred, so a site cannot be found unfit on the strength of an empty field. Headroom and oversubscription compute per site as well as per fleet, because surplus at a sibling belongs to a different balance sheet and does not move.</p>
     </div>
   </div>
 </section>
@@ -1058,14 +1188,14 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABPCAYAAABRavg1AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA/hpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ4IDc5LjE2NDAzNiwgMjAxOS8wOC8xMy0wMTowNjo1NyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ1dWlkOjVEMjA4OTI0OTNCRkRCMTE5MTRBODU5MEQzMTUwOEM4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkQ5NjE1MDVEMUU4MDExRjBBMjg1OTMwRUI1QkMwMDQyIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkQ5NjE1MDVDMUU4MDExRjBBMjg1OTMwRUI1QkMwMDQyIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIElsbHVzdHJhdG9yIDI0LjEgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InV1aWQ6OGY4MTQ4OGUtYWU2Zi00ZWUzLWJiNDItZjNlNTI5MWE1MDAyIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjEwYjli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" alt="Venture Vertex">
       <div class="foot-nav">
         <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
     </div>
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication</span>
-      <span class="r">vyuha.live &middot; site v1.5.0 &middot; engine v0.19.0</span>
+      <span class="r">vyuha.live &middot; site v1.6.0 &middot; engine v0.19.0</span>
     </div>
   </div>
 </footer>
@@ -1811,16 +1941,21 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
         ["SERIES","287 samples · widest gap <b>4.1 s</b> exceeds the ceiling","no"]],
      v:"UNEVALUABLE · hole in the series",k:"unev",
      w:"the integral is <span class=\"w\">not attempted across the gap</span>\nthe ceiling comes from the vendors' own stated collection interval, not from a tuning pass"},
-    {r:[["VISIBILITY","<b>guest tenancy</b> · per-device series is bare-metal only","no"],
+    {r:[["VISIBILITY","bare metal · accumulator readable","ok"],
+        ["READINGS","2 readings · second is higher · <b>resolution published</b>","ok"],
+        ["DERIVATION","difference <b>× per-device resolution</b>, not the raw accumulator","ok"]],
+     v:"PASS · energy derived",k:"pass",
+     w:"<span class=\"g\">the accumulator is not energy on its own</span> · the resolution is read per device, never assumed\nscaling differs by part, so a hardcoded multiplier is right on one generation and quietly wrong on the next"},
+    {r:[["VISIBILITY","bare metal · accumulator readable","ok"],
+        ["READINGS","2 readings · second is higher · <b>resolution absent</b>","no"],
+        ["DERIVATION","not convertible — refused rather than multiplied by a guess","no"]],
+     v:"UNEVALUABLE · published without its resolution",k:"unev",
+     w:"a reading the exporter <span class=\"w\">never published</span> and a reading published <span class=\"w\">without its resolution</span> have different remedies\ncollapsing them sends the reader to look for a scrape that did happen"},
+    {r:[["VISIBILITY","<b>guest VM</b> · activity readable, energy counter not","no"],
         ["WINDOW","stated · 300.0 s","ok"],
-        ["SERIES","absent — nothing to configure, the series does not exist here","no"]],
-     v:"UNEVALUABLE · impossible, not missing",k:"unev",
-     w:"a property of <span class=\"w\">how the capacity was carved up</span>, not a gap in the pipeline\nthe pool is unmetered rather than metered at zero, and a watts-aware decision on it stays unevaluable while it is sold this way"},
-    {r:[["VISIBILITY","bare metal · accumulated counter readable","ok"],
-        ["READINGS","2 readings · second is <b>lower</b> than the first","no"],
-        ["DERIVATION","device reset or register wrap — two readings cannot tell them apart","no"]],
-     v:"UNEVALUABLE · counter went backwards",k:"unev",
-     w:"<span class=\"w\">refused rather than guessed</span> · either cause would produce a plausible number and only one of them would be true"}
+        ["SERIES","which series a guest can read is not settled by the published table","no"]],
+     v:"UNEVALUABLE · unknown, not impossible",k:"unev",
+     w:"schedulable and <span class=\"w\">not billable for what it drew</span> — a commercial fact, not a telemetry one\nrefused on uncertainty rather than on impossibility; one scrape from inside a guest settles it"}
   ];
   var i=-1,t=[],run=false;
   function go(){
@@ -1840,6 +1975,88 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
       why.innerHTML=s.w;st.textContent="complete";run=false;
       if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},4400));
     },reduce?0:340+rows.length*600+300));
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   13 — RE-ATTESTATION of a released right
+   ============================================================ */
+(function(){
+  var rail=$("attRail");if(!rail)return;
+  var st=$("attSt"),vd=$("attVd"),why=$("attWhy"),root=$("att");
+  var STATES=[
+    {k:"14 OCT · ISSUED",n:"STANDING",d:"Capacity stood behind the right at the moment it was cut, and the fingerprint records what.",t:"tradeable",c:"tr"},
+    {k:"02 NOV · RE-ATTESTED",n:"STANDING",d:"A node failed and was replaced inside the shed order. Exposure unchanged against issue.",t:"tradeable",c:"tr"},
+    {k:"21 NOV · RE-ATTESTED",n:"IMPAIRED",d:"Exposure has grown since issue. The shortfall is still reclaimable, and notice owed to tenants has not yet overtaken the notice the holder was promised.",t:"tradeable",c:"tr"},
+    {k:"03 DEC · RE-ATTESTED",n:"VOID",d:"Notice owed to tenants now exceeds the notice promised to the holder. On a firm right there is no mechanism to make the shortfall good.",t:"not tradeable",c:"nt"}
+  ];
+  var h="";
+  STATES.forEach(function(S){
+    h+='<div class="att-s"><span class="att-k">'+S.k+'</span>'+
+       '<span class="att-n">'+S.n+'</span><span class="att-d">'+S.d+'</span>'+
+       '<span class="att-t '+S.c+'">'+S.t+'</span></div>';
+  });
+  rail.innerHTML=h;
+  var CELLS=rail.querySelectorAll(".att-s"),t=[],run=false;
+
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    CELLS.forEach(function(c){c.className="att-s";});
+    st.textContent="re-attesting";vd.textContent="—";vd.className="vd";
+    why.innerHTML="walking the right forward through the estate…";
+    STATES.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        CELLS[i].classList.add("on");
+        if(S.n!=="STANDING")CELLS[i].classList.add("hit");
+        if(i===STATES.length-1){
+          vd.textContent="VOID · the holder learns before the recall, not during it";
+          vd.className="vd viol";
+          why.innerHTML="impaired is <span class=\"w\">deliberately tradeable</span> — a market that can only price good and worthless cannot price\n"+
+            "every attestation is recorded whether it passed or failed, and the refusal rate is published";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5200));
+        }
+      },reduce?0:420+i*1150));
+    });
+  }
+  onView(root,go,.18);
+})();
+
+/* ============================================================
+   14 — FIRM BACKLOG, and why it refuses to total
+   ============================================================ */
+(function(){
+  var rows=$("bkRows");if(!rows)return;
+  var st=$("bkSt"),vd=$("bkVd"),why=$("bkWhy"),root=$("bk");
+  var BOOK=[
+    {c:"Counterparty A",s:"committed tier · terms on file",n:"ceiling 320 · firm 280",v:"firm",k:"firm"},
+    {c:"Counterparty B",s:"committed tier · terms on file",n:"ceiling 180 · firm 180",v:"firm",k:"firm"},
+    {c:"Counterparty C",s:"on-demand · terms on file",n:"ceiling 240 · firm 0",v:"draw-only",k:"firm"},
+    {c:"Counterparty D",s:"committed tier · <b>no terms recorded</b>",n:"ceiling 300 · firm —",v:"not read",k:"none"}
+  ];
+  var t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    st.textContent="reading the book";vd.textContent="—";vd.className="vd";
+    why.innerHTML="summing what is underwritten, not what may be drawn…";
+    var h="";
+    BOOK.forEach(function(b){
+      h+='<div class="bk-r"><span class="bk-c">'+b.c+'<i>'+b.s+'</i></span>'+
+         '<span class="bk-n">'+b.n+'</span>'+
+         '<span class="bk-v '+b.k+'">'+b.v+'</span></div>';
+    });
+    rows.innerHTML=h;
+    var R=rows.querySelectorAll(".bk-r");
+    R.forEach(function(r,i){t.push(setTimeout(function(){r.classList.add("on");},reduce?0:340+i*560));});
+    t.push(setTimeout(function(){
+      vd.textContent="UNEVALUABLE · firm backlog, whole total";
+      vd.className="vd unev";
+      why.innerHTML="460 of the book is readable and <span class=\"w\">that number is not reported</span>\n"+
+        "a partial firm backlog is a smaller number presented as the whole — in the one direction that flatters";
+      st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5000));
+    },reduce?0:340+BOOK.length*560+360));
   }
   onView(root,go,.2);
 })();

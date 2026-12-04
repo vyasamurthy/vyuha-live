@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -85,6 +85,34 @@ for pat in (r"ghp_[A-Za-z0-9]{20,}", r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PR
 order = ["LEGALITY", "PHYSICS", "DELIVERABILITY", "ECONOMICS", "PREFERENCE"]
 pos = [src.index(w) for w in order]
 assert_(pos == sorted(pos), "precedence classes appear out of order")
+
+# ---- v1.6.0: release, attestation, the book ----------------------------
+for sec in ("instrument", "book"):
+    assert_('id="%s"' % sec in src, "v1.6.0 section #%s missing" % sec)
+
+# Two claims were corrected against the vendor's own written statement.
+# Neither may come back, and the withdrawal must stay on the page: a
+# correction that is quietly deleted reads worse than the original error.
+for wrong in ("Accumulated microjoules", "Two readings are enough",
+              "how the capacity was carved up",
+              "permanently unevaluable while it is sold that way"):
+    assert_(wrong.lower() not in low_early(src),
+            "withdrawn claim is back on the page: %s" % wrong)
+assert_("The conclusion is withdrawn" in src,
+        "the withdrawal must be stated, not silently removed")
+assert_("times the resolution" in src or "\u00d7 per-device resolution" in src,
+        "the accumulator correction is not on the page")
+
+# The findings these sections exist for
+assert_("capacity promised twice" in src, "the release argument is missing")
+assert_("cannot price" in src, "impaired-is-tradeable is the point of four states")
+assert_("chargeable to nobody" in src, "the congestion attribution finding is missing")
+assert_("in the one direction that flatters" in src,
+        "the partial-backlog refusal is the point of the book section")
+
+for el in ("attRail", "attSt", "attVd", "attWhy", "att",
+           "bkRows", "bkSt", "bkVd", "bkWhy", "bk"):
+    assert_('id="%s"' % el in src, "missing element id %s" % el)
 
 # the verified render figure must survive the build
 assert_("99 files written to ./lab-repo" in src, "verified render output missing")

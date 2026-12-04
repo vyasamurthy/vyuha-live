@@ -94,7 +94,7 @@ const state=()=>{
                s.cqRows===2 && s.cqOn===2 && s.cqPre>40 && s.cqWhy>40 &&
                s.mtRows>=3 && s.mtOn===s.mtRows && settled(s.mtVd) && /pass|unev/.test(s.mtTag) &&
                s.mtWhy>40 &&
-               s.dialCards===2 && s.dialItems===6 && s.ncpRows===5 && s.quotes===2;
+               s.dialCards===2 && s.dialItems===6 && s.ncpRows===5 && s.quotes===4;
     if(!ok)fail++;
     console.log(`${ok?'PASS':'FAIL'} ${w}x${h}  sw=${s.sw}/${s.cw} dupes=${s.dupes.length} reveal-left=${s.revealLeft}`);
     console.log(`     batch=${s.bqSt} "${s.bqVd}" (${s.bqOn}/${s.bqRows})  `+

@@ -505,6 +505,43 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 @media(prefers-reduced-motion:reduce){
   .bq-r,.cq-r,.en-r{opacity:1}
 }
+
+/* ================= v1.6.0 additions ================= */
+/* attestation rail */
+.att-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(246,247,251,.09)}
+.att-s{background:var(--navy-ink);padding:15px 13px 17px;opacity:.3;transition:opacity .45s,background .45s}
+.att-s.on{opacity:1;background:#141C44}
+.att-s.hit{background:#1A2454}
+.att-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;color:#69739A}
+.att-s.on .att-k{color:var(--gold-lt)}
+.att-n{display:block;font-size:13.5px;font-weight:600;color:#fff;margin-top:6px;letter-spacing:-.01em}
+.att-d{display:block;font-size:12px;color:#8A93B4;margin-top:8px;line-height:1.45;min-height:5.2em}
+.att-t{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.05em;
+  margin-top:10px;padding:2px 7px;border:1px solid var(--rule-dk);color:#69739A}
+.att-s.on .att-t.tr{color:var(--ok-lt);border-color:rgba(91,209,174,.42)}
+.att-s.on .att-t.nt{color:var(--crit-lt);border-color:rgba(255,122,104,.45)}
+
+/* book rows */
+.bk-rows{padding:5px 16px 10px}
+.bk-r{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--rule-soft);opacity:.28;transition:opacity .45s}
+.bk-r:last-child{border-bottom:0}
+.bk-r.on{opacity:1}
+.bk-c{font-size:13px;color:var(--navy-deep);line-height:1.4}
+.bk-c i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  color:var(--slate-lt);margin-top:3px}
+.bk-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--navy);white-space:nowrap}
+.bk-v{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;padding:3px 8px;
+  border:1px solid var(--rule);white-space:nowrap;color:var(--slate-lt)}
+.bk-v.firm{color:var(--ok);border-color:rgba(46,125,82,.4)}
+.bk-v.none{color:var(--gold-deep);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
+
+@media(max-width:900px){
+  .att-rail{grid-template-columns:repeat(2,1fr)}
+  .bk-r{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  .bk-n{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:reduce){.att-s,.bk-r{opacity:1}}
 </style>
 </head>
 <body>
@@ -518,7 +555,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <a href="#problem">Where it breaks</a>
       <a href="#chain">The chain</a>
       <a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-      <a href="#energization">Energization</a><a href="#metering">Metering</a>
+      <a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#instrument">Release</a>
       <a href="#fabric">Lab fabric</a>
       <a href="#evidence">Evidence</a>
       <a href="#insights">Insights</a>
@@ -828,12 +865,12 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         </div>
         <div class="reveal">
           <span class="dial-k">AMD &middot; DEVICE METRICS</span>
-          <h4>Accumulated microjoules</h4>
-          <p>The counter already did the accumulating, so energy is the difference of two readings and does not depend on the sampling interval at all. Two readings are enough. A counter that decreased is either a device reset or a register wrap, and two readings cannot tell those apart.</p>
+          <h4>An accumulator and a resolution</h4>
+          <p>The counter accumulates, so the sampling interval does not matter &mdash; but the accumulator is not energy on its own. The API returns it alongside a per-device resolution in microjoules and the energy is the product. Read the accumulator as though it were already microjoules and you understate by whatever the resolution is, reported as 15.3 on the devices in the vendor's own issue tracker, while every derived figure still looks like a plausible number of watt-hours.</p>
           <ul class="dial-l">
-            <li>Derivation <b>difference two readings</b></li>
+            <li>Derivation <b>difference two readings, times the resolution</b></li>
             <li>Sensitive to sampling interval <b>no</b></li>
-            <li>Fails on <b>a counter that went backwards</b></li>
+            <li>Fails on <b>a reading published without its resolution</b></li>
           </ul>
         </div>
       </div>
@@ -845,11 +882,14 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="inst-ft"><span class="mono" id="mtWhy">awaiting series</span></div>
       </div>
 
-      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">Absent telemetry and impossible telemetry are different findings</h3>
-      <p class="reveal">The per-device power series on one vendor is documented bare-metal only. So on a pool sold as guest tenancies there is no power series to collect &mdash; not a gap in the pipeline, a property of how the capacity was carved up, with a commercial consequence: a watts-aware admission decision on a guest pool is permanently unevaluable while it is sold that way.</p>
-      <p class="reveal">Two causes share one symptom and they have opposite remedies. Bare metal with no power series means the exporter is not exporting power, so check its counter set. Guest tenancy with no power series means there is nothing to configure, because the series does not exist to be read. Both are reported in one gap, because the symptom is identical at collection time and only the operator knows which they have.</p>
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">A conclusion withdrawn, and the narrower one that replaced it</h3>
+      <p class="reveal">This section used to argue that a pool sold as guest tenancies could never produce a per-device power figure &mdash; a fact about how the pool had been sold rather than a gap anyone could fix. That rested on a Hypervisor column in the vendor's published metrics reference. The vendor's own exporter team has since stated, in writing, that the column describes a hypervisor-host exporter rather than guest-VM support, and that a guest can expose some GPU metrics. <strong>The conclusion is withdrawn.</strong></p>
+      <p class="reveal">What replaced it is narrower and more useful. The question is not whether a guest can be metered, it is <em>which series</em> a guest can read. A guest that reads activity but not the energy counter is a pool that can be scheduled and cannot be billed for what it drew &mdash; which is a commercial fact, not a telemetry one. A guest that reads both needs no special case at all. The published table cannot tell those two apart, and one scrape from inside a guest settles it.</p>
+      <p class="reveal">So the guest case still refuses, which is right while the answer is unknown: a pool that <em>might</em> be readable is not a pool that was read. But it now refuses on uncertainty rather than on a documented impossibility, and those are different claims. Being able to tell which one you are making is most of the value of writing refusals down.</p>
 
       <blockquote class="reveal">A query for a label that does not exist does not fail. It returns the series with that label empty, every device keys identically, the fleet collapses into one row, and the statement reconciles to the last decimal while attributing one tenant's consumption to all of them. A wrong statement that balances is worse than no statement, so the collector refuses before it queries, and an unrecorded label leaves a lab unmetered rather than metered at zero.</blockquote>
+
+      <p class="reveal note">That guard has since changed shape rather than retired. The vendor's Kubernetes configuration reference names its label array outright, so those labels are now recorded and an Instinct lab is no longer refused for want of them. What the guard catches now is the subtler version: one of those labels is opt-in, so keying on it would query a label a large share of fleets do not emit &mdash; the same empty-string collapse, reached by choosing the wrong label rather than by having none.</p>
 
       <h3 class="reveal">The cheapest flattering number in this market</h3>
       <p class="reveal">Comparing two vendors on one workload returns watt-hours per million tokens &mdash; the billable unit, and the one that does not move with fleet size. It is refused where either side's energy is unevaluable, where a side produced no tokens, or where the two runs disagree on model family, precision, batch regime or runtime.</p>
@@ -927,6 +967,13 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="reveal"><h4>The portal competes with its own promises</h4><p>Outstanding grants are subtracted from available capacity, because observed utilisation lags every grant by however long the holder takes to start work. That is how a self-service platform approves six requests in a morning that all collide in the afternoon.</p></div>
         <div class="reveal"><h4>No SKU is hardcoded</h4><p>Every hardware fact comes from a generation table keyed by the string the blueprint supplied, with per-entry provenance. Lookup is exact or case-insensitive, never fuzzy. A MIG request on a generation whose geometry is not recorded reports untested rather than being validated against a neighbour's profiles.</p></div>
       </div>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">What was built, and what it is doing</h3>
+      <p class="reveal">The estate knew what fabric was <em>specified</em> and nothing about what it was carrying. Lossless flags are rendered from a manifest into a switch configuration and never read back, so a manifest asserting losslessness and a switch that is dropping were indistinguishable from inside this engine.</p>
+      <p class="reveal">That mattered commercially rather than aesthetically. A contract sold with a rate in its performance term was being adjudicated entirely on its accelerator ceiling &mdash; and a collective crossing nodes is bounded by the interconnect, which the accelerator count bounds nothing about. Such a contract was passing a check that never looked at the thing it depends on.</p>
+      <p class="reveal">So achieved rate is derived from a byte counter over a stated window &mdash; a difference, like the energy path, refusing on a decrease where a reset and a wrap are indistinguishable &mdash; and returns unevaluable where no interconnect counters are read at all. Which is every estate that configured lossless from a manifest and never scraped a switch.</p>
+
+      <blockquote class="reveal">Whether a window congested is measurable. Who caused it is not. Priority flow control acts per priority and explicit congestion notification marks a shared queue, so under a shared traffic class the finding is that the fabric congested and that it is chargeable to nobody. Per-tenant attribution needs a declared per-tenant class &mdash; declared, because the available inference is wrong in exactly the common configuration.</blockquote>
     </div>
   </div>
 </section>
@@ -956,6 +1003,89 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="instrument">
+  <div class="wrap act">
+    <div class="act-tag reveal">STAGE 11<br>RELEASE</div>
+    <div style="width:100%">
+      <h2 class="reveal">An operator holding four months they will not use has <span class="em">nobody to ask</span>.</h2>
+      <p class="reveal">Every module here was monotonic in commitments. Underwriting adjudicates promises coming in, commitment holds them, reclaim takes capacity back from a tenant, renewal asks whether an asset can be let go at term end. Nothing gave capacity away on purpose, to a counterparty outside the estate, with a right that outlives the handover. So the operator who over-reserved and wants to sell the surplus had no module to put the question to.</p>
+      <p class="reveal">Release is underwriting with the sign reversed. What it is <em>not</em> is the obvious subtraction &mdash; capacity minus what is contracted &mdash; and the three reasons it is not are each expensive in the same direction.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">01</div><div class="lyr-v"><b>Capacity not sold is not capacity you can give away</b>The estate stays standing partly because it can shed. A counterparty is not in the shed order, so headroom that exists to absorb failure is not surplus.</div></div>
+        <div class="lyr-r"><div class="lyr-k">02</div><div class="lyr-v"><b>A firm right beyond headroom is capacity promised twice</b>The same defect as overbooking a tenant, under a new name and sold to someone with no operational relationship to the estate.</div></div>
+        <div class="lyr-r"><div class="lyr-k">03</div><div class="lyr-v"><b>A recallable right creates two notice periods at once</b>Offer thirty minutes to the holder while owing on-demand tenants sixty, and both promises cannot be kept. Nothing else in the estate would surface that.</div></div>
+      </div>
+
+      <p class="reveal note" style="margin-top:26px">The binding moment of a window is its start. Headroom only grows across a term because contracts expire and none appear &mdash; and the engine cannot know about a contract not yet signed. Pretending otherwise is forecasting, which is a different product.</p>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">A right is only worth what it is still worth</h3>
+      <p class="reveal">An instrument stamps what stood behind it on the day it was cut, and then the estate carries on. A contract gets signed, a node fails, an exporter stops answering &mdash; and the right in somebody's hands, with a fingerprint and a term running to April, quietly stops being true. Whether anyone notices is what decides if an instrument issued here is worth anything to a second buyer. The holder's question is not whether the seller's books balanced in January.</p>
+      <p class="reveal">So rights are re-attested, and the attestation returns four states rather than two. The third is the one that earns its place: collapse it into standing and a holder learns nothing until the day of a recall, collapse it into void and ordinary fluctuation in a busy estate reads as default.</p>
+
+      <div class="inst dk reveal" id="att">
+        <div class="inst-hd"><span>RE-ATTESTATION &middot; RIGHT ISSUED 14 OCT, TERM TO APRIL</span><span class="st mono" id="attSt">idle</span></div>
+        <div class="att-rail" id="attRail"></div>
+        <div class="vd" id="attVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="attWhy">awaiting attestation</span></div>
+      </div>
+
+      <blockquote class="reveal">Impaired is deliberately tradeable. A market that can only price good and worthless cannot price.</blockquote>
+
+      <h3 class="reveal">What the last market like this got wrong</h3>
+      <p class="reveal">Carbon credit verification put the auditor on the developer's payroll, let the developer choose from a small pool of them, and published nothing about how often verification failed. The result was a market where the rating carried no information, and everyone discovered that at once rather than gradually.</p>
+      <p class="reveal">The ledger here is built from reading how that happened. Attestations are recorded whether they pass or fail, and <strong>the refusal rate is published</strong> &mdash; because a verifier that never refuses is indistinguishable from one that cannot, and the only party who can tell the difference is the one holding the paper.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="book">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE BOOK<br>WHAT IT CONCEALS</div>
+    <div style="width:100%">
+      <h2 class="reveal">A contracted figure is a ceiling. <span class="em">A lender reads it as a floor.</span></h2>
+      <p class="reveal">The contracted number is what customers <em>may</em> draw. What is underwritten is what they must pay whether they draw it or not. Those are different quantities and most books report only the first, which is the larger one.</p>
+      <p class="reveal">So revenue firmness is declared separately, carried beside the contract rather than inside it, because the fact lives in a signed document and arrives from another system on another day. A contract with no such terms is not draw-only &mdash; it is a contract nobody has read.</p>
+
+      <div class="inst reveal" id="bk">
+        <div class="inst-hd"><span>FIRM BACKLOG &middot; ONE QUARTER</span><span class="st mono" id="bkSt">idle</span></div>
+        <div class="bk-rows" id="bkRows"></div>
+        <div class="vd" id="bkVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="bkWhy">awaiting the book</span></div>
+      </div>
+
+      <div class="cols" style="margin-top:34px">
+        <div>
+          <h3 class="reveal">Tier is not firmness</h3>
+          <p class="reveal">Summing the ceilings of everything at the committed tier and calling it the real floor is true of a different quantity: capacity shed last. It says nothing about whether a customer owes money in a month they drew nothing. Both halves are pinned by tests, because the confusion is natural enough that the engine itself invited it.</p>
+        </div>
+        <div>
+          <h3 class="reveal">A book can pass every capacity test and be one counterparty</h3>
+          <p class="reveal">Concentration is reported by counterparty and deliberately not graded. The limit is taken as an argument with no default, because a threshold invented here would end up obeyed by somebody who never chose it. Where any live contract names no counterparty the whole figure is unevaluable, since an anonymous tenant can be anyone, including the one already at the limit.</p>
+        </div>
+      </div>
+
+      <h3 class="reveal" style="margin-top:clamp(44px,5vw,70px)">And a site somebody else owns</h3>
+      <p class="reveal">Every module assumed the operator owns the iron: one capacity, one book, one party who both sells the capacity and carries the asset. In a federated estate that fails. A site owner supplies the building and sometimes the hardware, an operator supplies demand and operations and takes a share, and the owner's only question is why the site was empty.</p>
+      <p class="reveal">The naive answer exonerates the operator by construction &mdash; nothing ran, so record absent demand. For one site in a federation that is true. For the rest the demand existed and was placed at a sibling, and nothing in this category distinguishes the two.</p>
+
+      <div class="tbwrap reveal">
+        <table class="tb">
+          <thead><tr><th>Idleness</th><th>What it means</th><th>Operator's doing</th></tr></thead>
+          <tbody>
+            <tr><td>NO DEMAND</td><td>Nothing to place anywhere in the federation</td><td>No</td></tr>
+            <tr><td>PLACED ELSEWHERE</td><td>Demand existed and went to a sibling site</td><td><strong>Yes</strong></td></tr>
+            <tr><td>UNFIT</td><td>Declared unsuitable for the work that arrived</td><td>No</td></tr>
+            <tr><td>WITHHELD</td><td>Held back deliberately, under a stated reason</td><td>Yes</td></tr>
+            <tr><td>UNEVALUABLE</td><td>Fitness was never declared for this site</td><td>Unknown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal note" style="margin-top:22px">Fitness is declared, never inferred, so a site cannot be found unfit on the strength of an empty field. Headroom and oversubscription compute per site as well as per fleet, because surplus at a sibling belongs to a different balance sheet and does not move.</p>
     </div>
   </div>
 </section>
@@ -1058,14 +1188,14 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <img src="LOGO_SRC" alt="Venture Vertex">
       <div class="foot-nav">
         <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
     </div>
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication</span>
-      <span class="r">vyuha.live &middot; site v1.5.0 &middot; engine v0.19.0</span>
+      <span class="r">vyuha.live &middot; site v1.6.0 &middot; engine v0.19.0</span>
     </div>
   </div>
 </footer>

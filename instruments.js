@@ -615,16 +615,21 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
         ["SERIES","287 samples · widest gap <b>4.1 s</b> exceeds the ceiling","no"]],
      v:"UNEVALUABLE · hole in the series",k:"unev",
      w:"the integral is <span class=\"w\">not attempted across the gap</span>\nthe ceiling comes from the vendors' own stated collection interval, not from a tuning pass"},
-    {r:[["VISIBILITY","<b>guest tenancy</b> · per-device series is bare-metal only","no"],
+    {r:[["VISIBILITY","bare metal · accumulator readable","ok"],
+        ["READINGS","2 readings · second is higher · <b>resolution published</b>","ok"],
+        ["DERIVATION","difference <b>× per-device resolution</b>, not the raw accumulator","ok"]],
+     v:"PASS · energy derived",k:"pass",
+     w:"<span class=\"g\">the accumulator is not energy on its own</span> · the resolution is read per device, never assumed\nscaling differs by part, so a hardcoded multiplier is right on one generation and quietly wrong on the next"},
+    {r:[["VISIBILITY","bare metal · accumulator readable","ok"],
+        ["READINGS","2 readings · second is higher · <b>resolution absent</b>","no"],
+        ["DERIVATION","not convertible — refused rather than multiplied by a guess","no"]],
+     v:"UNEVALUABLE · published without its resolution",k:"unev",
+     w:"a reading the exporter <span class=\"w\">never published</span> and a reading published <span class=\"w\">without its resolution</span> have different remedies\ncollapsing them sends the reader to look for a scrape that did happen"},
+    {r:[["VISIBILITY","<b>guest VM</b> · activity readable, energy counter not","no"],
         ["WINDOW","stated · 300.0 s","ok"],
-        ["SERIES","absent — nothing to configure, the series does not exist here","no"]],
-     v:"UNEVALUABLE · impossible, not missing",k:"unev",
-     w:"a property of <span class=\"w\">how the capacity was carved up</span>, not a gap in the pipeline\nthe pool is unmetered rather than metered at zero, and a watts-aware decision on it stays unevaluable while it is sold this way"},
-    {r:[["VISIBILITY","bare metal · accumulated counter readable","ok"],
-        ["READINGS","2 readings · second is <b>lower</b> than the first","no"],
-        ["DERIVATION","device reset or register wrap — two readings cannot tell them apart","no"]],
-     v:"UNEVALUABLE · counter went backwards",k:"unev",
-     w:"<span class=\"w\">refused rather than guessed</span> · either cause would produce a plausible number and only one of them would be true"}
+        ["SERIES","which series a guest can read is not settled by the published table","no"]],
+     v:"UNEVALUABLE · unknown, not impossible",k:"unev",
+     w:"schedulable and <span class=\"w\">not billable for what it drew</span> — a commercial fact, not a telemetry one\nrefused on uncertainty rather than on impossibility; one scrape from inside a guest settles it"}
   ];
   var i=-1,t=[],run=false;
   function go(){
@@ -644,6 +649,88 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
       why.innerHTML=s.w;st.textContent="complete";run=false;
       if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},4400));
     },reduce?0:340+rows.length*600+300));
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   13 — RE-ATTESTATION of a released right
+   ============================================================ */
+(function(){
+  var rail=$("attRail");if(!rail)return;
+  var st=$("attSt"),vd=$("attVd"),why=$("attWhy"),root=$("att");
+  var STATES=[
+    {k:"14 OCT · ISSUED",n:"STANDING",d:"Capacity stood behind the right at the moment it was cut, and the fingerprint records what.",t:"tradeable",c:"tr"},
+    {k:"02 NOV · RE-ATTESTED",n:"STANDING",d:"A node failed and was replaced inside the shed order. Exposure unchanged against issue.",t:"tradeable",c:"tr"},
+    {k:"21 NOV · RE-ATTESTED",n:"IMPAIRED",d:"Exposure has grown since issue. The shortfall is still reclaimable, and notice owed to tenants has not yet overtaken the notice the holder was promised.",t:"tradeable",c:"tr"},
+    {k:"03 DEC · RE-ATTESTED",n:"VOID",d:"Notice owed to tenants now exceeds the notice promised to the holder. On a firm right there is no mechanism to make the shortfall good.",t:"not tradeable",c:"nt"}
+  ];
+  var h="";
+  STATES.forEach(function(S){
+    h+='<div class="att-s"><span class="att-k">'+S.k+'</span>'+
+       '<span class="att-n">'+S.n+'</span><span class="att-d">'+S.d+'</span>'+
+       '<span class="att-t '+S.c+'">'+S.t+'</span></div>';
+  });
+  rail.innerHTML=h;
+  var CELLS=rail.querySelectorAll(".att-s"),t=[],run=false;
+
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    CELLS.forEach(function(c){c.className="att-s";});
+    st.textContent="re-attesting";vd.textContent="—";vd.className="vd";
+    why.innerHTML="walking the right forward through the estate…";
+    STATES.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        CELLS[i].classList.add("on");
+        if(S.n!=="STANDING")CELLS[i].classList.add("hit");
+        if(i===STATES.length-1){
+          vd.textContent="VOID · the holder learns before the recall, not during it";
+          vd.className="vd viol";
+          why.innerHTML="impaired is <span class=\"w\">deliberately tradeable</span> — a market that can only price good and worthless cannot price\n"+
+            "every attestation is recorded whether it passed or failed, and the refusal rate is published";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5200));
+        }
+      },reduce?0:420+i*1150));
+    });
+  }
+  onView(root,go,.18);
+})();
+
+/* ============================================================
+   14 — FIRM BACKLOG, and why it refuses to total
+   ============================================================ */
+(function(){
+  var rows=$("bkRows");if(!rows)return;
+  var st=$("bkSt"),vd=$("bkVd"),why=$("bkWhy"),root=$("bk");
+  var BOOK=[
+    {c:"Counterparty A",s:"committed tier · terms on file",n:"ceiling 320 · firm 280",v:"firm",k:"firm"},
+    {c:"Counterparty B",s:"committed tier · terms on file",n:"ceiling 180 · firm 180",v:"firm",k:"firm"},
+    {c:"Counterparty C",s:"on-demand · terms on file",n:"ceiling 240 · firm 0",v:"draw-only",k:"firm"},
+    {c:"Counterparty D",s:"committed tier · <b>no terms recorded</b>",n:"ceiling 300 · firm —",v:"not read",k:"none"}
+  ];
+  var t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    st.textContent="reading the book";vd.textContent="—";vd.className="vd";
+    why.innerHTML="summing what is underwritten, not what may be drawn…";
+    var h="";
+    BOOK.forEach(function(b){
+      h+='<div class="bk-r"><span class="bk-c">'+b.c+'<i>'+b.s+'</i></span>'+
+         '<span class="bk-n">'+b.n+'</span>'+
+         '<span class="bk-v '+b.k+'">'+b.v+'</span></div>';
+    });
+    rows.innerHTML=h;
+    var R=rows.querySelectorAll(".bk-r");
+    R.forEach(function(r,i){t.push(setTimeout(function(){r.classList.add("on");},reduce?0:340+i*560));});
+    t.push(setTimeout(function(){
+      vd.textContent="UNEVALUABLE · firm backlog, whole total";
+      vd.className="vd unev";
+      why.innerHTML="460 of the book is readable and <span class=\"w\">that number is not reported</span>\n"+
+        "a partial firm backlog is a smaller number presented as the whole — in the one direction that flatters";
+      st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5000));
+    },reduce?0:340+BOOK.length*560+360));
   }
   onView(root,go,.2);
 })();
