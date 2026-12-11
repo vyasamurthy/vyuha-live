@@ -734,4 +734,130 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   }
   onView(root,go,.2);
 })();
+
+/* ============================================================
+   15 — THE ARC: eight verbs over eleven stages
+   ============================================================ */
+(function(){
+  var rail=$("arcRail");if(!rail)return;
+  var st=$("arcSt"),vd=$("arcVd"),why=$("arcWhy"),root=$("arcI");
+  var V=[
+    {v:"BUY",n:"Buy it",d:"What to purchase, at what rate, and whether it still covers.",q:2},
+    {v:"STAND",n:"Stand it up",d:"Whether a site can exist, and whether it does.",q:8},
+    {v:"CARVE",n:"Carve it up",d:"What the fleet can be sold as, and in what units.",q:7},
+    {v:"SELL",n:"Sell it",d:"What has been promised, and whether the next may be.",q:4},
+    {v:"RUN",n:"Run it",d:"Who is owed what, where it goes, and what carries it.",q:12},
+    {v:"SERVE",n:"Serve it",d:"What is served, how fast, and whether it is still the model that was qualified.",q:12},
+    {v:"SETTLE",n:"Settle it",d:"What may be invoiced, and whether the promises cohere.",q:7},
+    {v:"RENEW",n:"Renew it",d:"What the iron is worth against what is still owed on it.",q:1}
+  ];
+  var h="";
+  V.forEach(function(S){
+    h+='<div class="arc-c'+(S.q===1?" thin":"")+'"><span class="arc-v">'+S.v+'</span>'+
+       '<span class="arc-n">'+S.n+'</span><span class="arc-d">'+S.d+'</span>'+
+       '<span class="arc-q">'+S.q+(S.q===1?" capability":" capabilities")+'</span></div>';
+  });
+  rail.innerHTML=h;
+  var C=rail.querySelectorAll(".arc-c"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    C.forEach(function(c){c.className="arc-c"+(c.querySelector(".arc-q").textContent.indexOf("1 ")===0?" thin":"");});
+    st.textContent="grouping";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="grouping the register by verb\u2026";
+    V.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        C[i].classList.add("on");
+        if(i===V.length-1){
+          vd.textContent="59 capabilities \u00b7 8 verbs \u00b7 nothing unassigned";
+          vd.className="vd";
+          why.innerHTML="the suite holds that <span class=\"w\">nothing is unassigned and nothing is assigned twice</span>\n"+
+            "renew is the thinnest verb at one capability, and that is reported rather than smoothed over";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5400));
+        }
+      },reduce?0:300+i*520));
+    });
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   16 — STRANDED: allocated is not producible
+   ============================================================ */
+(function(){
+  var rows=$("sdRows");if(!rows)return;
+  var st=$("sdSt"),vd=$("sdVd"),why=$("sdWhy"),root=$("sdI");
+  var R=[
+    {c:"Running",s:"gang complete, work in flight",n:"61 dev",t:"earning",k:"earn"},
+    {c:"Held below quorum",s:"gang of 8, four arrived, none can start",n:"22 dev",t:"stranded",k:"held"},
+    {c:"Mutual hold",s:"two jobs each holding what the other needs",n:"17 dev",t:"stranded",k:"held"},
+    {c:"Idle",s:"unallocated, available to admit against",n:"0 dev",t:"idle",k:""}
+  ];
+  var t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    st.textContent="reading";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="reading what the allocator reports\u2026";
+    var h="";
+    R.forEach(function(b){
+      h+='<div class="sd-r'+(b.k==="held"?" hit":"")+'"><span class="sd-c">'+b.c+'<i>'+b.s+'</i></span>'+
+         '<span class="sd-n">'+b.n+'</span>'+
+         '<span class="sd-t '+b.k+'">'+b.t+'</span></div>';
+    });
+    rows.innerHTML=h;
+    var E=rows.querySelectorAll(".sd-r");
+    E.forEach(function(r,i){t.push(setTimeout(function(){r.classList.add("on");},reduce?0:320+i*600));});
+    t.push(setTimeout(function(){
+      vd.textContent="reported utilisation 100% \u00b7 producible 61%";
+      vd.className="vd viol";
+      why.innerHTML="39 of 100 devices are allocated, earning nothing and <span class=\"w\">counted as busy</span>\n"+
+        "zero idle and a positive stranded figure is not a fully engaged site";
+      st.textContent="complete";run=false;
+      if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5200));
+    },reduce?0:320+R.length*600+380));
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   17 — ERROR BUDGET: the window that refuses to be one number
+   ============================================================ */
+(function(){
+  var rail=$("bdRail");if(!rail)return;
+  var st=$("bdSt"),vd=$("bdVd"),why=$("bdWhy"),root=$("bdI");
+  var W=[
+    {k:"SEPTEMBER",b:"99.97%",s:"Target 99.95. Budget spent 41%, burn well inside the window.",g:"within budget",c:"ok"},
+    {k:"OCTOBER",b:"99.91%",s:"Target 99.95. Burn rate 3.1\u00d7 over the trailing window.",g:"warn \u00b7 burning",c:"warn"},
+    {k:"NOVEMBER",b:"\u2014",s:"Target 99.95. 41% of the window has a measurement behind it; the rest has nothing behind it at all.",g:"unevaluable \u00b7 blind",c:"blind"}
+  ];
+  var h="";
+  W.forEach(function(S){
+    h+='<div class="bd-c'+(S.c==="blind"?" blind":"")+'"><span class="bd-k">'+S.k+'</span>'+
+       '<span class="bd-b">'+S.b+'</span><span class="bd-g '+S.c+'">'+S.g+'</span>'+
+       '<span class="bd-s">'+S.s+'</span></div>';
+  });
+  rail.innerHTML=h;
+  var C=rail.querySelectorAll(".bd-c"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    C.forEach(function(c,i){c.className="bd-c"+(W[i].c==="blind"?" blind":"");});
+    st.textContent="assessing";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="assessing the target against what was observed\u2026";
+    W.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        C[i].classList.add("on");
+        if(i===W.length-1){
+          vd.textContent="UNEVALUABLE \u00b7 severity BLIND";
+          vd.className="vd viol";
+          why.innerHTML="a quiet month and a dead collector read <span class=\"w\">identically</span> on every other surface in this market\n"+
+            "the window carries measured seconds apart from elapsed seconds, so the third case has somewhere to go";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5400));
+        }
+      },reduce?0:340+i*900));
+    });
+  }
+  onView(root,go,.2);
+})();
+
 })();

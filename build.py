@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -64,8 +64,13 @@ BANNED = [
     "LTTS", "L&T", "Larsen", "Plano", "Rackspace",
     "mobility-ad-adas", "medical-imaging", "shared-dev",   # tenant names
     "Kubecost", "CAST AI", "Run:ai", "SkyPilot", "Finout", # named only in the problem framing
-    "patent pending", "patent-pending", "Patent Pending",
 ]
+# "patent pending" was banned while nothing had been filed. The provisional
+# was filed on 23 November 2026, so the claim is true and the ban is retired.
+# The application number stays off the page: a filing receipt is not a
+# marketing asset and a number invites a lookup that discloses nothing useful.
+assert_("64/204,769" not in src and "64/204769" not in src,
+        "the application number must not appear on a public page")
 def low_early(t):
     return t.lower()
 
@@ -85,6 +90,54 @@ for pat in (r"ghp_[A-Za-z0-9]{20,}", r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PR
 order = ["LEGALITY", "PHYSICS", "DELIVERABILITY", "ECONOMICS", "PREFERENCE"]
 pos = [src.index(w) for w in order]
 assert_(pos == sorted(pos), "precedence classes appear out of order")
+
+# ---- v1.7.0: the arc, stranded capacity, the error budget, provenance ---
+for sec in ("arc", "strand", "budget", "provenance"):
+    assert_('id="%s"' % sec in src, "v1.7.0 section #%s missing" % sec)
+
+for el in ("arcRail", "arcSt", "arcVd", "arcWhy", "arcI",
+           "sdRows", "sdSt", "sdVd", "sdWhy", "sdI",
+           "bdRail", "bdSt", "bdVd", "bdWhy", "bdI"):
+    assert_('id="%s"' % el in src, "missing element id %s" % el)
+
+# the findings these four sections exist for
+assert_("Two descriptions of one product" in src,
+        "the arc exists because the register and the navigation disagreed")
+assert_("reports as fully utilised" in src,
+        "the stranded finding is the point of the utilisation section")
+assert_("two errors are not symmetric" in src.lower(),
+        "the atomic/elastic asymmetry must stay with the stranded finding")
+assert_("turns every dashboard" in src,
+        "the blind-collector finding is the point of the budget section")
+assert_("the single number was refused" in src,
+        "refusing one figure when floor and ceiling straddle exhaustion is the point")
+assert_("Nothing had been" in src,
+        "the LIVE-without-a-reading defect must stay on the page")
+assert_("what is invented is the fleet" in low_early(src),
+        "the reference lab is only honest if the invented part is named")
+
+# the capability register is quoted on the page; the counts must be the
+# register's own. 59 across eight verbs plus the ninth non-verb value.
+assert_("59 capabilities" in js, "the register total is not on the arc instrument")
+for verb in ("BUY", "STAND", "CARVE", "SELL", "RUN", "SERVE", "SETTLE", "RENEW"):
+    assert_('v:"%s"' % verb in js, "verb %s missing from the arc rail" % verb)
+assert_("thinnest verb" in js,
+        "renew being the thinnest verb is reported, not smoothed over")
+
+# The top nav is a flex row that wraps silently. Twelve links sit on one
+# line down to 1180px, thirteen do not, and a wrapped nav lands on the hero.
+# The full index lives in the footer, so the nav is a selection, not a map.
+_nav = re.search(r"<nav.*?</nav>", src, re.S)
+assert_(_nav is not None, "no nav block")
+_nlinks = len(re.findall(r"<a ", _nav.group(0))) - 1   # the brand is not a section link
+assert_(_nlinks <= 12, "%d nav links — the row wraps over the hero past 12" % _nlinks)
+
+# .lyr shipped in v1.6.0 with markup and no CSS rule anywhere
+assert_('class="lyr' in src, "the lyr component is used")
+assert_(".lyr-r{" in src, "lyr has markup but no rule — it shipped unstyled in v1.6.0")
+
+# the provisional is filed, so the page may now say so
+assert_("patent pending" in low_early(src), "the filed provisional is not claimed")
 
 # ---- v1.6.0: release, attestation, the book ----------------------------
 for sec in ("instrument", "book"):

@@ -536,6 +536,76 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 .bk-v.firm{color:var(--ok);border-color:rgba(46,125,82,.4)}
 .bk-v.none{color:var(--gold-deep);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
 
+/* ---- lyr: numbered findings (shipped unstyled in v1.6.0) ---- */
+.lyr{margin-top:28px;display:flex;flex-direction:column;gap:1px;background:var(--rule-dk)}
+.lyr-r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;
+  background:var(--navy-ink);padding:16px 18px}
+.lyr-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  color:var(--gold-lt);padding-top:2px}
+.lyr-v{font-size:14px;line-height:1.62;color:#B9C1DC;min-width:0}
+.lyr-v b{display:block;color:#E4E8F5;font-weight:600;margin-bottom:5px}
+.paper2 .lyr,.pad:not(.dark) .lyr{background:var(--rule)}
+.paper2 .lyr-r,.pad:not(.dark) .lyr-r{background:var(--paper)}
+.paper2 .lyr-k,.pad:not(.dark) .lyr-k{color:var(--gold-deep)}
+.paper2 .lyr-v,.pad:not(.dark) .lyr-v{color:var(--slate)}
+.paper2 .lyr-v b,.pad:not(.dark) .lyr-v b{color:var(--ink)}
+
+/* ---- arc: the eight verbs ---- */
+.arc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-dk);margin-top:4px}
+.arc-c{background:var(--navy-ink);padding:15px 13px 16px;opacity:.28;
+  transition:opacity .45s,background .45s}
+.arc-c.on{opacity:1;background:#141C44}
+.arc-c.thin.on{background:#1B1733}
+.arc-v{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.09em;color:#69739A}
+.arc-c.on .arc-v{color:var(--gold-lt)}
+.arc-n{display:block;font-size:14.5px;color:#E4E8F5;margin:5px 0 4px}
+.arc-d{display:block;font-size:11.5px;line-height:1.5;color:#8E97BA}
+.arc-q{display:block;margin-top:9px;font-family:"IBM Plex Mono",monospace;
+  font-size:10px;letter-spacing:.05em;color:#69739A}
+.arc-c.on .arc-q{color:#B9C1DC}
+.arc-c.thin.on .arc-q{color:var(--gold-lt)}
+
+/* ---- strand: allocated is not producible ---- */
+.sd{display:flex;flex-direction:column;gap:1px;background:var(--rule-dk);margin-top:4px}
+.sd-r{display:grid;grid-template-columns:minmax(0,1fr) 86px 92px;gap:12px;align-items:center;
+  background:var(--navy-ink);padding:13px 16px;opacity:.3;transition:opacity .4s,background .4s}
+.sd-r.on{opacity:1}
+.sd-r.hit{background:#1B1733}
+.sd-c{font-size:13.5px;color:#C4CBE2;min-width:0}
+.sd-c i{display:block;font-style:normal;font-size:11.5px;color:#79839F;margin-top:3px}
+.sd-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#E4E8F5;text-align:right}
+.sd-t{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;
+  padding:3px 8px;border:1px solid var(--rule-dk);text-align:center;white-space:nowrap;color:#8E97BA}
+.sd-t.earn{color:var(--ok-lt);border-color:rgba(46,125,82,.45)}
+.sd-t.held{color:var(--gold-lt);border-color:rgba(240,144,24,.45);background:rgba(240,144,24,.08)}
+
+/* ---- budget: three windows ---- */
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-dk);margin-top:4px}
+.bd-c{background:var(--navy-ink);padding:15px 14px 17px;opacity:.28;transition:opacity .45s,background .45s}
+.bd-c.on{opacity:1;background:#141C44}
+.bd-c.blind.on{background:#1B1733}
+.bd-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.06em;color:#69739A}
+.bd-c.on .bd-k{color:var(--gold-lt)}
+.bd-b{display:block;font-family:"IBM Plex Mono",monospace;font-size:19px;color:#E4E8F5;margin:8px 0 2px}
+.bd-s{display:block;font-size:11.5px;line-height:1.5;color:#8E97BA;margin-top:6px}
+.bd-g{display:block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.05em;padding:3px 8px;border:1px solid var(--rule-dk);
+  text-align:center;color:#8E97BA}
+.bd-g.ok{color:var(--ok-lt);border-color:rgba(46,125,82,.45)}
+.bd-g.warn{color:var(--gold-lt);border-color:rgba(240,144,24,.45)}
+.bd-g.blind{color:var(--crit-lt);border-color:rgba(176,58,58,.5);background:rgba(176,58,58,.08)}
+
+@media(max-width:900px){
+  .arc{grid-template-columns:repeat(2,1fr)}
+  .bd{grid-template-columns:1fr}
+  .sd-r{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  .sd-n{grid-column:1 / -1;text-align:left}
+  .lyr-r{grid-template-columns:40px minmax(0,1fr);gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.arc-c,.sd-r,.bd-c{opacity:1}}
+
 @media(max-width:900px){
   .att-rail{grid-template-columns:repeat(2,1fr)}
   .bk-r{grid-template-columns:minmax(0,1fr) auto;gap:9px}
@@ -551,12 +621,13 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <a class="brand" href="#top"><img src="LOGO_SRC" alt="Venture Vertex"><span class="bn">VYUHA</span></a>
     <div class="nav-links">
       <a href="#workflow">Workflow</a>
-      <a href="#category">The hand-off</a>
       <a href="#problem">Where it breaks</a>
+      <a href="#arc">The arc</a>
       <a href="#chain">The chain</a>
       <a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-      <a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#instrument">Release</a>
+      <a href="#energization">Energization</a><a href="#instrument">Release</a>
       <a href="#fabric">Lab fabric</a>
+      <a href="#budget">Measurement</a>
       <a href="#evidence">Evidence</a>
       <a href="#insights">Insights</a>
     </div>
@@ -607,6 +678,27 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           <span class="rp"><button id="wfBtn" type="button">Replay the workflow</button></span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="arc">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE ARC<br>EIGHT VERBS</div>
+    <div style="width:100%">
+      <h2 class="reveal">A product described one way and built another is a defect you <span class="em">ship to yourself</span>.</h2>
+      <p class="reveal">The console was grouped by four acts. The product was described outside it by six verbs. Two descriptions of one product is the exact defect this engine exists to find in other people&rsquo;s surfaces, arriving in its own information architecture &mdash; and nothing in a test suite catches it, because both descriptions were internally consistent.</p>
+      <p class="reveal">So the four acts became eight verbs, and the capability register is now grouped the way the product is described out loud. The verbs are contiguous runs of the eleven stages, not categories over them. The stages stay as the spine because they are a sequence in time, and the claim that the conjunction belongs to nobody rests on there being a chain in which each point tool owns one link truthfully and nothing owns the join.</p>
+      <p class="reveal">Six of the verbs are the market&rsquo;s own vocabulary. <em>Buy</em> and <em>renew</em> are the two ends that vocabulary drops, and they are where the purchase decision and the residual-value question live.</p>
+
+      <div class="inst dk reveal" id="arcI">
+        <div class="inst-hd"><span>CAPABILITY REGISTER &middot; GROUPED BY VERB</span><span class="st mono" id="arcSt">idle</span></div>
+        <div class="arc" id="arcRail"></div>
+        <div class="vd" id="arcVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="arcWhy">awaiting grouping</span></div>
+      </div>
+
+      <p class="reveal note" style="margin-top:26px">The ninth value in the table is not a verb. It holds the capabilities that are about the whole rather than about a step within it &mdash; the disagreement reading, the single pass over everything, the history. Filing those under one verb would be the same category error the arc was written to fix.</p>
     </div>
   </div>
 </section>
@@ -1090,6 +1182,78 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad" id="strand">
+  <div class="wrap act">
+    <div class="act-tag reveal">UTILISATION<br>STRANDED</div>
+    <div style="width:100%">
+      <h2 class="reveal">An estate in total deadlock reports as fully utilised, and reports it <span class="em">honestly</span>.</h2>
+      <p class="reveal">Stranded capacity appears in no idle figure. It is allocated, its demand was admitted, and the allocator, the dashboard and the billing export all agree the hardware is spoken for. Every instrument in the path measures allocation and calls the result utilisation, so the reading is not wrong about what it measured. It is answering a different question from the one being asked of it.</p>
+      <p class="reveal">The scheduler here already refuses to strand capacity on placements this engine makes. That says nothing about the estates it is now pointed at, which are scheduled by somebody else and overwhelmingly offer the partial placement it refuses.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">01</div><div class="lyr-v"><b>A hold below its quorum</b>Capacity reserved for a job that cannot start because the rest of its gang never arrived. Allocated, earning nothing, and indistinguishable from work.</div></div>
+        <div class="lyr-r"><div class="lyr-k">02</div><div class="lyr-v"><b>The mutual hold that will not resolve itself</b>Two jobs each holding what the other needs. No scheduler in the path is looking for the cycle, because each half is a legitimate allocation.</div></div>
+        <div class="lyr-r"><div class="lyr-k">03</div><div class="lyr-v"><b>The gap between free and producible</b>What a site reports free and what it can actually produce against are two numbers. Only one of them is published anywhere.</div></div>
+      </div>
+
+      <p class="reveal" style="margin-top:26px">Stranded is charged to the operator and added to the idle total rather than partitioned out of it, because it was never in that total to begin with. A site reporting zero idle and a positive stranded figure is not fully engaged, and this is the only place that says so.</p>
+
+      <h3 class="reveal" style="margin-top:clamp(40px,4.4vw,62px)">The two errors are not symmetric</h3>
+      <p class="reveal">Undeclared divisibility resolves to atomic rather than blocking, which breaks the rule the rest of the engine keeps. Deliberately: treating an elastic job as atomic delays it, and treating an atomic job as elastic strands its capacity indefinitely. The assumption is carried on the finding, so a reader knows which of the two they have. An undeclared quorum still blocks &mdash; the engine will assume all-or-nothing, but it will not invent how much.</p>
+
+      <div class="inst dk reveal" id="sdI">
+        <div class="inst-hd"><span>UTILISATION READING &middot; ONE SITE, ONE HOUR</span><span class="st mono" id="sdSt">idle</span></div>
+        <div class="sd" id="sdRows"></div>
+        <div class="vd" id="sdVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="sdWhy">awaiting reading</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad paper2" id="budget">
+  <div class="wrap act">
+    <div class="act-tag reveal">SETTLEMENT<br>ERROR BUDGET</div>
+    <div style="width:100%">
+      <h2 class="reveal">An outage large enough to take the collector with it turns every dashboard <span class="em">green</span>.</h2>
+      <p class="reveal">Zero failures observed out of zero events. Every burn-rate alert goes quiet and the panel reports health at the worst possible moment. A quiet month and a dead exporter produce the same reading on every other surface in this market, because both of them are an absence and only one shape of absence has anywhere to go.</p>
+      <p class="reveal">Here the window carries the seconds actually measured apart from the seconds elapsed, so the third case has somewhere to go. The verdict is <b>unevaluable</b> and the severity is <b>blind</b> &mdash; which is not a degraded version of healthy, and is not an outage either.</p>
+      <p class="reveal">The same refusal applies one level down. When the floor and the ceiling of the remaining budget straddle exhaustion, there is no single remaining figure to print. The pair is shown and the panel says the single number was refused, because printing the floor there is precisely the dashboard behaviour this module exists to not do.</p>
+
+      <div class="inst dk reveal" id="bdI">
+        <div class="inst-hd"><span>ERROR BUDGET &middot; THREE WINDOWS</span><span class="st mono" id="bdSt">idle</span></div>
+        <div class="bd" id="bdRail"></div>
+        <div class="vd" id="bdVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="bdWhy">awaiting assessment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="provenance">
+  <div class="wrap act">
+    <div class="act-tag reveal">PROVENANCE<br>MEASUREMENT</div>
+    <div style="width:100%">
+      <h2 class="reveal">The figure said live. Nothing had been <span class="em">connected</span>.</h2>
+      <p class="reveal">Three places in this engine claimed a measurement where none had been taken. None of them ever fired, because no customer feed had ever been connected &mdash; which is exactly why they survived. The first customer to grant a read-only metrics credential would have been shown generated figures under the name of their own feed.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">01</div><div class="lyr-v"><b>A placeholder stamped as a reading</b>The resolver generated a stand-in series, marked it live, and deleted the note admitting it was a stand-in. The rule it broke was four lines above it in its own docstring.</div></div>
+        <div class="lyr-r"><div class="lyr-k">02</div><div class="lyr-v"><b>Tests that asserted the stamp</b>Four tests checked the provenance label rather than whether a reading had occurred, so connecting a feed in a test made them pass. A test can hold a lie as firmly as a truth.</div></div>
+        <div class="lyr-r"><div class="lyr-k">03</div><div class="lyr-v"><b>A probe mistaken for a read</b>A second surface withdrew &ldquo;this figure is a placeholder&rdquo; whenever a health probe returned 200. A probe is an HTTP GET. It reads nothing, and was never meant to.</div></div>
+      </div>
+
+      <p class="reveal" style="margin-top:26px">Systems now declare what they read. Five of six declare nothing, which is accurate, and the placeholder admission is withdrawn only for a system something actually sources from. Two registries that each modelled connection separately now have one direction of truth between them, so a feed cannot read as connected on one page and absent on the next.</p>
+
+      <h3 class="reveal" style="margin-top:clamp(40px,4.4vw,62px)">A reference lab, so the metering half has been run against something</h3>
+      <p class="reveal">Six systems, none connected, and no way to connect one without a customer&rsquo;s cluster. So half of this platform had never been run end to end against anything at all.</p>
+      <p class="reveal">The reference lab is a real metrics store over a fleet that does not exist. The store, the scrape, the retention, the range queries and every provenance statement made about them are real. What is invented is the fleet. That distinction is the point rather than the caveat: the defect above was a stand-in being stamped as a reading, and here the stand-in is for the world while the engine is told nothing and simply reports what came back.</p>
+      <p class="reveal">A rig that cannot be told apart from a device is how that line gets crossed by accident. So the fixture publishes a series no real exporter has, sets a header on every response, binds to loopback only, lives outside the engine tree, and a test fails if anything inside the engine ever refers to it. It emits the vendor&rsquo;s own field names under the vendor&rsquo;s own label keys, read off the vendor record rather than guessed, because a fixture with the wrong label name makes a correct reader look broken: a metrics store answers a selector for a label that does not exist with no series, no error and no log line.</p>
+      <p class="reveal note" style="margin-top:22px">Before connecting, every field reports absent and names the feed that would supply it. After connecting, the figures carry the series they came from. There is no state in between, and that is the whole design.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad paper2" id="evidence">
   <div class="wrap act">
     <div class="act-tag reveal">STAGES 8&ndash;9<br>EVIDENCE</div>
@@ -1187,15 +1351,15 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="foot-top">
       <img src="LOGO_SRC" alt="Venture Vertex">
       <div class="foot-nav">
-        <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a>
+        <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#arc">The arc</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a><a href="#strand">Stranded</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
     </div>
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
-      <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication</span>
-      <span class="r">vyuha.live &middot; site v1.6.0 &middot; engine v0.19.0</span>
+      <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication &middot; patent pending</span>
+      <span class="r">vyuha.live &middot; site v1.7.0 &middot; engine v0.19.0</span>
     </div>
   </div>
 </footer>

@@ -24,6 +24,28 @@ const VPS=[[1680,1000],[1440,900],[1180,820],[900,1000],[768,1024],[430,932],[36
     });
     await pg.waitForTimeout(9000);
 
+    // v1.7.0 instruments: the arc rail, stranded capacity, the error budget.
+    // Asserted on their terminal verdict, not on "some cells appeared" — a
+    // one-shot timer that never fires still leaves the cells in the markup.
+    const v17=await pg.evaluate(()=>{
+      const t=i=>((document.getElementById(i)||{}).textContent||'').trim();
+      const lyr=document.querySelector('.lyr-r');
+      return {arc:document.querySelectorAll('#arcRail .arc-c.on').length, arcVd:t('arcVd'),
+              sd:document.querySelectorAll('#sdRows .sd-r.on').length,  sdVd:t('sdVd'),
+              bd:document.querySelectorAll('#bdRail .bd-c.on').length,  bdVd:t('bdVd'),
+              lyr:lyr?getComputedStyle(lyr).display:'NONE',
+              navRows:(()=>{const a=[...document.querySelectorAll('.nav-links a')];
+                return new Set(a.map(x=>Math.round(x.getBoundingClientRect().top))).size;})()};
+    });
+    if(v17.arc!==8) errs.push('arc rail lit '+v17.arc+'/8');
+    if(!/59 capabilities/.test(v17.arcVd)) errs.push('arc verdict: '+v17.arcVd);
+    if(v17.sd!==4) errs.push('stranded rows lit '+v17.sd+'/4');
+    if(!/producible 61%/.test(v17.sdVd)) errs.push('stranded verdict: '+v17.sdVd);
+    if(v17.bd!==3) errs.push('budget windows lit '+v17.bd+'/3');
+    if(!/BLIND/.test(v17.bdVd)) errs.push('budget verdict: '+v17.bdVd);
+    if(v17.lyr!=='grid') errs.push('lyr-r is '+v17.lyr+' — the v1.6.0 unstyled regression is back');
+    if(w>=1180 && v17.navRows!==1) errs.push('nav wraps into '+v17.navRows+' rows at '+w);
+
     const over=await pg.evaluate(vw=>{
       const bad=[];
       document.querySelectorAll('*').forEach(el=>{
