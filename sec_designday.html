@@ -1,0 +1,28 @@
+<section class="pad" id="designday">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE DAY<br>THERMAL</div>
+    <div style="width:100%">
+      <h2 class="reveal">Each part does less work. The building draws more power. <span class="em">Both halves move against you</span>.</h2>
+      <p class="reveal">Nameplate TDP assumes a part can reject its heat. Every power figure downstream inherits that assumption, and the chain has always applied a utilisation factor to it, which captures the gentle case: a part under real load draws less than its rating. It does not capture the case that bites.</p>
+      <p class="reveal">A part that cannot stay cool clocks down. So the fleet delivers less for the same count, and you buy more parts to hold the throughput target &mdash; and those extra parts draw power, in a building that is already working harder to move the heat. The two halves are usually estimated separately, by different people, and they do not cancel.</p>
+
+      <div class="inst dk reveal" id="ddI">
+        <div class="inst-hd">
+          <span>DESIGN DAY &mdash; ONE THROUGHPUT TARGET HELD CONSTANT</span>
+          <span class="st mono" id="ddSt">idle</span>
+        </div>
+        <div class="dd-stage">
+          <canvas id="ddCv" width="1600" height="620" role="img"
+            aria-label="A design day. Inlet temperature rises through the afternoon and the accelerators needed to hold one throughput target rise with it, while an unmeasured site believes the count never moves."></canvas>
+        </div>
+        <div class="dd-read" id="ddRead"></div>
+        <div class="vd" id="ddVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="ddWhy">awaiting design day</span></div>
+      </div>
+      <p class="note reveal">The derate curve, the resulting counts, the facility load and the rack figures are the engine's, at a declared PUE of 1.25 and a declared rack density. The shape of the day is illustrative; the response to it is not.</p>
+
+      <p class="reveal">The dashed line is the dangerous one. It is what a site believes when no measured curve has been recorded against the part it actually bought. Ask the engine in that state and it does not guess: it returns the question unevaluated, and hands the nameplate count straight back. The count that comes back is right only in the sense that nothing was done to it.</p>
+      <p class="reveal">That is the honest failure mode, and it is quiet. A flat line through a hot afternoon looks exactly like a site with excellent cooling. The difference between the two is a measurement nobody took, and it shows up as a shortfall on the hottest week of the year rather than as a warning in a model.</p>
+    </div>
+  </div>
+</section>

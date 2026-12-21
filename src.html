@@ -663,6 +663,37 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 }
 @media(prefers-reduced-motion:reduce){.sil-r,.inv-r,.bnd-c{opacity:1}.bnd-b i{transition:none}}
 
+/* -- v1.9.0: the design day ----------------------------------------- */
+.dd-stage{position:relative;background:var(--navy-ink);padding:0;overflow:hidden}
+#ddCv{display:block;width:100%;height:auto;max-width:100%}
+.dd-read{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-dk);
+  border-top:1px solid var(--rule-dk)}
+.dd-c{background:var(--navy-ink);padding:13px 16px;min-width:0}
+.dd-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.11em;color:#79839F}
+.dd-n{display:block;font-family:"IBM Plex Mono",monospace;font-size:22px;
+  color:#E4E8F5;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.dd-n.hot{color:var(--gold-lt)}
+.dd-n.bad{color:var(--crit-lt)}
+.dd-s{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  color:#69739A;margin-top:4px}
+@media(max-width:900px){.dd-read{grid-template-columns:repeat(2,1fr)}}
+
+/* -- v1.9.0: the market residual ------------------------------------ */
+.mk-stage{background:var(--navy-ink);overflow:hidden}
+#mkCv{display:block;width:100%;height:auto;max-width:100%}
+.mk-x{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-dk);
+  border-top:1px solid var(--rule-dk)}
+.mk-r{background:var(--navy-ink);padding:11px 16px;display:grid;
+  grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:baseline;
+  opacity:0;transition:opacity .45s}
+.mk-r.on{opacity:1}
+.mk-r b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  color:var(--gold-lt);font-weight:500}
+.mk-r span{font-size:12px;line-height:1.55;color:#8E97BA;min-width:0}
+
+
+
 
 @media(max-width:900px){
   .att-rail{grid-template-columns:repeat(2,1fr)}
@@ -1266,6 +1297,35 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad" id="designday">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE DAY<br>THERMAL</div>
+    <div style="width:100%">
+      <h2 class="reveal">Each part does less work. The building draws more power. <span class="em">Both halves move against you</span>.</h2>
+      <p class="reveal">Nameplate TDP assumes a part can reject its heat. Every power figure downstream inherits that assumption, and the chain has always applied a utilisation factor to it, which captures the gentle case: a part under real load draws less than its rating. It does not capture the case that bites.</p>
+      <p class="reveal">A part that cannot stay cool clocks down. So the fleet delivers less for the same count, and you buy more parts to hold the throughput target &mdash; and those extra parts draw power, in a building that is already working harder to move the heat. The two halves are usually estimated separately, by different people, and they do not cancel.</p>
+
+      <div class="inst dk reveal" id="ddI">
+        <div class="inst-hd">
+          <span>DESIGN DAY &mdash; ONE THROUGHPUT TARGET HELD CONSTANT</span>
+          <span class="st mono" id="ddSt">idle</span>
+        </div>
+        <div class="dd-stage">
+          <canvas id="ddCv" width="1600" height="620" role="img"
+            aria-label="A design day. Inlet temperature rises through the afternoon and the accelerators needed to hold one throughput target rise with it, while an unmeasured site believes the count never moves."></canvas>
+        </div>
+        <div class="dd-read" id="ddRead"></div>
+        <div class="vd" id="ddVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="ddWhy">awaiting design day</span></div>
+      </div>
+      <p class="note reveal">The derate curve, the resulting counts, the facility load and the rack figures are the engine's, at a declared PUE of 1.25 and a declared rack density. The shape of the day is illustrative; the response to it is not.</p>
+
+      <p class="reveal">The dashed line is the dangerous one. It is what a site believes when no measured curve has been recorded against the part it actually bought. Ask the engine in that state and it does not guess: it returns the question unevaluated, and hands the nameplate count straight back. The count that comes back is right only in the sense that nothing was done to it.</p>
+      <p class="reveal">That is the honest failure mode, and it is quiet. A flat line through a hot afternoon looks exactly like a site with excellent cooling. The difference between the two is a measurement nobody took, and it shows up as a shortfall on the hottest week of the year rather than as a warning in a model.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad paper2" id="silicon">
   <div class="wrap act">
     <div class="act-tag reveal">THE UNIT<br>SILICON</div>
@@ -1339,6 +1399,33 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="vd" id="bdVd">&mdash;</div>
         <div class="inst-ft"><span class="mono" id="bdWhy">awaiting assessment</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad paper2" id="market">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE MARKET<br>RESIDUAL</div>
+    <div style="width:100%">
+      <h2 class="reveal">Every book balances. <span class="em">The market does not</span>.</h2>
+      <p class="reveal">An operator with capacity energizing in March quotes it into four pipelines, because three of them will not close. That is not fraud. It is how any constrained business sells against uncertainty, and every one of those books is defensible on its own terms.</p>
+      <p class="reveal">The intra-operator check catches the easy version: is this site promised past its own installed count. It is necessary, and it cannot see the question that matters at this point in the cycle, because every operator in a market is quoting into the same scarce supply and none of them can see the others' books.</p>
+
+      <div class="inst dk reveal" id="mkI">
+        <div class="inst-hd">
+          <span>MARKET RESIDUAL &mdash; LIVE OFFERS AGAINST AVAILABLE CAPACITY</span>
+          <span class="st mono" id="mkSt">idle</span>
+        </div>
+        <div class="mk-stage"><canvas id="mkCv" width="1600" height="300" role="img"
+          aria-label="Live offers from many operators stacking against one market's available capacity, overflowing it by nearly two to one."></canvas></div>
+        <div class="mk-x" id="mkX"></div>
+        <div class="vd" id="mkVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="mkWhy">awaiting the book</span></div>
+      </div>
+      <p class="note reveal">Ratio, residual, exclusions and the statement are the engine's, for one illustrative market on one date.</p>
+
+      <p class="reveal">Two offers are set aside before the arithmetic starts, and the reasons are the interesting part. A signed offer is a commitment already carried in the block's committed figure, so counting it here too would be the double count this check exists to refuse. A lapsed one is not live and has no claim on anything.</p>
+      <p class="reveal">And the engine names nobody. Which offers close is a commercial question that arithmetic cannot answer, and pointing at one operator on the strength of a ratio would defame them with what is really a gap in the data. The finding is about the market. It has to stay that way to be worth publishing.</p>
     </div>
   </div>
 </section>
@@ -1488,7 +1575,9 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <img src="LOGO_SRC" alt="Venture Vertex">
       <div class="foot-nav">
         <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#arc">The arc</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a><a href="#silicon">The unit of sale</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a><a href="#designday">The design day</a>
+          <a href="#silicon">The unit of sale</a>
+          <a href="#market">The market residual</a>
           <a href="#strand">Stranded</a>
           <a href="#inverse">The inverse solve</a>
           <a href="#boundary">What it will not do</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>

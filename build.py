@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -257,6 +257,33 @@ assert_("upper bound, not an answer" in src, "the inverse ladder lost its caveat
 # markup uses must have a rule.
 for _cls in (".sil-r{", ".inv-r{", ".bnd-c{", ".sil-o{", ".inv-o{", ".bnd-b{"):
     assert_(_cls in src, "%s has markup but no rule" % _cls)
+
+# -- v1.9.0: the design day ------------------------------------------------
+# The table the animation interpolates is engine output: thermal.derate ->
+# required_count -> power.facility_kw/rack_count, at PUE 1.25 and 120 kW per
+# rack, holding one throughput target. A later edit that nudges a figure to
+# look better breaks the only claim the section makes.
+assert_('id="designday"' in src, "the design day section is missing")
+for _row in ("[30,1000,744,6]", "[42,1613,1200,10]", "[38,1266,942,8]"):
+    assert_(_row in src.replace(" ", ""), "design-day row %s is not the engine's" % _row)
+assert_("no curve recorded" in src,
+        "the unevaluable case is the point of the chart and must be drawn")
+assert_("UNEVALUABLE" in src or "unevaluated" in src,
+        "the engine's refusal must be named, not implied")
+for _cls in (".dd-stage{", ".dd-read{", ".dd-c{", ".dd-n{"):
+    assert_(_cls in src, "%s has markup but no rule" % _cls)
+assert_("#ddCv" in src, "the canvas has no rule and will render at its attribute size")
+
+# the market residual: engine output for one illustrative market
+assert_('id="market"' in src, "the market residual section is missing")
+for _f in ("RESIDUAL=4900", "LIVE=9600", "RATIO=1.96", "OWED=4700"):
+    assert_(_f in src.replace(" ", ""), "market figure %s is not the engine's" % _f)
+assert_("no operator named" in src and "defame" in src,
+        "the refusal to name an operator is the point and must stay on the page")
+assert_(src.count("EXCLUDED") >= 1, "the two excluded offers carry the reasoning")
+for _cls in (".mk-stage{", ".mk-x{", ".mk-r{"):
+    assert_(_cls in src, "%s has markup but no rule" % _cls)
+assert_("#mkCv" in src, "the market canvas has no rule")
 
 out = HERE / ("vyuha-website-v%s.html" % VERSION)
 out.write_text(src)

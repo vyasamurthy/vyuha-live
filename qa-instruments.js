@@ -24,7 +24,7 @@ async function run(b, w, h, reduce) {
 
   // scroll each INSTRUMENT into view, not its section: the panels sit below
   // the prose and correctly stay paused while off screen.
-  for (const id of ['silI', 'invI', 'bndI', 'arcI']) {
+  for (const id of ['silI', 'invI', 'bndI', 'arcI', 'ddI', 'mkI']) {
     // reveals above the panel change height as they fire, so scroll, let it
     // settle, and scroll again before timing anything.
     for (let k = 0; k < 3; k++) {
@@ -56,6 +56,16 @@ async function run(b, w, h, reduce) {
       bndOn: document.querySelectorAll('#bndRail .bnd-c.on').length,
       bndWhy: t('bndWhy').trim(),
       arcVd: t('arcVd').trim(),
+      ddSt: t('ddSt').trim(), ddWhy: t('ddWhy').trim(), ddVd: t('ddVd').trim(),
+      ddCells: [...document.querySelectorAll('#ddRead .dd-n')].map(e => e.textContent.trim()),
+      ddPainted: (() => { const c = document.getElementById('ddCv');
+        if (!c) return 0; const d = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })(),
+      mkSt: t('mkSt').trim(), mkWhy: t('mkWhy').trim(), mkVd: t('mkVd').trim(),
+      mkRows: document.querySelectorAll('#mkX .mk-r.on').length,
+      mkPainted: (() => { const c = document.getElementById('mkCv');
+        if (!c) return 0; const d = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })(),
       silDisp: disp('.sil-r'), invDisp: disp('.inv-r'), bndDisp: disp('.bnd-c'),
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
     };
@@ -77,6 +87,18 @@ async function run(b, w, h, reduce) {
   ck('sil-r rule reachable', r.silDisp === 'grid', r.silDisp);
   ck('inv-r rule reachable', r.invDisp === 'grid', r.invDisp);
   ck('bnd-c rule reachable', r.bndDisp === 'block', r.bndDisp);
+  // the design day: the readouts must rest on the engine's peak row
+  ck('design day runs the full 24h', /24h/.test(r.ddSt), r.ddSt);
+  ck('design day rests on the peak', r.ddCells.join('|') === '42.0|1613|1200|10', r.ddCells);
+  ck('design day verdict', /more accelerators/.test(r.ddVd), r.ddVd.slice(0, 50));
+  ck('design day canvas painted', r.ddPainted > 100000, r.ddPainted);
+  ck('design day names the cost', /bought by the weather/.test(r.ddWhy), r.ddWhy.slice(0, 60));
+  // the market residual
+  ck('market reaches 1.96x', r.mkSt === '1.96\u00d7', r.mkSt);
+  ck('market 2 exclusions shown', r.mkRows === 2, r.mkRows);
+  ck('market names nobody', /no operator named/.test(r.mkWhy), r.mkWhy);
+  ck('market verdict', /owed and not exist/.test(r.mkVd), r.mkVd.slice(0, 60));
+  ck('market canvas painted', r.mkPainted > 40000, r.mkPainted);
   ck('no horizontal overflow', r.overflow === false);
 
   await ctx.close();
@@ -88,6 +110,6 @@ async function run(b, w, h, reduce) {
   await run(b, 430, 932, false);
   await run(b, 1440, 900, true);
   await b.close();
-  console.log('\n' + (fails ? fails + ' CHECK(S) FAILED' : 'ALL v1.8.0 CHECKS PASS'));
+  console.log('\n' + (fails ? fails + ' CHECK(S) FAILED' : 'ALL v1.9.0 CHECKS PASS'));
   process.exit(fails ? 1 : 0);
 })();

@@ -1042,4 +1042,324 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   onView(root,go,.2);
 })();
 
+
+/* 21 · the design day — thermal feedback over 24 hours --------------
+   Inlet temperature follows a diurnal shape. The accelerators needed to hold
+   ONE throughput target follow the engine's measured derate curve, and the
+   facility load follows the larger count. The dashed trace is what a site
+   believes when no curve has been recorded: the engine returns UNEVALUABLE
+   and hands the nameplate count back unchanged.                        */
+(function(){
+  var root=document.getElementById("ddI"),cv=document.getElementById("ddCv"),
+      read=document.getElementById("ddRead"),st=document.getElementById("ddSt"),
+      vd=document.getElementById("ddVd"),why=document.getElementById("ddWhy");
+  if(!root||!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+
+  /* engine output, PUE 1.25, 120 kW/rack, target held at 1000 nameplate */
+  var TABLE=[[30,1000,744,6],[32,1042,775,7],[34,1087,808,7],[36,1163,865,7],
+             [38,1266,942,8],[40,1409,1048,9],[42,1613,1200,10]];
+  var RATED=30, NAMEPLATE=1000;
+
+  function lerpRow(t){
+    if(t<=TABLE[0][0])return TABLE[0].slice();
+    if(t>=TABLE[TABLE.length-1][0])return TABLE[TABLE.length-1].slice();
+    for(var i=0;i<TABLE.length-1;i++){
+      var a=TABLE[i],b=TABLE[i+1];
+      if(t>=a[0]&&t<=b[0]){
+        var u=(t-a[0])/(b[0]-a[0]);
+        return [t, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u, a[3]+(b[3]-a[3])*u];
+      }
+    }
+    return TABLE[0].slice();
+  }
+  /* a day: cool before dawn, peak mid-afternoon */
+  function inletAt(h){
+    /* cool before dawn, peak at 15:00, falling back after sunset */
+    var x=(h-15)/(h<15?8.5:6.5);
+    return 42 - 12*Math.min(1,x*x);
+  }
+
+  var PAD={l:66,r:66,t:34,b:46};
+  var PW=W-PAD.l-PAD.r, PH=H-PAD.t-PAD.b;
+  function X(h){ return PAD.l + h/24*PW; }
+  function YP(n){ return PAD.t + PH - (n-900)/(1700-900)*PH; }   /* parts axis */
+  function YT(c){ return PAD.t + PH - (c-28)/(44-28)*PH; }       /* temp axis  */
+
+  function css(n){ return getComputedStyle(document.documentElement)
+                     .getPropertyValue(n).trim(); }
+
+  function frame(hNow){
+    var GOLD=css("--gold")||"#F09018", GOLDL=css("--gold-lt")||"#F7B948",
+        CRIT=css("--crit-lt")||"#FF7A68", INK=css("--navy-ink")||"#0B1029",
+        RULE="rgba(246,247,251,.10)", MUTE="#69739A", BONE="#E4E8F5";
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=INK; ctx.fillRect(0,0,W,H);
+
+    /* grid and hour ticks */
+    ctx.strokeStyle=RULE; ctx.lineWidth=1;
+    for(var h=0;h<=24;h+=3){
+      ctx.beginPath(); ctx.moveTo(X(h),PAD.t); ctx.lineTo(X(h),PAD.t+PH); ctx.stroke();
+    }
+    ctx.font="500 20px 'IBM Plex Mono', monospace"; ctx.fillStyle=MUTE;
+    ctx.textAlign="center";
+    for(h=0;h<=24;h+=6){ ctx.fillText((h<10?"0":"")+h+":00", X(h), PAD.t+PH+30); }
+
+    /* the nameplate line — what an unmeasured site believes */
+    ctx.save();
+    ctx.strokeStyle=MUTE; ctx.lineWidth=2.5; ctx.setLineDash([10,8]);
+    ctx.beginPath(); ctx.moveTo(PAD.l,YP(NAMEPLATE)); ctx.lineTo(PAD.l+PW,YP(NAMEPLATE));
+    ctx.stroke(); ctx.restore();
+    ctx.textAlign="left"; ctx.fillStyle=MUTE;
+    ctx.font="500 19px 'IBM Plex Mono', monospace";
+    ctx.fillText("no curve recorded \u2192 1000, all day", PAD.l+10, YP(NAMEPLATE)-14);
+
+    /* temperature trace */
+    ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.globalAlpha=.55;
+    ctx.beginPath();
+    for(h=0;h<=hNow;h+=0.2){ var y=YT(inletAt(h)); if(h===0)ctx.moveTo(X(h),y); else ctx.lineTo(X(h),y); }
+    ctx.stroke(); ctx.globalAlpha=1;
+
+    /* parts-needed trace, filled */
+    ctx.beginPath();
+    ctx.moveTo(X(0),PAD.t+PH);
+    for(h=0;h<=hNow;h+=0.2){ ctx.lineTo(X(h),YP(lerpRow(inletAt(h))[1])); }
+    ctx.lineTo(X(hNow),PAD.t+PH); ctx.closePath();
+    var g=ctx.createLinearGradient(0,PAD.t,0,PAD.t+PH);
+    g.addColorStop(0,"rgba(255,122,104,.26)"); g.addColorStop(1,"rgba(255,122,104,0)");
+    ctx.fillStyle=g; ctx.fill();
+
+    ctx.strokeStyle=CRIT; ctx.lineWidth=3.5; ctx.lineJoin="round";
+    ctx.beginPath();
+    for(h=0;h<=hNow;h+=0.2){ var yy=YP(lerpRow(inletAt(h))[1]); if(h===0)ctx.moveTo(X(h),yy); else ctx.lineTo(X(h),yy); }
+    ctx.stroke();
+
+    /* playhead */
+    var row=lerpRow(inletAt(hNow));
+    ctx.strokeStyle="rgba(246,247,251,.30)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(X(hNow),PAD.t); ctx.lineTo(X(hNow),PAD.t+PH); ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(hNow),YP(row[1]),8,0,Math.PI*2);
+    ctx.fillStyle=CRIT; ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(hNow),YT(inletAt(hNow)),6,0,Math.PI*2);
+    ctx.fillStyle=GOLDL; ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=3; ctx.stroke();
+
+    /* axis labels */
+    ctx.font="500 19px 'IBM Plex Mono', monospace";
+    ctx.textAlign="left"; ctx.fillStyle=CRIT;
+    ctx.fillText("accelerators", PAD.l-50, PAD.t-12);
+    ctx.textAlign="right"; ctx.fillStyle=GOLDL;
+    ctx.fillText("inlet \u00b0C", PAD.l+PW+50, PAD.t-12);
+    ctx.font="500 17px 'IBM Plex Mono', monospace";
+    ctx.textAlign="right"; ctx.fillStyle=MUTE;
+    [1600,1400,1200,1000].forEach(function(v){ ctx.fillText(v, PAD.l-12, YP(v)+6); });
+    ctx.textAlign="left";
+    [42,38,34,30].forEach(function(v){ ctx.fillText(v+"\u00b0", PAD.l+PW+12, YT(v)+6); });
+
+    /* the peak, once the day has gone past it */
+    if(hNow>15.2){
+      var pr=lerpRow(inletAt(15));
+      ctx.save();
+      ctx.strokeStyle="rgba(255,122,104,.40)"; ctx.lineWidth=1.5; ctx.setLineDash([5,5]);
+      ctx.beginPath(); ctx.moveTo(X(15),YP(pr[1])); ctx.lineTo(X(15),PAD.t+PH); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle=CRIT; ctx.textAlign="center";
+      ctx.font="500 18px 'IBM Plex Mono', monospace";
+      ctx.fillText("peak 1613", X(15), YP(pr[1])-18);
+    }
+  }
+
+  var CELLS=[["inlet","\u00b0C"],["accelerators","to hold the target"],
+             ["facility load","kW"],["racks","at 120 kW"]];
+  var cells=[];
+  CELLS.forEach(function(c){
+    var d=document.createElement("div"); d.className="dd-c";
+    d.innerHTML='<span class="dd-k"></span><span class="dd-n">&mdash;</span><span class="dd-s"></span>';
+    d.children[0].textContent=c[0]; d.children[2].textContent=c[1];
+    read.appendChild(d); cells.push(d);
+  });
+
+  function paint(h){
+    var inl=inletAt(h), row=lerpRow(inl);
+    frame(h);
+    var hot=inl>RATED+0.5;
+    cells[0].children[1].textContent=inl.toFixed(1);
+    cells[0].children[1].className="dd-n"+(hot?" hot":"");
+    cells[1].children[1].textContent=Math.round(row[1]);
+    cells[1].children[1].className="dd-n"+(row[1]>NAMEPLATE+1?" bad":"");
+    cells[2].children[1].textContent=Math.round(row[2]);
+    cells[2].children[1].className="dd-n"+(row[2]>750?" bad":"");
+    cells[3].children[1].textContent=Math.round(row[3]);
+    cells[3].children[1].className="dd-n"+(row[3]>6?" bad":"");
+    if(st)st.textContent=(h<10?"0":"")+Math.floor(h)+":"+
+      (Math.floor((h%1)*60)<10?"0":"")+Math.floor((h%1)*60);
+    if(why)why.textContent=hot
+      ? "inlet "+inl.toFixed(1)+" \u00b0C \u00b7 "+(inl-RATED).toFixed(1)+
+        " above rated \u00b7 "+(Math.round(row[1])-NAMEPLATE)+" parts added to hold the same target"
+      : "inlet "+inl.toFixed(1)+" \u00b0C \u00b7 at or below rated \u00b7 nameplate holds";
+  }
+
+  var TERM="peak 42.0 \u00b0C \u00b7 1613 parts \u00b7 1200 kW \u00b7 613 parts and 456 kW "+
+           "bought by the weather, for the same delivered work";
+  function finish(){
+    /* the day is drawn whole, but the readouts rest on the peak, which is
+       what the verdict below them is about */
+    var pr=lerpRow(inletAt(15));
+    cells[0].children[1].textContent="42.0"; cells[0].children[1].className="dd-n hot";
+    cells[1].children[1].textContent=Math.round(pr[1]); cells[1].children[1].className="dd-n bad";
+    cells[2].children[1].textContent=Math.round(pr[2]); cells[2].children[1].className="dd-n bad";
+    cells[3].children[1].textContent=Math.round(pr[3]); cells[3].children[1].className="dd-n bad";
+    if(st)st.textContent="24h \u00b7 at peak 15:00";
+    if(vd)vd.innerHTML='<b>Sixty-one per cent more accelerators, and sixty-one per cent more power.</b> '+
+      'Neither half is visible from the other side of the room, and the dashed line is what the '+
+      'site reports while both are happening.';
+    if(why)why.textContent=TERM;
+  }
+
+  var t=null,raf=null,h=0;
+  function tick(ts){
+    if(!vis(root)){ raf=null; t=setTimeout(function(){ raf=requestAnimationFrame(tick); },600); return; }
+    h+=0.17;
+    if(h>=24){ h=24; paint(h); finish(); return; }
+    paint(h);
+    raf=requestAnimationFrame(tick);
+  }
+  function go(){
+    if(reduce){ paint(24); finish(); return; }
+    if(st)st.textContent="00:00";
+    paint(0);
+    t=setTimeout(function(){ raf=requestAnimationFrame(tick); },420);
+  }
+  onView(root,go,.2);
+})();
+
+
+/* 22 · the market residual — live offers against available capacity ---
+   Engine output for one illustrative market: ratio 1.96, live 9600 against
+   a residual of 4900, two offers excluded with reasons, and no operator
+   named because arithmetic cannot say which offers close.               */
+(function(){
+  var root=document.getElementById("mkI"),cv=document.getElementById("mkCv"),
+      xw=document.getElementById("mkX"),st=document.getElementById("mkSt"),
+      vd=document.getElementById("mkVd"),why=document.getElementById("mkWhy");
+  if(!root||!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+
+  var RESIDUAL=4900, LIVE=9600, RATIO=1.96, OWED=4700;
+  /* ten live offers, in the order the engine counted them */
+  var OFFERS=[900,1100,1400,800,1000,900,700,1200,600,1000];
+  var EXCLUDED=[
+    ["signed","it is a commitment and is already counted in the block's committed figure. Counting it here too would be the double count this check exists to refuse."],
+    ["lapsed","the offer is not live and has no claim on anything."]
+  ];
+
+  var PAD={l:60,r:60,t:92,b:50};
+  var PW=W-PAD.l-PAD.r;
+  var SCALE=PW/(LIVE*1.04);                 /* the bar must fit the overflow */
+  function wOf(n){ return n*SCALE; }
+
+  function css(n){ return getComputedStyle(document.documentElement)
+                     .getPropertyValue(n).trim(); }
+
+  function draw(shown, ratioNow){
+    var GOLD=css("--gold")||"#F09018", GOLDL=css("--gold-lt")||"#F7B948",
+        CRIT=css("--crit-lt")||"#FF7A68", OK=css("--ok-lt")||"#5BD1AE",
+        INK=css("--navy-ink")||"#0B1029", MUTE="#69739A";
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=INK; ctx.fillRect(0,0,W,H);
+
+    var barY=PAD.t+38, barH=72;
+
+    /* the capacity that exists */
+    ctx.fillStyle="rgba(91,209,174,.13)";
+    ctx.fillRect(PAD.l,barY,wOf(RESIDUAL),barH);
+    ctx.strokeStyle=OK; ctx.lineWidth=2;
+    ctx.strokeRect(PAD.l+1,barY+1,wOf(RESIDUAL)-2,barH-2);
+
+    ctx.font="500 19px 'IBM Plex Mono', monospace"; ctx.textAlign="left";
+    ctx.fillStyle=OK;
+    ctx.fillText("available  4,900", PAD.l, barY-14);
+
+    /* offers, stacked in counting order */
+    var x=PAD.l, total=0;
+    for(var i=0;i<shown;i++){
+      var n=OFFERS[i], w=wOf(n);
+      var over = (total+n) > RESIDUAL;
+      ctx.fillStyle = over ? "rgba(255,122,104,.30)" : "rgba(246,247,251,.13)";
+      ctx.fillRect(x+1.5,barY+9,w-3,barH-18);
+      ctx.strokeStyle = over ? CRIT : "rgba(246,247,251,.34)";
+      ctx.lineWidth=1.5;
+      ctx.strokeRect(x+1.5,barY+9,w-3,barH-18);
+      total+=n; x+=w;
+    }
+
+    /* the line where capacity runs out */
+    ctx.save();
+    ctx.strokeStyle=OK; ctx.lineWidth=2.5; ctx.setLineDash([7,6]);
+    ctx.beginPath(); ctx.moveTo(PAD.l+wOf(RESIDUAL),barY-30);
+    ctx.lineTo(PAD.l+wOf(RESIDUAL),barY+barH+34); ctx.stroke(); ctx.restore();
+
+    /* what is offered so far */
+    ctx.fillStyle = total>RESIDUAL ? CRIT : "#E4E8F5";
+    ctx.textAlign="left";
+    ctx.font="500 21px 'IBM Plex Mono', monospace";
+    ctx.fillText("live offers  "+total.toLocaleString(), PAD.l, barY+barH+40);
+
+    if(total>RESIDUAL){
+      ctx.fillStyle=CRIT; ctx.textAlign="right";
+      ctx.font="500 19px 'IBM Plex Mono', monospace";
+      ctx.fillText("owed and not existing  "+(total-RESIDUAL).toLocaleString(),
+                   PAD.l+PW, barY+barH+40);
+    }
+
+    /* the ratio, counting up */
+    ctx.textAlign="right";
+    ctx.font="500 52px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = ratioNow>=1 ? CRIT : "#E4E8F5";
+    ctx.fillText(ratioNow.toFixed(2)+"\u00d7", PAD.l+PW, barY-46);
+    ctx.font="500 17px 'IBM Plex Mono', monospace"; ctx.fillStyle=MUTE;
+    ctx.fillText("offered to available", PAD.l+PW, barY-20);
+  }
+
+  var rows=[];
+  EXCLUDED.forEach(function(e){
+    var d=document.createElement("div"); d.className="mk-r";
+    d.innerHTML="<b></b><span></span>";
+    d.children[0].textContent="EXCLUDED \u00b7 "+e[0];
+    d.children[1].textContent=e[1];
+    xw.appendChild(d); rows.push(d);
+  });
+
+  var TERM="2 blocks \u00b7 10 live offers counted, 2 excluded \u00b7 no operator named";
+  function finish(){
+    draw(OFFERS.length, RATIO);
+    rows.forEach(function(r){ r.className="mk-r on"; });
+    if(st)st.textContent="1.96\u00d7";
+    if(vd)vd.innerHTML='<b>If every live offer were signed, 4,700 accelerators '+
+      'would be owed and not exist.</b> Each operator\u2019s own book is defensible. '+
+      'The market\u2019s is not, and nobody holds it.';
+    if(why)why.textContent=TERM;
+  }
+
+  var i=0,t=null,shownTotal=0;
+  function step(){
+    if(!vis(root)){ t=setTimeout(step,600); return; }
+    i++;
+    shownTotal+=OFFERS[i-1];
+    draw(i, Math.min(RATIO, shownTotal/RESIDUAL));
+    if(st)st.textContent="offer "+i+" of 10";
+    if(why)why.textContent = shownTotal>RESIDUAL
+      ? "offer "+i+" \u00b7 past the capacity that exists \u00b7 every book still balances"
+      : "offer "+i+" \u00b7 within available capacity";
+    if(i<OFFERS.length){ t=setTimeout(step,420); } else finish();
+  }
+  function go(){
+    if(reduce){ finish(); return; }
+    draw(0,0);
+    if(st)st.textContent="counting";
+    t=setTimeout(step,420);
+  }
+  onView(root,go,.2);
+})();
+
 })();
