@@ -38,7 +38,7 @@ const VPS=[[1680,1000],[1440,900],[1180,820],[900,1000],[768,1024],[430,932],[36
                 return new Set(a.map(x=>Math.round(x.getBoundingClientRect().top))).size;})()};
     });
     if(v17.arc!==8) errs.push('arc rail lit '+v17.arc+'/8');
-    if(!/59 capabilities/.test(v17.arcVd)) errs.push('arc verdict: '+v17.arcVd);
+    if(!/86 capabilities/.test(v17.arcVd)) errs.push('arc verdict: '+v17.arcVd);
     if(v17.sd!==4) errs.push('stranded rows lit '+v17.sd+'/4');
     if(!/producible 61%/.test(v17.sdVd)) errs.push('stranded verdict: '+v17.sdVd);
     if(v17.bd!==3) errs.push('budget windows lit '+v17.bd+'/3');

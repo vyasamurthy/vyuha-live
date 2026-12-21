@@ -742,14 +742,14 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   var rail=$("arcRail");if(!rail)return;
   var st=$("arcSt"),vd=$("arcVd"),why=$("arcWhy"),root=$("arcI");
   var V=[
-    {v:"BUY",n:"Buy it",d:"What to purchase, at what rate, and whether it still covers.",q:2},
-    {v:"STAND",n:"Stand it up",d:"Whether a site can exist, and whether it does.",q:8},
+    {v:"BUY",n:"Buy it",d:"What to purchase, at what rate, and whether it still covers.",q:15},
+    {v:"STAND",n:"Stand it up",d:"Whether a site can exist, and whether it does.",q:14},
     {v:"CARVE",n:"Carve it up",d:"What the fleet can be sold as, and in what units.",q:7},
-    {v:"SELL",n:"Sell it",d:"What has been promised, and whether the next may be.",q:4},
-    {v:"RUN",n:"Run it",d:"Who is owed what, where it goes, and what carries it.",q:12},
-    {v:"SERVE",n:"Serve it",d:"What is served, how fast, and whether it is still the model that was qualified.",q:12},
-    {v:"SETTLE",n:"Settle it",d:"What may be invoiced, and whether the promises cohere.",q:7},
-    {v:"RENEW",n:"Renew it",d:"What the iron is worth against what is still owed on it.",q:1}
+    {v:"SELL",n:"Sell it",d:"What has been promised, and whether the next may be.",q:5},
+    {v:"RUN",n:"Run it",d:"Who is owed what, where it goes, and what carries it.",q:14},
+    {v:"SERVE",n:"Serve it",d:"What is served, how fast, and whether it is still the model that was qualified.",q:13},
+    {v:"SETTLE",n:"Settle it",d:"What may be invoiced, and whether the promises cohere.",q:9},
+    {v:"RENEW",n:"Renew it",d:"What the iron is worth against what is still owed on it.",q:2}
   ];
   var h="";
   V.forEach(function(S){
@@ -768,7 +768,7 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
       t.push(setTimeout(function(){
         C[i].classList.add("on");
         if(i===V.length-1){
-          vd.textContent="59 capabilities \u00b7 8 verbs \u00b7 nothing unassigned";
+          vd.textContent="86 capabilities \u00b7 8 verbs \u00b7 nothing unassigned";
           vd.className="vd";
           why.innerHTML="the suite holds that <span class=\"w\">nothing is unassigned and nothing is assigned twice</span>\n"+
             "renew is the thinnest verb at one capability, and that is reported rather than smoothed over";
@@ -857,6 +857,188 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
       },reduce?0:340+i*900));
     });
   }
+  onView(root,go,.2);
+})();
+
+
+/* 18 · silicon — countable() and its three refusals ----------------- */
+(function(){
+  var root=document.getElementById("silI"),rail=document.getElementById("silRail"),
+      st=document.getElementById("silSt"),vd=document.getElementById("silVd"),
+      why=document.getElementById("silWhy");
+  if(!root||!rail)return;
+
+  var ROWS=[
+    {k:"400 whole devices",
+     w:"one mode, every count stated",
+     o:"400 units", ok:true,
+     why:"one mode, every count stated \u00b7 a total means something"},
+    {k:"1 partitioned + 399 whole",
+     w:"units under two modes are not the same unit",
+     o:"REFUSED", ok:false,
+     why:"the set spans two modes \u00b7 a total across them describes nothing"},
+    {k:"400 time-sliced, count unstated",
+     w:"mode declared, slice capacity never recorded",
+     o:"REFUSED", ok:false,
+     why:"mode declared, count not \u00b7 and no model table ships to guess it from"},
+    {k:"400 devices, mode undeclared",
+     w:"the common case in an inherited estate",
+     o:"REFUSED", ok:false,
+     why:"no mode stated \u00b7 the number would be a guess wearing a number's clothes"}
+  ];
+
+  var cells=[];
+  ROWS.forEach(function(r){
+    var d=document.createElement("div");
+    d.className="sil-r";
+    d.innerHTML='<div class="sil-k"></div><div class="sil-w"></div><div class="sil-o"></div>';
+    d.children[0].textContent=r.k;
+    d.children[1].textContent=r.w;
+    d.children[2].textContent="pending";
+    rail.appendChild(d); cells.push(d);
+  });
+
+  var TERM="1 of 4 inventories totals \u00b7 three refusals, each with a reason";
+  function row(i){
+    cells[i].className="sil-r on "+(ROWS[i].ok?"ok":"no");
+    cells[i].children[2].textContent=ROWS[i].o;
+  }
+  function settle(){
+    for(var k=0;k<cells.length;k++)row(k);
+    if(st)st.textContent="4 of 4";
+    if(vd)vd.textContent="A refusal with a reason attached is a worse number and a better fact.";
+    if(why)why.textContent=TERM;
+  }
+  var i=0,t=null;
+  function step(){
+    if(!vis(root)){t=setTimeout(step,600);return;}
+    row(i);
+    if(st)st.textContent=(i+1)+" of 4";
+    if(why)why.textContent=ROWS[i].why;
+    i++;
+    if(i<cells.length){t=setTimeout(step,900);}
+    else{
+      if(vd)vd.textContent="A refusal with a reason attached is a worse number and a better fact.";
+      if(why)why.textContent=TERM;
+    }
+  }
+  function go(){ if(reduce){settle();return;}
+    if(st)st.textContent="counting"; t=setTimeout(step,340); }
+  onView(root,go,.2);
+})();
+
+/* 19 · inverse solve — nameplate to sellable ------------------------ */
+(function(){
+  var root=document.getElementById("invI"),rail=document.getElementById("invRail"),
+      st=document.getElementById("invSt"),vd=document.getElementById("invVd"),
+      why=document.getElementById("invWhy");
+  if(!root||!rail)return;
+
+  /* the engine's own output for one illustrative site */
+  var ROWS=[
+    {k:"nameplate",       n:4096, lost:0,    o:"PASS",
+     w:"installed accelerators as the operator states them"},
+    {k:"not energized",   n:4096, lost:0,    o:"PASS",
+     w:"energized before this date"},
+    {k:"committed",       n:2896, lost:1200, o:"PASS",
+     w:"1200 already sold to somebody else"},
+    {k:"thermally short", n:2896, lost:0,    o:"UNEVALUABLE",
+     w:"no part recorded, so the design-day derate cannot be assessed"},
+    {k:"gate-blocked",    n:2896, lost:0,    o:"UNEVALUABLE",
+     w:"no water position recorded, and nothing was taken away for it"}
+  ];
+
+  var cells=[];
+  ROWS.forEach(function(r){
+    var d=document.createElement("div");
+    d.className="inv-r";
+    d.innerHTML='<div class="inv-k"></div><div class="inv-n"></div>'+
+                '<div class="inv-w"></div><div class="inv-o"></div>';
+    d.children[0].textContent=r.k;
+    d.children[1].textContent="\u2014";
+    d.children[2].textContent=r.w;
+    d.children[3].textContent="pending";
+    rail.appendChild(d); cells.push(d);
+  });
+
+  var TERM="2 rungs unevaluable \u00b7 nothing recorded, not nothing wrong";
+  function row(i){
+    var r=ROWS[i],c=cells[i];
+    c.className="inv-r on"+(r.o==="UNEVALUABLE"?" unev":"");
+    c.children[1].innerHTML="";
+    c.children[1].appendChild(document.createTextNode(String(r.n)));
+    if(r.lost){var em=document.createElement("i");em.textContent="\u2212"+r.lost;
+      c.children[1].appendChild(em);}
+    c.children[3].textContent=r.o;
+  }
+  function finish(){
+    if(st)st.textContent="upper bound";
+    if(vd)vd.innerHTML='<b>2,896 is an upper bound, not an answer.</b> '+
+      'A lone figure at the bottom invites the "we have N GPUs" reading this exists to replace.';
+    if(why)why.textContent=TERM;
+  }
+  function settle(){ for(var k=0;k<cells.length;k++)row(k); finish(); }
+  var i=0,t=null;
+  function step(){
+    if(!vis(root)){t=setTimeout(step,600);return;}
+    row(i);
+    if(st)st.textContent="rung "+(i+1)+" of 5";
+    if(why)why.textContent=ROWS[i].o==="UNEVALUABLE"
+      ? "unevaluable \u00b7 "+ROWS[i].k+" \u00b7 took nothing away"
+      : "assessed \u00b7 "+ROWS[i].k;
+    i++;
+    if(i<cells.length){t=setTimeout(step,850);} else finish();
+  }
+  function go(){ if(reduce){settle();return;}
+    if(st)st.textContent="profiling"; t=setTimeout(step,340); }
+  onView(root,go,.2);
+})();
+
+/* 20 · capability register by phase --------------------------------- */
+(function(){
+  var root=document.getElementById("bndI"),rail=document.getElementById("bndRail"),
+      st=document.getElementById("bndSt"),vd=document.getElementById("bndVd"),
+      why=document.getElementById("bndWhy");
+  if(!root||!rail)return;
+
+  var P=[["BUY",15],["RUN",14],["STAND",14],["SERVE",13],["SETTLE",9],
+         ["CARVE",7],["ENGINE",7],["SELL",5],["RENEW",2]];
+  var MAX=15;
+
+  var cells=[];
+  P.forEach(function(r){
+    var d=document.createElement("div");
+    d.className="bnd-c";
+    d.innerHTML='<span class="bnd-v"></span><span class="bnd-n"></span>'+
+                '<span class="bnd-b"><i></i></span>';
+    d.children[0].textContent=r[0];
+    d.children[1].textContent=r[1];
+    rail.appendChild(d); cells.push(d);
+  });
+
+  var TERM="86 capabilities \u00b7 84 built \u00b7 2 refused on purpose";
+  function row(i){
+    cells[i].className="bnd-c on";
+    cells[i].querySelector(".bnd-b i").style.width=(P[i][1]/MAX*100)+"%";
+  }
+  function finish(){
+    if(st)st.textContent="9 phases";
+    if(vd)vd.innerHTML='<b>Nothing unassigned, and nothing aspirational.</b> '+
+      'Two states only, and the two that are not built are boundaries that survived building the thing beside them.';
+    if(why)why.textContent=TERM;
+  }
+  function settle(){ for(var k=0;k<cells.length;k++)row(k); finish(); }
+  var i=0,t=null;
+  function step(){
+    if(!vis(root)){t=setTimeout(step,600);return;}
+    row(i);
+    if(st)st.textContent=(i+1)+" of 9";
+    if(why)why.textContent=P[i][0].toLowerCase()+" \u00b7 "+P[i][1]+" capabilities";
+    i++;
+    if(i<cells.length){t=setTimeout(step,420);} else finish();
+  }
+  function go(){ if(reduce){settle();return;}
+    if(st)st.textContent="reading"; t=setTimeout(step,340); }
   onView(root,go,.2);
 })();
 

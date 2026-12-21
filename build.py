@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -117,8 +117,9 @@ assert_("what is invented is the fleet" in low_early(src),
         "the reference lab is only honest if the invented part is named")
 
 # the capability register is quoted on the page; the counts must be the
-# register's own. 59 across eight verbs plus the ninth non-verb value.
-assert_("59 capabilities" in js, "the register total is not on the arc instrument")
+# register's own. 86 across eight verbs plus the ninth non-verb value,
+# read from capabilities.py on l7-serving-workload (was 59 at v1.7.0).
+assert_("86 capabilities" in js, "the register total is not on the arc instrument")
 for verb in ("BUY", "STAND", "CARVE", "SELL", "RUN", "SERVE", "SETTLE", "RENEW"):
     assert_('v:"%s"' % verb in js, "verb %s missing from the arc rail" % verb)
 assert_("thinnest verb" in js,
@@ -227,6 +228,35 @@ for i, blk in enumerate(blocks):
         p = f.name
     r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
     assert_(r.returncode == 0, "script block %d does not parse:\n%s" % (i, r.stderr[:400]))
+
+# -- v1.8.0 ----------------------------------------------------------------
+# The register grew from 59 capabilities to 86 and the verb counts moved with
+# it. These are read off backend/vyuha/platform/capabilities.py on the
+# l7-serving-workload branch, not maintained by hand, so the page and the
+# engine cannot drift apart silently.
+for sec in ("silicon", "inverse", "boundary"):
+    assert_('id="%s"' % sec in src, "v1.8.0 section %s missing" % sec)
+assert_("86 capabilities" in src, "capability count missing or restated")
+assert_("59 capabilities" not in src, "the superseded capability count must not ship")
+_q = [int(n) for n in re.findall(r'",q:(\d+)\}', src)]
+assert_(sum(_q) == 79, "verb counts sum to %d; 79 across the eight verbs, "
+                       "plus 7 ENGINE, is 86" % sum(_q))
+for _phase, _n in (("BUY", 15), ("RUN", 14), ("STAND", 14), ("SERVE", 13),
+                   ("SETTLE", 9), ("CARVE", 7), ("ENGINE", 7), ("SELL", 5),
+                   ("RENEW", 2)):
+    assert_('["%s",%d]' % (_phase, _n) in src,
+            "phase %s is %d in the register" % (_phase, _n))
+assert_("84 built" in src and "2 refused on purpose" in src,
+        "the two deliberate not-builts must be stated, not rounded away")
+
+# the ladder's bottom rung is never the headline: that is the module's own
+# design note, and a later edit that promotes it breaks the argument.
+assert_("upper bound, not an answer" in src, "the inverse ladder lost its caveat")
+
+# .sil/.inv/.bnd shipped unstyled once on the other site. Every class the new
+# markup uses must have a rule.
+for _cls in (".sil-r{", ".inv-r{", ".bnd-c{", ".sil-o{", ".inv-o{", ".bnd-b{"):
+    assert_(_cls in src, "%s has markup but no rule" % _cls)
 
 out = HERE / ("vyuha-website-v%s.html" % VERSION)
 out.write_text(src)

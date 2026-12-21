@@ -1,0 +1,28 @@
+<section class="pad paper2" id="silicon">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE UNIT<br>SILICON</div>
+    <div style="width:100%">
+      <h2 class="reveal">Your cluster says four hundred GPUs. You sold four hundred GPUs. Those are <span class="em">not the same statement</span>.</h2>
+      <p class="reveal">A device plugin advertises one resource name whether it is offering whole accelerators, hardware partitions of them, or a single device advertised several times over. The number that reaches your scheduler, your inventory and your commercial model is the same number in all three cases. Nothing downstream can tell them apart, because nothing downstream was told.</p>
+      <p class="reveal">The difference is not academic. Two of the modes divide the hardware: memory and faults are isolated, and a tenant holding one partition is unaffected by what the next tenant does. The other two share it: the isolation is scheduling, not silicon, and a noisy neighbour is felt. A customer sold a dedicated device and handed a time slice has been sold a different thing, and will discover it under load rather than at signature.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">DIVIDES</div><div class="lyr-v"><b>Whole device, and hardware partitions</b>The accelerator is physically split or handed over entire. Memory and faults are isolated. A unit means what the contract says it means.</div></div>
+        <div class="lyr-r"><div class="lyr-k">SHARES</div><div class="lyr-v"><b>Time slicing, and multi-process service</b>One device presented as many. The isolation is in the scheduler, not the silicon. Oversubscription is declarable here, and its effect on a tenant is not.</div></div>
+        <div class="lyr-r"><div class="lyr-k">REFUSES</div><div class="lyr-v"><b>Undeclared</b>The mode was never stated. This is the common case in an inherited estate, and it is the one case where a total is a guess wearing a number's clothes.</div></div>
+      </div>
+
+      <div class="inst dk reveal" id="silI">
+        <div class="inst-hd"><span>COUNTABLE &mdash; TOTAL ALLOCATABLE UNITS</span><span class="st mono" id="silSt">idle</span></div>
+        <div class="sil" id="silRail"></div>
+        <div class="vd" id="silVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="silWhy">awaiting inventory</span></div>
+      </div>
+      <p class="note reveal">The modes, the three refusals and the outcome values are the shipped ones. The inventories shown are illustrative.</p>
+
+      <p class="reveal">So the engine does not sum the advertised units itself, and it refuses to let anything else sum them either. It declines in three cases: where a device's mode is undeclared, where the mode is declared but the count is not, and where the set spans more than one mode &mdash; because units under different modes are not the same unit, and a total across them describes nothing. The answer is a refusal with a reason attached, which is a worse number and a better fact.</p>
+      <p class="reveal">One more thing it will not do: look up what it was not told. No table of accelerator models ships with this. An undeclared slice capacity is reported as undeclared, never inferred from a part number, because a figure guessed from a catalogue is indistinguishable in a report from a figure somebody measured, and the person reading the report cannot tell which one they are relying on.</p>
+      <p class="reveal">A geometry is also a fact about one device at one moment. Idle slices in the wrong shape are not capacity with a scheduling problem; they are capacity the scheduler cannot reach, and counting them as available is how an estate comes to be fully booked and half empty at the same time.</p>
+    </div>
+  </div>
+</section>

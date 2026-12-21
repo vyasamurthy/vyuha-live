@@ -606,6 +606,64 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 }
 @media(prefers-reduced-motion:reduce){.arc-c,.sd-r,.bd-c{opacity:1}}
 
+/* -- v1.8.0: silicon, inverse ladder, boundary register ------------- */
+.sil{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-dk);margin-top:4px}
+.sil-r{background:var(--navy-ink);padding:14px 16px;display:grid;
+  grid-template-columns:230px minmax(0,1fr) 118px;gap:16px;align-items:center;
+  opacity:.28;transition:opacity .45s,background .45s}
+.sil-r.on{opacity:1}
+.sil-r.on.ok{background:#102A24}
+.sil-r.on.no{background:#2A1512}
+.sil-k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;
+  color:#E4E8F5;min-width:0;word-break:break-word}
+.sil-w{font-size:12px;line-height:1.5;color:#8E97BA;min-width:0}
+.sil-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  text-align:center;padding:6px 7px;border-radius:3px;white-space:nowrap;
+  background:rgba(246,247,251,.07);color:#69739A}
+.sil-r.on.ok .sil-o{background:rgba(31,111,92,.26);color:var(--ok-lt)}
+.sil-r.on.no .sil-o{background:rgba(199,56,43,.24);color:var(--crit-lt)}
+
+.inv{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-dk);margin-top:4px}
+.inv-r{background:var(--navy-ink);padding:13px 16px;display:grid;
+  grid-template-columns:150px 96px minmax(0,1fr) 104px;gap:14px;align-items:center;
+  opacity:.28;transition:opacity .45s,background .45s}
+.inv-r.on{opacity:1}
+.inv-r.on.unev{background:#2A2413}
+.inv-k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold-lt)}
+.inv-n{font-family:"IBM Plex Mono",monospace;font-size:17px;color:#E4E8F5;
+  font-variant-numeric:tabular-nums}
+.inv-n i{font-style:normal;font-size:11px;color:var(--crit-lt);margin-left:7px}
+.inv-w{font-size:11.5px;line-height:1.5;color:#8E97BA;min-width:0}
+.inv-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  text-align:center;padding:6px 7px;border-radius:3px;white-space:nowrap;
+  background:rgba(31,111,92,.26);color:var(--ok-lt)}
+.inv-r.on.unev .inv-o{background:rgba(240,144,24,.24);color:var(--gold-lt)}
+.inv-r.on.viol .inv-o{background:rgba(199,56,43,.24);color:var(--crit-lt)}
+
+.bnd{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-dk);margin-top:4px}
+.bnd-c{background:var(--navy-ink);padding:14px 15px;opacity:.28;
+  transition:opacity .45s,background .45s;min-width:0}
+.bnd-c.on{opacity:1;background:#141C44}
+.bnd-v{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.09em;color:var(--gold-lt)}
+.bnd-n{display:block;font-family:"IBM Plex Mono",monospace;font-size:21px;
+  color:#E4E8F5;margin-top:6px;font-variant-numeric:tabular-nums}
+.bnd-b{display:block;height:3px;border-radius:2px;background:rgba(246,247,251,.12);
+  margin-top:9px;overflow:hidden}
+.bnd-b i{display:block;height:100%;width:0;background:var(--gold);
+  transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+@media(max-width:900px){
+  .sil-r{grid-template-columns:1fr;gap:7px}
+  .sil-o{justify-self:start}
+  .inv-r{grid-template-columns:1fr 1fr;gap:8px}
+  .inv-w{grid-column:1 / -1}
+  .bnd{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.sil-r,.inv-r,.bnd-c{opacity:1}.bnd-b i{transition:none}}
+
+
 @media(max-width:900px){
   .att-rail{grid-template-columns:repeat(2,1fr)}
   .bk-r{grid-template-columns:minmax(0,1fr) auto;gap:9px}
@@ -699,6 +757,32 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       </div>
 
       <p class="reveal note" style="margin-top:26px">The ninth value in the table is not a verb. It holds the capabilities that are about the whole rather than about a step within it &mdash; the disagreement reading, the single pass over everything, the history. Filing those under one verb would be the same category error the arc was written to fix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad paper2" id="boundary">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE EDGE<br>BOUNDARY</div>
+    <div style="width:100%">
+      <h2 class="reveal">Eighty-four of eighty-six are built. The other two are <span class="em">refusals</span>.</h2>
+      <p class="reveal">The capability register carries every capability this engine claims, in one of two states, with no third state for aspiration. Eighty-four are built and reachable over a route. Two are not, and both are marked deliberate, which means something specific here: each is a boundary that survived building the thing next to it.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">NOT BUILT</div><div class="lyr-v"><b>Model runtime and kernels</b>The serving engine itself &mdash; batching, paged attention, quantised kernels, the things that decide how many tokens a GPU produces per second. This engine carries a request, enforces budget and residency on it, counts what it cost and reads a declared serving configuration against declared hardware. It does not produce the tokens.</div></div>
+        <div class="lyr-r"><div class="lyr-k">NOT BUILT</div><div class="lyr-v"><b>Operated managed service</b>Somebody else running the platform, the clusters and the on-call. Terraform, Helm and manifests are planned and applied here with a run record and a confirmation step, and every one of those runs uses credentials the operator supplied against infrastructure that is theirs. Nobody here is holding the pager.</div></div>
+      </div>
+
+      <div class="inst dk reveal" id="bndI">
+        <div class="inst-hd"><span>CAPABILITY REGISTER &mdash; BY PHASE</span><span class="st mono" id="bndSt">idle</span></div>
+        <div class="bnd" id="bndRail"></div>
+        <div class="vd" id="bndVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="bndWhy">awaiting register</span></div>
+      </div>
+      <p class="note reveal">Counts are read from the shipped capability register, not maintained by hand on this page.</p>
+
+      <p class="reveal">A boundary that survived building the adjacent thing is worth more than one declared at the start. Both of these narrowed while the work next to them was done, and both held. The gateway was built and the model runtime stayed out of scope twice over. The provisioner was built and the operating of it stayed with the operator. That is the test a scope statement has to pass to mean anything, and most do not get put to it.</p>
+      <p class="reveal">The register also records where a capability is surfaced. Thirty of the eighty-six are shown on a stage other than the one that owns them, and the register says so on purpose, because a capability that appears on two pages and is described differently on each is the beginning of a product nobody can hold in their head.</p>
     </div>
   </div>
 </section>
@@ -1182,6 +1266,35 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad paper2" id="silicon">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE UNIT<br>SILICON</div>
+    <div style="width:100%">
+      <h2 class="reveal">Your cluster says four hundred GPUs. You sold four hundred GPUs. Those are <span class="em">not the same statement</span>.</h2>
+      <p class="reveal">A device plugin advertises one resource name whether it is offering whole accelerators, hardware partitions of them, or a single device advertised several times over. The number that reaches your scheduler, your inventory and your commercial model is the same number in all three cases. Nothing downstream can tell them apart, because nothing downstream was told.</p>
+      <p class="reveal">The difference is not academic. Two of the modes divide the hardware: memory and faults are isolated, and a tenant holding one partition is unaffected by what the next tenant does. The other two share it: the isolation is scheduling, not silicon, and a noisy neighbour is felt. A customer sold a dedicated device and handed a time slice has been sold a different thing, and will discover it under load rather than at signature.</p>
+
+      <div class="lyr reveal">
+        <div class="lyr-r"><div class="lyr-k">DIVIDES</div><div class="lyr-v"><b>Whole device, and hardware partitions</b>The accelerator is physically split or handed over entire. Memory and faults are isolated. A unit means what the contract says it means.</div></div>
+        <div class="lyr-r"><div class="lyr-k">SHARES</div><div class="lyr-v"><b>Time slicing, and multi-process service</b>One device presented as many. The isolation is in the scheduler, not the silicon. Oversubscription is declarable here, and its effect on a tenant is not.</div></div>
+        <div class="lyr-r"><div class="lyr-k">REFUSES</div><div class="lyr-v"><b>Undeclared</b>The mode was never stated. This is the common case in an inherited estate, and it is the one case where a total is a guess wearing a number's clothes.</div></div>
+      </div>
+
+      <div class="inst dk reveal" id="silI">
+        <div class="inst-hd"><span>COUNTABLE &mdash; TOTAL ALLOCATABLE UNITS</span><span class="st mono" id="silSt">idle</span></div>
+        <div class="sil" id="silRail"></div>
+        <div class="vd" id="silVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="silWhy">awaiting inventory</span></div>
+      </div>
+      <p class="note reveal">The modes, the three refusals and the outcome values are the shipped ones. The inventories shown are illustrative.</p>
+
+      <p class="reveal">So the engine does not sum the advertised units itself, and it refuses to let anything else sum them either. It declines in three cases: where a device's mode is undeclared, where the mode is declared but the count is not, and where the set spans more than one mode &mdash; because units under different modes are not the same unit, and a total across them describes nothing. The answer is a refusal with a reason attached, which is a worse number and a better fact.</p>
+      <p class="reveal">One more thing it will not do: look up what it was not told. No table of accelerator models ships with this. An undeclared slice capacity is reported as undeclared, never inferred from a part number, because a figure guessed from a catalogue is indistinguishable in a report from a figure somebody measured, and the person reading the report cannot tell which one they are relying on.</p>
+      <p class="reveal">A geometry is also a fact about one device at one moment. Idle slices in the wrong shape are not capacity with a scheduling problem; they are capacity the scheduler cannot reach, and counting them as available is how an estate comes to be fully booked and half empty at the same time.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="strand">
   <div class="wrap act">
     <div class="act-tag reveal">UTILISATION<br>STRANDED</div>
@@ -1226,6 +1339,29 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
         <div class="vd" id="bdVd">&mdash;</div>
         <div class="inst-ft"><span class="mono" id="bdWhy">awaiting assessment</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="inverse">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE OTHER<br>DIRECTION</div>
+    <div style="width:100%">
+      <h2 class="reveal">Everything else here runs one way. The supply side has <span class="em">the opposite question</span>.</h2>
+      <p class="reveal">A buyer arrives with a workload and asks where it should go. That is the right question for a buyer, and it is not the question an operator has. An operator already holds the capacity and has to prove to a customer, or to a lender, what it is good for and when. Today that proof is a number. We have N GPUs. It is almost never the number a counterparty can safely rely on, and the gap between the two is what this produces.</p>
+      <p class="reveal">The output is deliberately not a single figure. It is a ladder from nameplate down, with every step shown and every loss attributed. The bottom rung is the least interesting line on it, because a lone number at the bottom invites exactly the reading this exists to replace.</p>
+
+      <div class="inst dk reveal" id="invI">
+        <div class="inst-hd"><span>SITE PROFILE &mdash; NAMEPLATE TO SELLABLE</span><span class="st mono" id="invSt">idle</span></div>
+        <div class="inv" id="invRail"></div>
+        <div class="vd" id="invVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="invWhy">awaiting site record</span></div>
+      </div>
+      <p class="note reveal">Rung labels, outcomes and the upper-bound rule are the engine's. The site is illustrative; the figures are what the engine returns for it.</p>
+
+      <p class="reveal">Two of those rungs could not be assessed, so the engine does not call the bottom figure an answer. It calls it an upper bound, and says why. Each unevaluable rung took nothing away because nothing was recorded, not because nothing was wrong. The distinction matters on the day a counterparty's diligence reaches the same gap, which is a far more expensive place to find it.</p>
+      <p class="reveal">Oversubscription gets the same treatment. Where more accelerators are committed than the site has available on the date, the residual is floored at zero, because that is arithmetic. The oversubscription itself is a fact about promises already made, and it does not disappear because a ladder stops at zero. It is carried into the findings rather than absorbed by them.</p>
+      <p class="reveal">And when the capability record itself is uncited or uncurated, every figure beneath it inherits that. A ladder is a document somebody is meant to rely on, and the installed count at the top is the one claim on it that nobody else can independently check.</p>
     </div>
   </div>
 </section>
@@ -1352,7 +1488,10 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <img src="LOGO_SRC" alt="Venture Vertex">
       <div class="foot-nav">
         <a href="#workflow">Workflow</a><a href="#category">The hand-off</a><a href="#problem">Where it breaks</a><a href="#arc">The arc</a><a href="#chain">The chain</a><a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a><a href="#strand">Stranded</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>
+        <a href="#consequence">Consequence</a><a href="#energization">Energization</a><a href="#metering">Metering</a><a href="#fabric">Lab fabric</a><a href="#egress">Egress</a><a href="#instrument">Release &amp; attestation</a><a href="#book">The book</a><a href="#silicon">The unit of sale</a>
+          <a href="#strand">Stranded</a>
+          <a href="#inverse">The inverse solve</a>
+          <a href="#boundary">What it will not do</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
     </div>
