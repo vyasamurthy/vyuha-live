@@ -736,42 +736,48 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
 })();
 
 /* ============================================================
-   15 — THE ARC: eight verbs over eleven stages
+   15 — THE ARC: fourteen stages, and whether the chain is continuous
    ============================================================ */
 (function(){
   var rail=$("arcRail");if(!rail)return;
   var st=$("arcSt"),vd=$("arcVd"),why=$("arcWhy"),root=$("arcI");
   var V=[
-    {v:"BUY",n:"Buy it",d:"What to purchase, at what rate, and whether it still covers.",q:15},
-    {v:"STAND",n:"Stand it up",d:"Whether a site can exist, and whether it does.",q:14},
-    {v:"CARVE",n:"Carve it up",d:"What the fleet can be sold as, and in what units.",q:7},
-    {v:"SELL",n:"Sell it",d:"What has been promised, and whether the next may be.",q:5},
-    {v:"RUN",n:"Run it",d:"Who is owed what, where it goes, and what carries it.",q:14},
-    {v:"SERVE",n:"Serve it",d:"What is served, how fast, and whether it is still the model that was qualified.",q:13},
-    {v:"SETTLE",n:"Settle it",d:"What may be invoiced, and whether the promises cohere.",q:9},
-    {v:"RENEW",n:"Renew it",d:"What the iron is worth against what is still owed on it.",q:2}
-  ];
+    {v:"01",n:"Fund",d:"What is available, when, and what each movement is bound by.",q:0},
+    {v:"02",n:"Plan",d:"Ground, platform and the capacity the chain can carry.",q:0},
+    {v:"03",n:"Procure",d:"The order book against the programme, read both ways.",q:0},
+    {v:"04",n:"Build",d:"The schedule, joined to the facts its durations rest on.",q:0},
+    {v:"05",n:"Commission",d:"What has to pass, and what a failure takes with it.",q:0},
+    {v:"06",n:"Offer",d:"What the fleet can be sold as, and in what units.",q:0},
+    {v:"07",n:"Sell",d:"What has been promised, and whether the next may be.",q:0},
+    {v:"08",n:"Allocate",d:"Who gets what, against what they were told.",q:0},
+    {v:"09",n:"Place",d:"Where each workload lands, and how far that is from the floor.",q:0},
+    {v:"10",n:"Serve",d:"What is served, how fast, and whether it is still the qualified model.",q:0},
+    {v:"11",n:"Assurance",d:"What is still true, and what has quietly stopped being true.",q:0},
+    {v:"12",n:"Account",d:"What may be invoiced, and whether the promises cohere.",q:0},
+    {v:"13",n:"Adjudicate",d:"What changed, where it reaches, and what to relieve.",q:0},
+    {v:"14",n:"Renew",d:"What the iron is worth against what is still owed on it.",q:0}
+  ];;
   var h="";
   V.forEach(function(S){
-    h+='<div class="arc-c'+(S.q===1?" thin":"")+'"><span class="arc-v">'+S.v+'</span>'+
+    h+='<div class="arc-c"><span class="arc-v">'+S.v+'</span>'+
        '<span class="arc-n">'+S.n+'</span><span class="arc-d">'+S.d+'</span>'+
-       '<span class="arc-q">'+S.q+(S.q===1?" capability":" capabilities")+'</span></div>';
+       '<span class="arc-q">one standing</span></div>';
   });
   rail.innerHTML=h;
   var C=rail.querySelectorAll(".arc-c"),t=[],run=false;
   function go(){
     if(run)return;run=true;t.forEach(clearTimeout);t=[];
-    C.forEach(function(c){c.className="arc-c"+(c.querySelector(".arc-q").textContent.indexOf("1 ")===0?" thin":"");});
+    C.forEach(function(c){c.className="arc-c";});
     st.textContent="grouping";vd.textContent="\u2014";vd.className="vd";
-    why.innerHTML="grouping the register by verb\u2026";
+    why.innerHTML="walking the arc, stage by stage\u2026";
     V.forEach(function(S,i){
       t.push(setTimeout(function(){
         C[i].classList.add("on");
         if(i===V.length-1){
-          vd.textContent="86 capabilities \u00b7 8 verbs \u00b7 nothing unassigned";
+          vd.textContent="14 stages \u00b7 46 facts \u00b7 0 chain breaks";
           vd.className="vd";
-          why.innerHTML="the suite holds that <span class=\"w\">nothing is unassigned and nothing is assigned twice</span>\n"+
-            "renew is the thinnest verb at one capability, and that is reported rather than smoothed over";
+          why.innerHTML="every required input is <span class=\"w\">emitted by an earlier stage or declared at its own</span>\n"+
+            "and every adjacent pair is joined by at least one fact \u2014 read off the specification, not off a run";
           st.textContent="complete";run=false;
           if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5400));
         }
@@ -994,16 +1000,18 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   onView(root,go,.2);
 })();
 
-/* 20 · capability register by phase --------------------------------- */
+/* 20 · capability register by state ---------------------------------- */
 (function(){
   var root=document.getElementById("bndI"),rail=document.getElementById("bndRail"),
       st=document.getElementById("bndSt"),vd=document.getElementById("bndVd"),
       why=document.getElementById("bndWhy");
   if(!root||!rail)return;
 
-  var P=[["BUY",15],["RUN",14],["STAND",14],["SERVE",13],["SETTLE",9],
-         ["CARVE",7],["ENGINE",7],["SELL",5],["RENEW",2]];
-  var MAX=15;
+  // The register carries a state per capability and no phase, so a
+  // per-verb count would have to be invented. These are its two states,
+  // and the third cell is the one the register does not have.
+  var P=[["BUILT",170],["NOT BUILT",2],["ASPIRATIONAL",0]];
+  var MAX=172;
 
   var cells=[];
   P.forEach(function(r){
@@ -1016,13 +1024,13 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
     rail.appendChild(d); cells.push(d);
   });
 
-  var TERM="86 capabilities \u00b7 84 built \u00b7 2 refused on purpose";
+  var TERM="172 capabilities \u00b7 170 built \u00b7 2 refused on purpose";
   function row(i){
     cells[i].className="bnd-c on";
     cells[i].querySelector(".bnd-b i").style.width=(P[i][1]/MAX*100)+"%";
   }
   function finish(){
-    if(st)st.textContent="9 phases";
+    if(st)st.textContent="3 states, one of them empty";
     if(vd)vd.innerHTML='<b>Nothing unassigned, and nothing aspirational.</b> '+
       'Two states only, and the two that are not built are boundaries that survived building the thing beside them.';
     if(why)why.textContent=TERM;
@@ -1032,8 +1040,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   function step(){
     if(!vis(root)){t=setTimeout(step,600);return;}
     row(i);
-    if(st)st.textContent=(i+1)+" of 9";
-    if(why)why.textContent=P[i][0].toLowerCase()+" \u00b7 "+P[i][1]+" capabilities";
+    if(st)st.textContent=(i+1)+" of 3";
+    if(why)why.textContent=P[i][0].toLowerCase()+" \u00b7 "+P[i][1]+" capabilit"+(P[i][1]===1?"y":"ies");
     i++;
     if(i<cells.length){t=setTimeout(step,420);} else finish();
   }
@@ -1362,4 +1370,150 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   onView(root,go,.2);
 })();
 
+
+/* ============================================================
+   23 — DERIVATION CHAIN: every figure names its arithmetic
+   Engine output: vyuha.platform.walk.declare(), 5 MW brownfield.
+   ============================================================ */
+(function(){
+  var rows=$("drvRows");if(!rows)return;
+  var st=$("drvSt"),vd=$("drvVd"),why=$("drvWhy"),root=$("drvI");
+  var STEPS=[
+    {k:"carried",w:"What the chain carries",f:"declared, or /v1/capacity/chain",n:"5.000",u:"MW"},
+    {k:"it_load",w:"IT load at a declared PUE of 1.45",f:"5 / 1.45",n:"3.448",u:"MW"},
+    {k:"cabinets_exact",w:"Cabinets at 142 kW a cabinet",f:"3,448 kW / 142 kW",n:"24.284",u:"cabinets"},
+    {k:"cabinets",w:"Whole cabinets, floored",f:"a part cabinet draws no power and holds no accelerator",n:"24",u:"cabinets"},
+    {k:"accelerators",w:"Accelerators",f:"24 \u00d7 72 a cabinet (register: gb300-nvl72)",n:"1,728",u:"accelerators"},
+    {k:"gross",w:"At the declared list price",f:"24 \u00d7 500,000",n:"12.00",u:"USD m"},
+    {k:"capital",w:"Less the declared discount of 18%",f:"12,000,000 \u00d7 (1 \u2212 0.18)",n:"9.84",u:"USD m"},
+    {k:"band",w:"Reported within \u00b17%",f:"a list price less a discount is not a quote",n:"\u00b10.69",u:"USD m",band:true}
+  ];
+  var h="";
+  STEPS.forEach(function(S){
+    h+='<div class="drv-r'+(S.band?" band":"")+'"><span class="drv-k">'+S.k+'</span>'+
+       '<span class="drv-w">'+S.w+'<i>'+S.f+'</i></span>'+
+       '<span class="drv-n">'+S.n+'<s>'+S.u+'</s></span></div>';
+  });
+  rows.innerHTML=h;
+  var R=rows.querySelectorAll(".drv-r"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    R.forEach(function(r){r.classList.remove("on");});
+    st.textContent="deriving";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="carrying the declaration down the chain\u2026";
+    STEPS.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        R[i].classList.add("on");
+        if(i===STEPS.length-1){
+          vd.textContent="DERIVED \u00b7 8 steps \u00b7 every one names its arithmetic";
+          vd.className="vd";
+          why.innerHTML="the basis is <span class=\"w\">derived, not contracted and not measured</span>\n"+
+            "they owe the megawatts; the cabinets are this platform's arithmetic about them";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5600));
+        }
+      },reduce?0:300+i*500));
+    });
+  }
+  onView(root,go,.2);
 })();
+
+/* ============================================================
+   24 — POWER LADDER: what it draws, at which boundary
+   Engine output: vyuha.capacity.draw.ladder(), 1,728 accelerators.
+   ============================================================ */
+(function(){
+  var rows=$("ldrRows");if(!rows)return;
+  var st=$("ldrSt"),vd=$("ldrVd"),why=$("ldrWhy"),root=$("ldrI");
+  var MAX=4.591;
+  var RUNGS=[
+    {k:"silicon",n:"2.419",w:"accelerators only, at their declared draw"},
+    {k:"node",n:"3.149",w:"+ host processors, memory, adapters, local drives, then divided by supply efficiency"},
+    {k:"rack",n:"3.480",w:"+ air movement, + loss in the rack power distribution"},
+    {k:"hall",n:"3.672",w:"+ switching fabric, + storage, + management and out-of-band"},
+    {k:"facility",n:"4.591",w:"\u00d7 PUE \u2014 the only step that is a ratio rather than a sum",ratio:true}
+  ];
+  var h="";
+  RUNGS.forEach(function(S){
+    h+='<div class="ldr-r'+(S.ratio?" ratio":"")+'"><span class="ldr-k">'+S.k+'</span>'+
+       '<span class="ldr-b"><i></i></span>'+
+       '<span class="ldr-n">'+S.n+'<s>MW</s></span></div>';
+  });
+  rows.innerHTML=h;
+  var R=rows.querySelectorAll(".ldr-r"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    R.forEach(function(r){r.classList.remove("on");r.querySelector("i").style.width="0";});
+    st.textContent="climbing";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="summing the declared terms at each boundary\u2026";
+    RUNGS.forEach(function(S,i){
+      t.push(setTimeout(function(){
+        R[i].classList.add("on");
+        R[i].querySelector("i").style.width=(parseFloat(S.n)/MAX*100).toFixed(1)+"%";
+        why.innerHTML=S.k+" \u00b7 "+S.w;
+        if(i===RUNGS.length-1){
+          vd.textContent="2.419 MW of silicon is 3.672 MW at the hall \u00b7 a factor of 1.52";
+          vd.className="vd";
+          why.innerHTML="the 1.25 MW between them is <span class=\"w\">every one of it a load on a breaker</span>\n"+
+            "and none of it an accelerator";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},5600));
+        }
+      },reduce?0:340+i*680));
+    });
+  }
+  onView(root,go,.2);
+})();
+
+/* ============================================================
+   25 — PROVED OR BOUNDED: three stages that stopped hedging
+   ============================================================ */
+(function(){
+  var rows=$("prfRows");if(!rows)return;
+  var st=$("prfSt"),vd=$("prfVd"),why=$("prfWhy"),root=$("prfI");
+  var S=[
+    {t:"Placement",
+     d:"First-fit opened a host as soon as nothing earlier took the workload \u2014 right when sizes decide, wrong when conflicts do. Six constructions now run, then the emptiest host is cleared onto the others while that keeps working.",
+     m:"hosts above the floor, over 220 instances: <u>168</u> \u2192 <b>2</b> \u00b7 every one proved optimal \u00b7 5 ms at 150 workloads",
+     o:"OPTIMAL"},
+    {t:"Maximum clique",
+     d:"The conflict floor came from a greedy clique, which is a lower bound on the maximum, which is itself a lower bound on hosts. Bron\u2013Kerbosch with pivoting enumerates every maximal clique once, so the largest seen is the maximum.",
+     m:"proved exactly: <u>120</u> \u2192 <b>1,000</b> workloads at a tenth density \u00b7 250 at half density",
+     o:"EXACT"},
+    {t:"Contracts to drop",
+     d:"Disjointness reported one drop where three conflicts over {a,b}, {b,c} and {a,c} need two. The exact minimum over the conflicts found is a hitting set, settled by branch and bound.",
+     m:"exact over the conflicts found \u00b7 <u>still a floor</u>, because the conflict search is capped \u2014 and the finding says so",
+     o:"BOUNDED",b:true}
+  ];
+  var h="";
+  S.forEach(function(x){
+    h+='<div class="prf-r'+(x.b?" bounded":"")+'"><span class="prf-s"><b>'+x.t+'</b><i>'+x.d+'</i>'+
+       '<span class="prf-m">'+x.m+'</span></span>'+
+       '<span class="prf-o">'+x.o+'</span></div>';
+  });
+  rows.innerHTML=h;
+  var R=rows.querySelectorAll(".prf-r"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    R.forEach(function(r){r.classList.remove("on");});
+    st.textContent="settling";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="reaching for the exact answer where it is reachable\u2026";
+    S.forEach(function(x,i){
+      t.push(setTimeout(function(){
+        R[i].classList.add("on");
+        if(i===S.length-1){
+          vd.textContent="2 proved exact \u00b7 1 still a floor, and it says which";
+          vd.className="vd";
+          why.innerHTML="a stage reports <span class=\"w\">which proof it holds</span>\n"+
+            "an optimum reached by a completed search is not the same claim as one that met the floor";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},6000));
+        }
+      },reduce?0:340+i*900));
+    });
+  }
+  onView(root,go,.2);
+})();
+
+})();
+

@@ -29,6 +29,9 @@ a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
 a:hover{color:var(--gold-deep)}
 
 /* nav */
+/* The nav is sticky, so an anchor jump lands the section top underneath it
+   and clips the headline. Every in-page link on this page is such a jump. */
+section[id]{scroll-margin-top:62px}
 .nav{border-bottom:1px solid var(--rule);background:rgba(243,245,250,.96);
   position:sticky;top:0;z-index:60;backdrop-filter:blur(8px)}
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:13px var(--gut);
@@ -604,6 +607,71 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   .sd-n{grid-column:1 / -1;text-align:left}
   .lyr-r{grid-template-columns:40px minmax(0,1fr);gap:12px}
 }
+
+/* ---- v1.10.0: derivation chain, power ladder, proved-or-bounded ---- */
+
+/* the derivation chain: one row a step, arithmetic and source beside it */
+.drv{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.drv-r{display:grid;grid-template-columns:148px 1fr 132px;gap:14px;align-items:baseline;
+  background:var(--navy-ink);padding:12px 15px;opacity:.26;
+  transition:opacity .45s,background .45s;min-width:0}
+.drv-r.on{opacity:1;background:#141C44}
+.drv-r.on.band{background:#2A2413}
+.drv-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;
+  color:var(--gold-lt);min-width:0}
+.drv-w{font-size:12px;line-height:1.52;color:#9AA3C4;min-width:0}
+.drv-w i{display:block;font-style:normal;font-size:10.5px;color:#7A83A6;margin-top:4px;
+  font-family:"IBM Plex Mono",monospace}
+.drv-n{font-family:"IBM Plex Mono",monospace;font-size:17px;color:#E4E8F5;
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drv-n s{text-decoration:none;display:block;font-size:10px;color:#7A83A6;margin-top:3px}
+
+/* the power ladder: five rungs, each a sum of declared terms */
+.ldr{display:grid;gap:1px;background:var(--rule);margin-top:4px}
+.ldr-r{display:grid;grid-template-columns:104px 1fr 112px;gap:14px;align-items:center;
+  background:var(--paper);padding:13px 15px;opacity:.3;
+  transition:opacity .45s,background .45s;min-width:0}
+.ldr-r.on{opacity:1;background:#fff}
+.ldr-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  color:var(--navy);text-transform:uppercase}
+.ldr-b{height:9px;border-radius:2px;background:rgba(36,48,108,.1);overflow:hidden;min-width:0}
+.ldr-b i{display:block;height:100%;width:0;background:var(--navy);
+  transition:width .7s cubic-bezier(.4,0,.2,1)}
+.ldr-r.ratio .ldr-b i{background:var(--gold)}
+.ldr-n{font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--ink);
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ldr-n s{text-decoration:none;display:block;font-size:10px;color:var(--slate);margin-top:3px}
+
+/* proved or bounded: three stages, before and after */
+.prf{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.prf-r{display:grid;grid-template-columns:1fr 128px;gap:14px;align-items:center;
+  background:var(--navy-ink);padding:13px 15px;opacity:.26;
+  transition:opacity .45s,background .45s;min-width:0}
+.prf-r.on{opacity:1;background:#141C44}
+.prf-s{min-width:0}
+.prf-s b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;
+  letter-spacing:.04em;color:var(--gold-lt);font-weight:500}
+.prf-s i{display:block;font-style:normal;font-size:11.5px;line-height:1.5;
+  color:#8E97BA;margin-top:5px}
+.prf-m{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#9AA3C4;
+  margin-top:7px;font-variant-numeric:tabular-nums}
+.prf-m u{text-decoration:none;color:var(--crit-lt)}
+.prf-m b{display:inline;font-size:10.5px;color:var(--ok-lt);letter-spacing:0}
+.prf-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  text-align:center;padding:6px 7px;border-radius:3px;white-space:nowrap;
+  background:rgba(31,111,92,.26);color:var(--ok-lt)}
+.prf-r.bounded .prf-o{background:rgba(240,144,24,.24);color:var(--gold-lt)}
+
+@media(max-width:900px){
+  .drv-r{grid-template-columns:1fr 112px;gap:9px}
+  .drv-w{grid-column:1 / -1}
+  .ldr-r{grid-template-columns:92px 1fr;gap:10px}
+  .ldr-n{grid-column:2;text-align:left}
+  .ldr-b{grid-column:1 / -1}
+  .prf-r{grid-template-columns:1fr;gap:9px}
+  .prf-o{justify-self:start}
+}
+
 @media(prefers-reduced-motion:reduce){.arc-c,.sd-r,.bd-c{opacity:1}}
 
 /* -- v1.8.0: silicon, inverse ladder, boundary register ------------- */
@@ -773,21 +841,44 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 
 <section class="pad dark" id="arc">
   <div class="wrap act">
-    <div class="act-tag reveal">THE ARC<br>EIGHT VERBS</div>
+    <div class="act-tag reveal">THE ARC<br>FOURTEEN STAGES</div>
     <div style="width:100%">
       <h2 class="reveal">A product described one way and built another is a defect you <span class="em">ship to yourself</span>.</h2>
       <p class="reveal">The console was grouped by four acts. The product was described outside it by six verbs. Two descriptions of one product is the exact defect this engine exists to find in other people&rsquo;s surfaces, arriving in its own information architecture &mdash; and nothing in a test suite catches it, because both descriptions were internally consistent.</p>
-      <p class="reveal">So the four acts became eight verbs, and the capability register is now grouped the way the product is described out loud. The verbs are contiguous runs of the eleven stages, not categories over them. The stages stay as the spine because they are a sequence in time, and the claim that the conjunction belongs to nobody rests on there being a chain in which each point tool owns one link truthfully and nothing owns the join.</p>
-      <p class="reveal">Six of the verbs are the market&rsquo;s own vocabulary. <em>Buy</em> and <em>renew</em> are the two ends that vocabulary drops, and they are where the purchase decision and the residual-value question live.</p>
+      <p class="reveal">So the product is now described the way it is built: fourteen stages, in the order they happen, each declaring what it needs and what it owes the next. The stages are the spine because they are a sequence in time, and the claim that the conjunction belongs to nobody rests on there being a chain in which each point tool owns one link truthfully and nothing owns the join.</p>
+      <p class="reveal">That chain is checked rather than asserted. Forty-six facts are emitted across the fourteen stages against forty-nine required, and the relay reads the specification alone, with no run needed: every required input is emitted by an earlier stage or declared at its own, and every adjacent pair is joined by at least one fact. There are no breaks. A break would be a gap in the product, and an operator should see it before they see a single verdict.</p>
+      <p class="reveal">Most of the middle is the market&rsquo;s own vocabulary. <em>Fund</em> and <em>renew</em> are the two ends that vocabulary drops, and they are where the purchase decision and the residual-value question live.</p>
 
       <div class="inst dk reveal" id="arcI">
-        <div class="inst-hd"><span>CAPABILITY REGISTER &middot; GROUPED BY VERB</span><span class="st mono" id="arcSt">idle</span></div>
+        <div class="inst-hd"><span>THE ARC &middot; CONTINUITY OF THE CHAIN</span><span class="st mono" id="arcSt">idle</span></div>
         <div class="arc" id="arcRail"></div>
         <div class="vd" id="arcVd">&mdash;</div>
-        <div class="inst-ft"><span class="mono" id="arcWhy">awaiting grouping</span></div>
+        <div class="inst-ft"><span class="mono" id="arcWhy">awaiting the specification</span></div>
       </div>
 
-      <p class="reveal note" style="margin-top:26px">The ninth value in the table is not a verb. It holds the capabilities that are about the whole rather than about a step within it &mdash; the disagreement reading, the single pass over everything, the history. Filing those under one verb would be the same category error the arc was written to fix.</p>
+      <p class="reveal note" style="margin-top:26px">Some capabilities are about the whole rather than about a step within it &mdash; the disagreement reading, the single pass over everything, the history. Those are not filed under a stage, because filing them under one would be the same category error the arc was written to fix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="derive">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE SEAM<br>DERIVATION</div>
+    <div style="width:100%">
+      <h2 class="reveal">An operator sizes a floor, the engine derives twenty-four cabinets, and three stages later nobody can tell that figure from one <span class="em">somebody typed</span>.</h2>
+      <p class="reveal">This platform had two halves that never touched. One is the arc: fourteen stages, forty-six facts, each stage declaring what it needs and what it owes the next. The other is the engines, sixty of them, deriving rack positions from a capacity, a binding link from a power chain, an energization date from a levelled crew. Every one of those is a fact the arc names.</p>
+      <p class="reveal">Neither half knew the other existed. A figure entered a run by being typed into a request, read out of an uploaded document, or generated as a scenario &mdash; and that was the whole list. The derivation, its inputs and its arithmetic were left behind at the panel that computed them.</p>
+      <p class="reveal">Joining them is not a matter of copying a number across, because a fact in the arc carries a <em>basis</em>, and the basis decides what later stages may do with it. There are two wrong answers in common use. Carry the input&rsquo;s basis through, and a rack count derived from a contracted capacity comes out contracted &mdash; which says somebody owes twenty-four cabinets with damages. Nobody owes anything of the kind: they owe the megawatts, and the cabinets are this platform&rsquo;s arithmetic about them. Call it measured because the inputs were, and arithmetic over two meter readings becomes a reading. Nothing was read off the estate.</p>
+
+      <div class="inst dk reveal" id="drvI">
+        <div class="inst-hd"><span>DERIVATION CHAIN &middot; 5 MW BROWNFIELD, DECLARED</span><span class="st mono" id="drvSt">idle</span></div>
+        <div class="drv" id="drvRows"></div>
+        <div class="vd" id="drvVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="drvWhy">awaiting declaration</span></div>
+      </div>
+      <p class="note reveal">Engine output. Every step names the arithmetic that produced it and the source it rests on. The platform register supplies the cabinet draw and the accelerator density; the list price and the discount are declared, because no vendor publishes an accelerator list price and a figure pulled from nowhere would be an invention wearing a decimal point.</p>
+
+      <p class="reveal">Two of these steps are worth reading twice. Whole cabinets are reached by <em>flooring</em>, because a part cabinet draws no power and holds no accelerator &mdash; the opposite rounding to a greenfield, where the estate is the brief and the brief is what must be met. And the capital figure carries a band rather than a point, because a list price less a declared discount is not a quote, and a derived cost carried to the dollar reads as though it were one.</p>
     </div>
   </div>
 </section>
@@ -796,8 +887,8 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   <div class="wrap act">
     <div class="act-tag reveal">THE EDGE<br>BOUNDARY</div>
     <div style="width:100%">
-      <h2 class="reveal">Eighty-four of eighty-six are built. The other two are <span class="em">refusals</span>.</h2>
-      <p class="reveal">The capability register carries every capability this engine claims, in one of two states, with no third state for aspiration. Eighty-four are built and reachable over a route. Two are not, and both are marked deliberate, which means something specific here: each is a boundary that survived building the thing next to it.</p>
+      <h2 class="reveal">A hundred and seventy of a hundred and seventy-two are built. The other two are <span class="em">refusals</span>.</h2>
+      <p class="reveal">The capability register carries every capability this engine claims, in one of two states, with no third state for aspiration. A hundred and seventy are built and reachable over a route. Two are not, and both are marked deliberate, which means something specific here: each is a boundary that survived building the thing next to it.</p>
 
       <div class="lyr reveal">
         <div class="lyr-r"><div class="lyr-k">NOT BUILT</div><div class="lyr-v"><b>Model runtime and kernels</b>The serving engine itself &mdash; batching, paged attention, quantised kernels, the things that decide how many tokens a GPU produces per second. This engine carries a request, enforces budget and residency on it, counts what it cost and reads a declared serving configuration against declared hardware. It does not produce the tokens.</div></div>
@@ -805,7 +896,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       </div>
 
       <div class="inst dk reveal" id="bndI">
-        <div class="inst-hd"><span>CAPABILITY REGISTER &mdash; BY PHASE</span><span class="st mono" id="bndSt">idle</span></div>
+        <div class="inst-hd"><span>CAPABILITY REGISTER &mdash; BY STATE</span><span class="st mono" id="bndSt">idle</span></div>
         <div class="bnd" id="bndRail"></div>
         <div class="vd" id="bndVd">&mdash;</div>
         <div class="inst-ft"><span class="mono" id="bndWhy">awaiting register</span></div>
@@ -813,7 +904,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <p class="note reveal">Counts are read from the shipped capability register, not maintained by hand on this page.</p>
 
       <p class="reveal">A boundary that survived building the adjacent thing is worth more than one declared at the start. Both of these narrowed while the work next to them was done, and both held. The gateway was built and the model runtime stayed out of scope twice over. The provisioner was built and the operating of it stayed with the operator. That is the test a scope statement has to pass to mean anything, and most do not get put to it.</p>
-      <p class="reveal">The register also records where a capability is surfaced. Thirty of the eighty-six are shown on a stage other than the one that owns them, and the register says so on purpose, because a capability that appears on two pages and is described differently on each is the beginning of a product nobody can hold in their head.</p>
+      <p class="reveal">The register also records where a capability is surfaced. A capability is sometimes shown on a stage other than the one that owns it, and the register says so on purpose, because a capability that appears on two pages and is described differently on each is the beginning of a product nobody can hold in their head.</p>
     </div>
   </div>
 </section>
@@ -1297,6 +1388,61 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad paper2" id="ladder">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE BOUNDARY<br>WHAT IT DRAWS</div>
+    <div style="width:100%">
+      <h2 class="reveal">Two people size the same floor, disagree by half a megawatt, and <span class="em">neither is wrong</span>.</h2>
+      <p class="reveal">One counted the accelerators. The other counted what the power chain has to deliver to the row. Those are different questions, and a platform that reports a single power figure has silently picked one of them and lost the argument it exists to settle.</p>
+      <p class="reveal">So the engine does not answer what a fleet draws. It answers what it draws <em>at which boundary</em>, and reports the ladder, so two figures half a megawatt apart can be seen to be measuring different things rather than contradicting each other.</p>
+
+      <div class="inst reveal" id="ldrI">
+        <div class="inst-hd"><span>POWER LADDER &middot; 1,728 ACCELERATORS, EIGHT TO A NODE</span><span class="st mono" id="ldrSt">idle</span></div>
+        <div class="ldr" id="ldrRows"></div>
+        <div class="vd" id="ldrVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="ldrWhy">awaiting declared terms</span></div>
+      </div>
+      <p class="note reveal">Engine output at the declared terms shown. Each rung is a sum of named terms, not a factor applied because a figure looked low. The supply loss is taken on the whole node rather than on the accelerators, because a supply&rsquo;s loss is proportional to what passes through it and the inlet is what the breaker sees. Only the last step is a ratio.</p>
+
+      <p class="reveal">The 1.25 megawatts between silicon and hall is host processors, system memory, the network adapters in every node, the conversion loss in every power supply, the air that moves the heat out of the room, distribution loss and the switching fabric those nodes were bought to talk through. Every one of them is a real load on a real breaker. None of them is an accelerator.</p>
+
+      <h3 class="reveal">A term that is not declared stops the ladder</h3>
+      <p class="reveal">Where a term has not been declared, the boundary it belongs to comes back unevaluable and the ladder stops there, naming what it is short of. Nothing is carried forward at the value below. Doing that would assert that a fan wall draws nothing, and no such claim was made.</p>
+
+      <h3 class="reveal">Petabytes are not megawatts</h3>
+      <p class="reveal">The same discipline settles a second argument that costs floors. Five petabytes of usable object storage, erasure coded eight plus three on thirty-terabyte drives, is 6.875 petabytes raw, 230 drives and 7.7 kilowatts. Read as megawatts &mdash; and it is read that way often, because storage and compute are quoted in the same sentence &mdash; it would have written off most of a floor that was never going to be used by it.</p>
+
+      <p class="reveal">Which brings the two together. The same 5.5 megawatts is two different floors depending where it was measured. Against the hall it leaves 1.835 megawatts for everything else. Against the utility it leaves 0.128. Nothing in a declaration distinguishes them, so the platform asks rather than assumes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="proof">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE ANSWER<br>PROVED OR BOUNDED</div>
+    <div style="width:100%">
+      <h2 class="reveal">A floor reported as an answer is a <span class="em">wrong answer</span> wearing a hedge.</h2>
+      <p class="reveal">Three of this engine&rsquo;s stages used to report bounds. A placement stage returned two floors and no placement. A procurement stage declined to answer at all whenever a supplier declared a cap. A contracts stage reported how many promises must be dropped, and reported fewer than the true number. In each case the hedge was honest and the answer was reachable, which is the worst combination a decision engine can offer: a figure nobody can act on, presented as the best that can be done.</p>
+
+      <div class="inst dk reveal" id="prfI">
+        <div class="inst-hd"><span>EXACT WHERE EXACT IS REACHABLE</span><span class="st mono" id="prfSt">idle</span></div>
+        <div class="prf" id="prfRows"></div>
+        <div class="vd" id="prfVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="prfWhy">awaiting the three stages</span></div>
+      </div>
+      <p class="note reveal">Measured on the stated instance families, not projected. Each stage records which proof it holds, so a reader can tell an optimum from a floor that happened to be met.</p>
+
+      <h3 class="reveal">Where the hardness was general and the problem was not</h3>
+      <p class="reveal">Procurement declined whenever a supplier declared a cap, on the grounds that the capacitated problem is NP-hard. That is true of the general problem, where every period carries its own capacity. It is not the problem actually declared. One supplier shipping at most the same quantity in any one order is single-item lot sizing at constant capacity, which has been polynomial since Florian and Klein showed in 1971 that an optimal plan is a sequence of subplans with at most one part load in each. A floor was being reported where an answer existed.</p>
+      <p class="reveal">A minimum order quantity is a different matter. A lower bound on a variable that may also be zero is not concave, and the hardness genuinely returns. So that case is solved by recursion over what is carried into each date rather than by leaning on a structure theorem that covers the cap and not the minimum.</p>
+
+      <h3 class="reveal">Where it is still a floor, the stage says why</h3>
+      <p class="reveal">The minimum number of contracts that must be dropped is a hitting set over the conflicts found, settled exactly by branch and bound. It is still a floor, and the finding says so, because the conflict search that feeds it is capped. A placement can likewise be proved optimal by a completed search while still sitting above the floor the conflict graph implies, and the stage reports which of the two proofs it holds rather than reporting the smaller word.</p>
+      <p class="reveal">Where exactness runs out it is a measured limit and not a guess. Maximum clique is proved to a thousand workloads at a tenth density and two hundred and fifty at half density; past the gate the greedy answer is kept rather than lost, and the finding names which one it got. The call budget itself was measured over twelve graphs at three densities, where twenty thousand calls proved exactly as many maximum cliques as two hundred thousand at a tenth the cost. The rest was being spent on instances that would not finish at any budget worth waiting for.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="designday">
   <div class="wrap act">
     <div class="act-tag reveal">THE DAY<br>THERMAL</div>
@@ -1580,6 +1726,9 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           <a href="#market">The market residual</a>
           <a href="#strand">Stranded</a>
           <a href="#inverse">The inverse solve</a>
+          <a href="#derive">Derivation</a>
+          <a href="#ladder">What it draws</a>
+          <a href="#proof">Proved or bounded</a>
           <a href="#boundary">What it will not do</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
@@ -1587,7 +1736,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication &middot; patent pending</span>
-      <span class="r">vyuha.live &middot; site v1.7.0 &middot; engine v0.19.0</span>
+      <span class="r">vyuha.live &middot; site v1.10.0 &middot; engine v0.24.0</span>
     </div>
   </div>
 </footer>

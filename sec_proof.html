@@ -1,0 +1,25 @@
+<section class="pad dark" id="proof">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE ANSWER<br>PROVED OR BOUNDED</div>
+    <div style="width:100%">
+      <h2 class="reveal">A floor reported as an answer is a <span class="em">wrong answer</span> wearing a hedge.</h2>
+      <p class="reveal">Three of this engine&rsquo;s stages used to report bounds. A placement stage returned two floors and no placement. A procurement stage declined to answer at all whenever a supplier declared a cap. A contracts stage reported how many promises must be dropped, and reported fewer than the true number. In each case the hedge was honest and the answer was reachable, which is the worst combination a decision engine can offer: a figure nobody can act on, presented as the best that can be done.</p>
+
+      <div class="inst dk reveal" id="prfI">
+        <div class="inst-hd"><span>EXACT WHERE EXACT IS REACHABLE</span><span class="st mono" id="prfSt">idle</span></div>
+        <div class="prf" id="prfRows"></div>
+        <div class="vd" id="prfVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="prfWhy">awaiting the three stages</span></div>
+      </div>
+      <p class="note reveal">Measured on the stated instance families, not projected. Each stage records which proof it holds, so a reader can tell an optimum from a floor that happened to be met.</p>
+
+      <h3 class="reveal">Where the hardness was general and the problem was not</h3>
+      <p class="reveal">Procurement declined whenever a supplier declared a cap, on the grounds that the capacitated problem is NP-hard. That is true of the general problem, where every period carries its own capacity. It is not the problem actually declared. One supplier shipping at most the same quantity in any one order is single-item lot sizing at constant capacity, which has been polynomial since Florian and Klein showed in 1971 that an optimal plan is a sequence of subplans with at most one part load in each. A floor was being reported where an answer existed.</p>
+      <p class="reveal">A minimum order quantity is a different matter. A lower bound on a variable that may also be zero is not concave, and the hardness genuinely returns. So that case is solved by recursion over what is carried into each date rather than by leaning on a structure theorem that covers the cap and not the minimum.</p>
+
+      <h3 class="reveal">Where it is still a floor, the stage says why</h3>
+      <p class="reveal">The minimum number of contracts that must be dropped is a hitting set over the conflicts found, settled exactly by branch and bound. It is still a floor, and the finding says so, because the conflict search that feeds it is capped. A placement can likewise be proved optimal by a completed search while still sitting above the floor the conflict graph implies, and the stage reports which of the two proofs it holds rather than reporting the smaller word.</p>
+      <p class="reveal">Where exactness runs out it is a measured limit and not a guess. Maximum clique is proved to a thousand workloads at a tenth density and two hundred and fifty at half density; past the gate the greedy answer is kept rather than lost, and the finding names which one it got. The call budget itself was measured over twelve graphs at three densities, where twenty thousand calls proved exactly as many maximum cliques as two hundred thousand at a tenth the cost. The rest was being spent on instances that would not finish at any budget worth waiting for.</p>
+    </div>
+  </div>
+</section>

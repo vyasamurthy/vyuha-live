@@ -81,9 +81,13 @@ async function run(b, w, h, reduce) {
   ck('inverse 2 unevaluable', r.invUnev === 2, r.invUnev);
   ck('inverse keeps the caveat', /upper bound, not an answer/.test(r.invVd), r.invVd.slice(0, 60));
   ck('inverse terminal verdict', /nothing recorded/.test(r.invWhy), r.invWhy);
-  ck('register 9 phases, all lit', r.bndCells === 9 && r.bndOn === 9, [r.bndCells, r.bndOn]);
-  ck('register terminal verdict', /84 built/.test(r.bndWhy) && /2 refused/.test(r.bndWhy), r.bndWhy);
-  ck('arc says 86 capabilities', /86 capabilities/.test(r.arcVd), r.arcVd);
+  // The register carries two states and no phase, so the rail is BUILT,
+  // NOT BUILT and the empty third cell the register does not have.
+  ck('register 3 states, all lit', r.bndCells === 3 && r.bndOn === 3, [r.bndCells, r.bndOn]);
+  ck('register terminal verdict', /172 capabilities/.test(r.bndWhy) && /170 built/.test(r.bndWhy)
+     && /2 refused/.test(r.bndWhy), r.bndWhy);
+  ck('arc reports the chain is continuous',
+     /14 stages/.test(r.arcVd) && /46 facts/.test(r.arcVd) && /0 chain breaks/.test(r.arcVd), r.arcVd);
   ck('sil-r rule reachable', r.silDisp === 'grid', r.silDisp);
   ck('inv-r rule reachable', r.invDisp === 'grid', r.invDisp);
   ck('bnd-c rule reachable', r.bndDisp === 'block', r.bndDisp);
@@ -110,6 +114,6 @@ async function run(b, w, h, reduce) {
   await run(b, 430, 932, false);
   await run(b, 1440, 900, true);
   await b.close();
-  console.log('\n' + (fails ? fails + ' CHECK(S) FAILED' : 'ALL v1.9.0 CHECKS PASS'));
+  console.log('\n' + (fails ? fails + ' CHECK(S) FAILED' : 'ALL INSTRUMENT CHECKS PASS'));
   process.exit(fails ? 1 : 0);
 })();

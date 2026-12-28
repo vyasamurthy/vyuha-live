@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -50,6 +50,10 @@ for href in re.findall(r'href="#([^"]+)"', src):
 # every element the script reaches for must exist in the markup
 for gid in sorted(set(re.findall(r'\$\("([A-Za-z0-9_-]+)"\)', js))):
     assert_(gid in ids, "script expects #%s but markup has no such id" % gid)
+
+# every in-page anchor jump lands under the sticky nav without this
+assert_("section[id]{scroll-margin-top:" in src,
+        "anchored sections have no scroll offset and the nav clips their headline")
 
 # the sunburst selector regression: CSS must match the element's class, not only its id
 assert_('class="burst" id="burst"' in src, "burst element must carry both class and id")
@@ -119,11 +123,16 @@ assert_("what is invented is the fleet" in low_early(src),
 # the capability register is quoted on the page; the counts must be the
 # register's own. 86 across eight verbs plus the ninth non-verb value,
 # read from capabilities.py on l7-serving-workload (was 59 at v1.7.0).
-assert_("86 capabilities" in js, "the register total is not on the arc instrument")
-for verb in ("BUY", "STAND", "CARVE", "SELL", "RUN", "SERVE", "SETTLE", "RENEW"):
-    assert_('v:"%s"' % verb in js, "verb %s missing from the arc rail" % verb)
-assert_("thinnest verb" in js,
-        "renew being the thinnest verb is reported, not smoothed over")
+# v1.10.0: the register dropped its per-capability phase, so a per-verb
+# count could only be invented. The rail is the fourteen stages the relay
+# actually declares, and the verdict is the continuity property it checks.
+assert_(r"14 stages \u00b7 46 facts \u00b7 0 chain breaks" in js,
+        "the arc verdict must be the relay's own continuity result")
+for _stage in ("Fund", "Plan", "Procure", "Build", "Commission", "Offer",
+               "Sell", "Allocate", "Place", "Serve", "Assurance", "Account",
+               "Adjudicate", "Renew"):
+    assert_('n:"%s"' % _stage in js, "stage %s missing from the arc rail" % _stage)
+assert_("86 capabilities" not in js, "the superseded register total is on the arc rail")
 
 # The top nav is a flex row that wraps silently. Twelve links sit on one
 # line down to 1180px, thirteen do not, and a wrapped nav lands on the hero.
@@ -236,17 +245,14 @@ for i, blk in enumerate(blocks):
 # engine cannot drift apart silently.
 for sec in ("silicon", "inverse", "boundary"):
     assert_('id="%s"' % sec in src, "v1.8.0 section %s missing" % sec)
-assert_("86 capabilities" in src, "capability count missing or restated")
-assert_("59 capabilities" not in src, "the superseded capability count must not ship")
-_q = [int(n) for n in re.findall(r'",q:(\d+)\}', src)]
-assert_(sum(_q) == 79, "verb counts sum to %d; 79 across the eight verbs, "
-                       "plus 7 ENGINE, is 86" % sum(_q))
-for _phase, _n in (("BUY", 15), ("RUN", 14), ("STAND", 14), ("SERVE", 13),
-                   ("SETTLE", 9), ("CARVE", 7), ("ENGINE", 7), ("SELL", 5),
-                   ("RENEW", 2)):
-    assert_('["%s",%d]' % (_phase, _n) in src,
-            "phase %s is %d in the register" % (_phase, _n))
-assert_("84 built" in src and "2 refused on purpose" in src,
+# Read from backend/vyuha/platform/capabilities.py on l7-serving-workload:
+# 172 capabilities, 170 BUILT, 2 NOT_BUILT and both deliberate. Was 86/84/2
+# at v1.9.0. The two refusals are the same two boundaries and must stay named.
+assert_("172 capabilities" in src, "capability count missing or restated")
+for _stale in ("59 capabilities", "86 capabilities", "84 built",
+               "Eighty-four of eighty-six"):
+    assert_(_stale not in src, "the superseded count %s must not ship" % _stale)
+assert_("170 built" in src and "2 refused on purpose" in src,
         "the two deliberate not-builts must be stated, not rounded away")
 
 # the ladder's bottom rung is never the headline: that is the module's own

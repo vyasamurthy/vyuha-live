@@ -1,0 +1,64 @@
+
+/* ---- v1.10.0: derivation chain, power ladder, proved-or-bounded ---- */
+
+/* the derivation chain: one row a step, arithmetic and source beside it */
+.drv{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.drv-r{display:grid;grid-template-columns:148px 1fr 132px;gap:14px;align-items:baseline;
+  background:var(--navy-ink);padding:12px 15px;opacity:.26;
+  transition:opacity .45s,background .45s;min-width:0}
+.drv-r.on{opacity:1;background:#141C44}
+.drv-r.on.band{background:#2A2413}
+.drv-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;
+  color:var(--gold-lt);min-width:0}
+.drv-w{font-size:12px;line-height:1.52;color:#9AA3C4;min-width:0}
+.drv-w i{display:block;font-style:normal;font-size:10.5px;color:#7A83A6;margin-top:4px;
+  font-family:"IBM Plex Mono",monospace}
+.drv-n{font-family:"IBM Plex Mono",monospace;font-size:17px;color:#E4E8F5;
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drv-n s{text-decoration:none;display:block;font-size:10px;color:#7A83A6;margin-top:3px}
+
+/* the power ladder: five rungs, each a sum of declared terms */
+.ldr{display:grid;gap:1px;background:var(--rule);margin-top:4px}
+.ldr-r{display:grid;grid-template-columns:104px 1fr 112px;gap:14px;align-items:center;
+  background:var(--paper);padding:13px 15px;opacity:.3;
+  transition:opacity .45s,background .45s;min-width:0}
+.ldr-r.on{opacity:1;background:#fff}
+.ldr-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  color:var(--navy);text-transform:uppercase}
+.ldr-b{height:9px;border-radius:2px;background:rgba(36,48,108,.1);overflow:hidden;min-width:0}
+.ldr-b i{display:block;height:100%;width:0;background:var(--navy);
+  transition:width .7s cubic-bezier(.4,0,.2,1)}
+.ldr-r.ratio .ldr-b i{background:var(--gold)}
+.ldr-n{font-family:"IBM Plex Mono",monospace;font-size:16px;color:var(--ink);
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ldr-n s{text-decoration:none;display:block;font-size:10px;color:var(--slate);margin-top:3px}
+
+/* proved or bounded: three stages, before and after */
+.prf{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.prf-r{display:grid;grid-template-columns:1fr 128px;gap:14px;align-items:center;
+  background:var(--navy-ink);padding:13px 15px;opacity:.26;
+  transition:opacity .45s,background .45s;min-width:0}
+.prf-r.on{opacity:1;background:#141C44}
+.prf-s{min-width:0}
+.prf-s b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;
+  letter-spacing:.04em;color:var(--gold-lt);font-weight:500}
+.prf-s i{display:block;font-style:normal;font-size:11.5px;line-height:1.5;
+  color:#8E97BA;margin-top:5px}
+.prf-m{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#9AA3C4;
+  margin-top:7px;font-variant-numeric:tabular-nums}
+.prf-m u{text-decoration:none;color:var(--crit-lt)}
+.prf-m b{display:inline;font-size:10.5px;color:var(--ok-lt);letter-spacing:0}
+.prf-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  text-align:center;padding:6px 7px;border-radius:3px;white-space:nowrap;
+  background:rgba(31,111,92,.26);color:var(--ok-lt)}
+.prf-r.bounded .prf-o{background:rgba(240,144,24,.24);color:var(--gold-lt)}
+
+@media(max-width:900px){
+  .drv-r{grid-template-columns:1fr 112px;gap:9px}
+  .drv-w{grid-column:1 / -1}
+  .ldr-r{grid-template-columns:92px 1fr;gap:10px}
+  .ldr-n{grid-column:2;text-align:left}
+  .ldr-b{grid-column:1 / -1}
+  .prf-r{grid-template-columns:1fr;gap:9px}
+  .prf-o{justify-self:start}
+}
