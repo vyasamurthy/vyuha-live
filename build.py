@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.10.0"
+VERSION = "1.11.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -54,6 +54,51 @@ for gid in sorted(set(re.findall(r'\$\("([A-Za-z0-9_-]+)"\)', js))):
 # every in-page anchor jump lands under the sticky nav without this
 assert_("section[id]{scroll-margin-top:" in src,
         "anchored sections have no scroll offset and the nav clips their headline")
+
+# --- v1.11.0: the claims backend/tests/test_site_claims.py pins ----------
+# That file exists because four claims on this page were false and two were
+# stale. Each gate below is the page's half of one of its assertions.
+
+# ONE description of the workflow. The page carried nine stages at the top
+# and fourteen three sections later, which is the defect the arc section
+# itself argues against.
+for _stale in ("nine stages", "Nine stages", "three of the nine",
+               "MANDATE TO RE-ADJUDICATION"):
+    assert_(_stale not in src,
+            "the superseded nine-stage framing is still on the page: %s" % _stale)
+_wf = re.findall(r'\{n:"(\d+)",k:"([A-Z-]+)"', js)
+assert_([k for _, k in _wf] == ["FUND", "PLAN", "PROCURE", "BUILD", "COMMISSION",
+                               "OFFER", "SELL", "ALLOCATE", "PLACE", "SERVE",
+                               "ASSURANCE", "ACCOUNT", "ADJUDICATE", "RENEW"],
+        "the workflow table is not platform.relay's fourteen stages: %s"
+        % [k for _, k in _wf])
+assert_(js.count("gap:true") == 2,
+        "assurance and adjudicate are the two stages nobody owns")
+
+# "99 deterministic GitOps files": no committed lab renders 99. Pinned per
+# lab: reference-serving-lab 90, plano-ai-design-lab-confirmed 103.
+assert_("<b>99</b>" not in src, "no committed lab renders 99 files")
+assert_("<b>103</b>" in src and "90 from the reference serving lab" in src,
+        "the render counts must be the two the engine pins, per lab")
+
+# A count may be quoted at or below the floor the engine asserts, never
+# above it. Measured 2026-12-29: 12,833 collected across 352 files.
+assert_("4,092" not in src and "131 suites" not in src,
+        "the superseded test count is still on the page")
+assert_("12,463" in src and "340 files" in src,
+        "the test count must be the floor the engine asserts")
+
+# The kernel draws no random numbers and computes no distribution: it walks
+# a fixed series at a declared quantile. Calling that stochastic undercuts
+# the stronger claim, which is that the answer is reproducible.
+assert_("stochastic" not in src.lower(),
+        "the engine is deterministic at a declared quantile; nothing is stochastic")
+assert_("draws no random numbers and computes no distribution" in src,
+        "the determinism claim must be made, not merely implied")
+
+# There is no FAIL. The third outcome is VIOLATION.
+assert_("PASS / FAIL" not in src and "FAIL / UNEVALUABLE" not in src,
+        "the third outcome is VIOLATION, not FAIL")
 
 # the sunburst selector regression: CSS must match the element's class, not only its id
 assert_('class="burst" id="burst"' in src, "burst element must carry both class and id")
@@ -178,8 +223,14 @@ for el in ("attRail", "attSt", "attVd", "attWhy", "att",
     assert_('id="%s"' % el in src, "missing element id %s" % el)
 
 # the verified render figure must survive the build
-assert_("99 files written to ./lab-repo" in src, "verified render output missing")
-assert_("4,092" in src, "verified test-case count missing")
+# v1.11.0: both of these pinned a figure the engine contradicts, which is
+# how the stale claims survived a gated build. Pinned to the engine now.
+assert_("90 files written to ./lab-repo" in src,
+        "the reference serving lab renders 90 files")
+assert_("99 files written to ./lab-repo" not in src, "no lab renders 99")
+_layers = re.findall(r'\{l:"([A-Za-z0-9.]+)",m:"vyuha-', js)
+assert_(_layers == ["L0","L0.5","L1","L2","L3","L4","L5","L6","L7","obs"],
+        "the lab stack is not the engine's ten layers: %s" % _layers)
 for phrase in ("What is not built", "listed in the runbooks",
                "Nothing has been applied to real hardware"):
     assert_(phrase.lower() not in low_early(src),

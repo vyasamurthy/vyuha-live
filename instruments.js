@@ -14,7 +14,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
 
 /* ============================================================
    0 — THE AI FACTORY WORKFLOW
-   Nine stages from board mandate to re-adjudication. Elapsed
+   Fourteen stages from the money being raised to the iron being
+   retired, matching platform.relay. Elapsed
    times are the enterprise pattern, labelled as such on the panel.
    ============================================================ */
 (function(){
@@ -22,26 +23,49 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   if(!host) return;
 
   var W=[
-    {n:"1",k:"MANDATE",q:"What are we committing to, by when, under whose law?",
-     o:"board, CIO",t:"a slide and a date",c:0,v:"the constraints the solver is handed"},
-    {n:"2",k:"DEMAND",q:"Which workloads, which models, what token profile, what SLO?",
-     o:"AI platform",t:"spreadsheet &middot; weeks",c:0,v:"workload genome, versioned, agentic fan-out carried as a distribution"},
-    {n:"3",k:"SIZING",q:"How much silicon, of which generation, in what topology?",
-     o:"solution architect",t:"spreadsheet &middot; weeks",c:0,v:"kernel solve from dated coefficients; refuses on an undated one"},
-    {n:"4",k:"SITING",q:"Where can it physically go, energized when, under whose jurisdiction?",
-     o:"data centre, procurement",t:"a different spreadsheet &middot; weeks",c:0,v:"same solve, continued &mdash; answers in kilowatts, months and exclusions"},
-    {n:"5",k:"STRUCTURE",q:"Buy, lease, colo, neocloud or hybrid &mdash; capex or opex?",
-     o:"CFO, procurement",t:"business case &middot; weeks",c:0,v:"Pareto set, each option carrying what it surrenders"},
-    {n:"6",k:"BUILD",q:"Bare metal through to day-two operations.",
-     o:"infrastructure engineering",t:"bespoke project &middot; months",c:1,v:"ten GitOps layers rendered from one declarative file"},
-    {n:"7",k:"ADMIT",q:"What may run, who may run it, and where may data go?",
-     o:"security, compliance",t:"policy documents &middot; ad hoc",c:1,v:"egress decided per call on declared, asserted and recorded inputs"},
-    {n:"8",k:"ACCOUNT",q:"Who consumed what, at what unit cost?",
-     o:"FinOps",t:"showback &middot; contested",c:1,v:"attribution with bands where telemetry cannot be exact"},
-    {n:"9",k:"RE-ADJUDICATE",q:"Is the decision still the right one?",
-     o:"nobody",t:"does not happen",c:0,v:"new supply-graph snapshot, same solve, a dated diff against the last one",
-     gap:true}
-  ];
+    {n:"1",k:"FUND",q:"What capital is available, when, and what is each movement bound by?",
+     o:"CFO, treasury",t:"a model and a term sheet &middot; weeks",c:0,
+     v:"capital raised, collateral standing, maturity wall, pre-delivery gap"},
+    {n:"2",k:"PLAN",q:"Which accelerator, what capacity, on ground that can carry it?",
+     o:"AI platform",t:"spreadsheet &middot; weeks",c:0,
+     v:"funded pool, chosen accelerator, target capacity &mdash; from dated coefficients, refused on an undated one"},
+    {n:"3",k:"PROCURE",q:"What is on order against the programme, read both ways?",
+     o:"procurement",t:"order book in email &middot; weeks",c:0,
+     v:"accepted serials, accepted on, bill of materials"},
+    {n:"4",k:"BUILD",q:"What is the schedule, and what facts do its durations rest on?",
+     o:"infrastructure engineering",t:"bespoke project &middot; months",c:1,
+     v:"energized on, binding link, hall density, rack positions"},
+    {n:"5",k:"COMMISSION",q:"What has to pass, and what does a failure take with it?",
+     o:"commissioning agent",t:"witness sheets &middot; ad hoc",c:1,
+     v:"commissioned on, stack versions, fabric topology, burn-in result"},
+    {n:"6",k:"OFFER",q:"What can the fleet be sold as, and in what units?",
+     o:"product",t:"a price list &middot; ad hoc",c:0,
+     v:"published profiles, consumption modes, isolation posture"},
+    {n:"7",k:"SELL",q:"What has been promised, and may the next promise be made?",
+     o:"sales",t:"CRM &middot; no capacity check",c:1,
+     v:"promise book, firm backlog, entitlements"},
+    {n:"8",k:"ALLOCATE",q:"Who gets what, against what they were told?",
+     o:"platform operations",t:"quota by negotiation",c:1,
+     v:"quota tree, fairshare settlement, admitted demand"},
+    {n:"9",k:"PLACE",q:"Where does each workload land, and how far is that from the floor?",
+     o:"scheduler",t:"first fit, unexamined",c:1,
+     v:"placement decision, queue manifest, placed on nodes &mdash; proved optimal or the floor it sits above"},
+    {n:"10",k:"SERVE",q:"What is served, how fast, and is it still the qualified model?",
+     o:"platform operations",t:"dashboards &middot; continuous",c:1,
+     v:"served model, measured latency and throughput, serving window"},
+    {n:"11",k:"ASSURANCE",q:"What is still true, and what has quietly stopped being true?",
+     o:"nobody",t:"does not happen",c:0,gap:true,
+     v:"qualification standing, decision age, error budget"},
+    {n:"12",k:"ACCOUNT",q:"What may be invoiced, and do the promises cohere?",
+     o:"FinOps",t:"showback &middot; contested",c:1,
+     v:"metered consumption, invoiceable lines, evidence pack"},
+    {n:"13",k:"ADJUDICATE",q:"What changed, how far does it reach, and what should be relieved?",
+     o:"nobody",t:"does not happen",c:0,gap:true,
+     v:"reconciliation and admissibility &mdash; a dated diff against the last decision"},
+    {n:"14",k:"RENEW",q:"What is the iron worth against what is still owed on it?",
+     o:"CFO, asset management",t:"a depreciation schedule",c:0,
+     v:"residual value, outstanding obligation, retire or renew"}
+  ];;
 
   host.innerHTML=W.map(function(x){
     return '<div class="wf-r'+(x.gap?" gap":"")+'">'+
@@ -442,7 +466,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
 /* ============================================================
    5 — LAB FABRIC STACK
    Layers and descriptions are the repository's own module table.
-   Render output verified: 99 files written to ./lab-repo.
+   Render output pinned per lab by the engine's own site-claims test:
+   the reference serving lab renders 90, the confirmed design lab 103.
    ============================================================ */
 (function(){
   var host=$("lfStack"),out=$("lfOut"),btn=$("lfBtn"),st=$("lfSt");
@@ -450,16 +475,21 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
 
   var L=[
     {l:"L0",m:"vyuha-infra",   d:"machine pools, validated OS image, RDMA fabric, facility access control"},
+    {l:"L0.5",m:"vyuha-infra", d:"host facts a GPU node needs before a cluster exists \u2014 the layer Terraform hands back without and Helm cannot reach"},
     {l:"L1",m:"vyuha-cluster", d:"OpenShift or Kubernetes, CNI with Multus, storage classes, Argo CD app-of-apps"},
     {l:"L2",m:"vyuha-nvidia",  d:"GPU Operator, driver, toolkit, device plugin, MIG manager, DCGM, NIM"},
     {l:"L3",m:"vyuha-tenancy", d:"per-tenant namespace, quota, default-deny network policy, RBAC, priority class"},
     {l:"L4",m:"vyuha-govern",  d:"admission policy, hash-chained audit ledger, image policy, personnel control"},
     {l:"L5",m:"vyuha-meter",   d:"consumption pipeline, chargeback or showback statement with attribution bands"},
-    {l:"L6",m:"vyuha-portal",  d:"developer portal, instance-shape catalog, approval and quota flow"}
+    {l:"L6",m:"vyuha-portal",  d:"developer portal, instance-shape catalog, approval and quota flow"},
+    {l:"L7",m:"vyuha-workload",d:"weight staging, replica shape and the serving window a restart has to pay for"},
+    {l:"obs",m:"vyuha-workload",d:"metrics stack the layers above declare against rather than assume"}
   ];
+  // Modules that render no layer. vyuha-serving used to sit here as though
+  // it were a third; it is L7 above, and listing it twice was the same
+  // error as omitting L0.5 and observability.
   var X=[
     {m:"vyuha-blueprint",d:"the declarative definition, its parser and the reconciler"},
-    {m:"vyuha-serving",  d:"blueprint joined to the sizing kernel — which models, on which harness, within this lab"},
     {m:"vyuha-gateway",  d:"the per-inference-call egress decision, hash-chained"}
   ];
 
@@ -481,7 +511,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
         r.classList.add("on");
         if(i===rowsEl.length-1){
           timers.push(setTimeout(function(){
-            out.innerHTML='<b>99 files written to ./lab-repo</b> &nbsp;&middot;&nbsp; '+
+            out.innerHTML='<b>90 files written to ./lab-repo</b> &nbsp;&middot;&nbsp; '+
+              'reference serving lab &nbsp;&middot;&nbsp; '+
               'Terraform, manifests, pinned Helm values, Argo app-of-apps &nbsp;&middot;&nbsp; '+
               'second reconciler pass empty';
             st.textContent="CONVERGED"; st.className="st mono ok";

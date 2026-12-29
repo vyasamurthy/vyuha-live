@@ -803,10 +803,10 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 <div class="mbar">
   <div class="wrap" style="padding-top:0;padding-bottom:0">
     <div class="mbar-g">
-      <div><b>9</b><span>Stages from mandate to re-adjudication. One of them has no owner in any enterprise we have met</span></div>
+      <div><b>14</b><span>Stages from funding to renewal. Two of them have no owner in any enterprise we have met</span></div>
       <div><b>6&ndash;14 wks</b><span>To answer the decision today, by hand, in artifacts with no provenance and no replay</span></div>
-      <div><b>99</b><span>Files rendered from one confirmed blueprint &mdash; Terraform, manifests, pinned Helm, Argo app-of-apps</span></div>
-      <div><b>4,092</b><span>Test cases across 131 suites &mdash; idempotence and schema validity are tested properties, not claims</span></div>
+      <div><b>103</b><span>Files rendered from the confirmed design lab, 90 from the reference serving lab &mdash; Terraform, manifests, pinned Helm, Argo app-of-apps</span></div>
+      <div><b>12,463</b><span>Test cases across 340 files &mdash; idempotence and schema validity are tested properties, not claims</span></div>
     </div>
   </div>
 </div>
@@ -816,11 +816,11 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="act-tag reveal">THE WORKFLOW<br>END TO END</div>
     <div style="width:100%">
       <h2 class="reveal">The AI factory workflow, <span class="em">as it actually runs</span>.</h2>
-      <p class="reveal">Nine stages carry an enterprise from a board commitment to tokens being served. Each has an owner, an artifact and an elapsed time. Read them in order and the problem is not subtle: the four stages that decide where the capital goes are done by hand, by the scarcest people in the building, in artifacts that cannot be replayed &mdash; and the stage that would catch the decision going wrong does not exist.</p>
+      <p class="reveal">Fourteen stages carry an enterprise from the money being raised to the iron being retired. Each has an owner, an artifact and an elapsed time. Read them in order and the problem is not subtle: the stages that decide where the capital goes are done by hand, by the scarcest people in the building, in artifacts that cannot be replayed &mdash; and the two stages that would catch the decision going wrong do not exist. Nobody is asked whether what was true at sanction is still true, and nobody is asked whether the decision should be made again.</p>
 
       <div class="ip reveal" id="wf">
         <div class="ip-hd">
-          <span>AI FACTORY WORKFLOW &middot; MANDATE TO RE-ADJUDICATION</span>
+          <span>AI FACTORY WORKFLOW &middot; FUNDING TO RENEWAL</span>
           <span class="st mono" id="wfSt">IDLE</span>
         </div>
         <div class="ip-body">
@@ -831,7 +831,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           <div class="wf" id="wfRows"></div>
         </div>
         <div class="ip-ft">
-          <span>Software exists for three of the nine stages. Elapsed times are the pattern we meet in enterprises, not a measured benchmark.</span>
+          <span>Software exists for a minority of the fourteen stages, and for none of the joins between them. Elapsed times are the pattern we meet in enterprises, not a measured benchmark.</span>
           <span class="rp"><button id="wfBtn" type="button">Replay the workflow</button></span>
         </div>
       </div>
@@ -952,7 +952,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <ul class="gd reveal">
         <li><strong>Stages 3 and 4 do not share a unit.</strong> Sizing produces accelerators. Siting needs kilowatts, square metres and a date. That translation is done once, informally, by whoever is in the room &mdash; and every later number inherits it.</li>
         <li><strong>Announced capacity enters the model as supply.</strong> A campus, a megawatt figure and a year become a planning input. It is an intention gated by an interconnection queue the provider does not control, and the queues are getting longer.</li>
-        <li><strong>Agentic workloads are sized with chat arithmetic.</strong> One user action is treated as one inference when it is a recursive tool-invocation series with a stochastic depth. The error is roughly an order of magnitude, in the direction that leaves you short.</li>
+        <li><strong>Agentic workloads are sized with chat arithmetic.</strong> One user action is treated as one inference when it is a recursive tool-invocation series whose depth varies. The error is roughly an order of magnitude, in the direction that leaves you short.</li>
         <li><strong>Hard constraints are scored rather than excluded.</strong> Put residency and cost in the same weighted model and a sufficiently cheap non-compliant site wins. Being wrong about export control is a criminal matter, not a false-positive rate.</li>
         <li><strong>Stage 9 has no owner.</strong> The supply graph moves monthly; the decision is annual at best. Nothing re-runs it, so the gap between what was decided and what is now true widens silently for the whole life of the asset.</li>
       </ul>
@@ -1202,7 +1202,8 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="act-tag reveal">STAGE 2<br>AMPLIFICATION</div>
     <div style="width:100%">
       <h2 class="reveal">Enterprises are sizing 2027 agentic estates on <span class="em">chat-era arithmetic</span>.</h2>
-      <p class="reveal">A user action against an agentic system is not one inference. It is a stochastic recursive series of tool invocations, each carrying its own prefill and decode, and the fan-out is a distribution rather than a constant. Size the estate as though a user action were a single call and the answer is wrong by roughly an order of magnitude &mdash; in the direction that leaves you short.</p>
+      <p class="reveal">A user action against an agentic system is not one inference. It is a recursive series of tool invocations, each carrying its own prefill and decode, and its depth varies from one action to the next. Size the estate as though a user action were a single call and the answer is wrong by roughly an order of magnitude &mdash; in the direction that leaves you short.</p>
+      <p class="reveal">The depth varies in the world. The answer does not. The kernel walks the series a fixed number of times at a quantile the operator declares, draws no random numbers and computes no distribution, so the same declaration returns the same figure on a different day with a different reader. That is a harder position to hold than sampling a distribution, and it is the one that makes a snapshot worth replaying: a figure you cannot reproduce cannot be audited, whatever its confidence interval says.</p>
 
       <div class="ip reveal" id="amp">
         <div class="ip-hd">
@@ -1223,7 +1224,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
               <div class="big" id="ampB">0</div>
               <div class="unit">inferences per user action</div>
               <div class="amp-dots" id="ampDB"></div>
-              <p class="note">Planning turns, tool calls, each tool result re-entering context, retries on failure, and a summarisation pass. Recursive, and stochastic in depth.</p>
+              <p class="note">Planning turns, tool calls, each tool result re-entering context, retries on failure, and a summarisation pass. Recursive, and varying in depth from one action to the next.</p>
             </div>
           </div>
         </div>
@@ -1690,12 +1691,12 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <button class="ins-card reveal" data-i="2" type="button">
         <span class="k">SIZING &middot; NOVEMBER 2026</span>
         <h4>Your agentic estate is not a chat estate with more users</h4>
-        <p>One user action is a recursive tool-invocation series with a stochastic depth. Capacity plans carrying a single number for it have already lost the information that matters.</p>
+        <p>One user action is a recursive tool-invocation series whose depth varies from one action to the next. Capacity plans carrying a single number for it have already lost the information that matters.</p>
         <span class="go">Read &middot; 5 MIN</span></button>
       <button class="ins-card reveal" data-i="4" type="button">
         <span class="k">WORKFLOW &middot; NOVEMBER 2026</span>
         <h4>The stage with no owner</h4>
-        <p>Nine stages carry an enterprise from mandate to serving tokens. The ninth &mdash; is this still the right decision &mdash; appears on no org chart, so the asset decays from the day it is signed.</p>
+        <p>Fourteen stages carry an enterprise from funding to renewal. Two of them &mdash; is what was true at sanction still true, and should the decision be made again &mdash; appear on no org chart, so the asset decays from the day it is signed.</p>
         <span class="go">Read &middot; 6 MIN</span></button>
       <button class="ins-card reveal" data-i="3" type="button">
         <span class="k">ADMISSIBILITY &middot; NOVEMBER 2026</span>
@@ -1748,8 +1749,8 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 </div>
 
 <article class="ins-hidden" id="post-4"><p class="meta">WORKFLOW &middot; NOVEMBER 2026 &middot; 6 MIN</p><h2>The stage with no owner</h2><p class="dek">Every other stage of the AI factory workflow has a name on it. The one that would catch the decision going wrong does not.</p>
-<p>Write out the workflow that takes an enterprise from a board commitment to tokens being served and you get nine stages. Mandate. Demand. Sizing. Siting. Structure. Build. Admit. Account. And then the ninth, which is simply: is this still the right decision.</p>
-<p>Eight of those have an owner. You can name the person, find their calendar, see their artifact. The ninth has none. Not a weak owner, not a contested one &mdash; none. It is on no org chart I have been shown, in no RACI, in no operating rhythm.</p>
+<p>Write out the workflow that takes an enterprise from the money being raised to the iron being retired and you get fourteen stages. Fund. Plan. Procure. Build. Commission. Offer. Sell. Allocate. Place. Serve. Assurance. Account. Adjudicate. Renew.</p>
+<p>Twelve of those have an owner. You can name the person, find their calendar, see their artifact. Two of them have none. Not a weak owner, not a contested one &mdash; none. It is on no org chart I have been shown, in no RACI, in no operating rhythm.</p>
 <h3>Why it went missing</h3>
 <p>Nothing conspired to remove it. It was never created, because the workflow was inherited from a world where the answer held.</p>
 <p>Enterprise infrastructure decisions used to be stable for their asset life. You sized a VMware estate, you bought it, and the assumptions underneath it moved slowly enough that a three-year refresh cycle was adequate governance. Nobody needed a standing stage to ask whether the decision had gone stale, because it mostly had not.</p>
@@ -1778,7 +1779,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 <p>Nobody publishes that number because nobody is structured to collect it. A tool that treats infeasibility as an exception throws the information away at the moment it is generated. Treating it as a schema instead costs nothing and compounds.</p>
 <p class="sig">Vyasa Murthy is the founder of Venture Vertex LLC.<br>VYUHA &mdash; physics-constrained placement for AI workloads.</p></article>
 
-<article class="ins-hidden" id="post-2"><p class="meta">SIZING &middot; NOVEMBER 2026 &middot; 5 MIN</p><h2>Your agentic estate is not a chat estate with more users</h2><p class="dek">One user action is a recursive tool-invocation series with a stochastic depth, and capacity plans carry a single number for it.</p>
+<article class="ins-hidden" id="post-2"><p class="meta">SIZING &middot; NOVEMBER 2026 &middot; 5 MIN</p><h2>Your agentic estate is not a chat estate with more users</h2><p class="dek">One user action is a recursive tool-invocation series whose depth varies, and capacity plans carry a single number for it.</p>
 <p>Ask an infrastructure team how they sized their 2027 agentic estate and you will usually get a defensible-sounding chain: expected users, actions per user per day, tokens per action, tokens per second per accelerator, accelerators. Each step is arithmetic nobody can argue with. The answer is still wrong, often by close to an order of magnitude, and it is wrong at the second step.</p>
 <p>In a chat system, a user action is one inference. Prompt in, completion out. The mapping is one to one and the arithmetic above is sound.</p>
 <p>In an agentic system it is nothing of the sort. A single user action triggers a planning turn, then a tool call, then the tool result re-entering context, then another planning turn conditioned on that result, possibly a retry when the tool fails, possibly a sub-agent with its own series, and a summarisation pass at the end. The user sees one question and one answer. The accelerators saw somewhere between four and forty inferences, each with its own prefill against a context that grew at every step.</p>
