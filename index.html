@@ -672,6 +672,39 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   .prf-o{justify-self:start}
 }
 
+
+/* ---- v1.12.0: the category frame ---- */
+
+/* one row per category the market shops on, with what the register holds */
+.svc{display:grid;gap:1px;background:var(--rule);margin-top:4px}
+.svc-r{display:grid;grid-template-columns:186px 1fr 94px;gap:14px;align-items:baseline;
+  background:var(--paper);padding:13px 15px;opacity:.3;
+  transition:opacity .45s,background .45s;min-width:0}
+.svc-r.on{opacity:1;background:#fff}
+.svc-r.on.none{background:#FDF4E7}
+.svc-k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--navy);line-height:1.4}
+.svc-w{font-size:12.5px;line-height:1.52;color:var(--ink);min-width:0}
+.svc-w i{display:block;font-style:normal;font-size:11px;color:var(--slate);margin-top:4px;
+  font-family:"IBM Plex Mono",monospace}
+.svc-s{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.07em;
+  text-align:center;padding:5px 6px;border-radius:3px;white-space:nowrap;
+  background:rgba(31,111,92,.14);color:#1F6F5C}
+.svc-r.none .svc-s{background:rgba(240,144,24,.2);color:#A8620A}
+
+/* the shapes capacity leaves in */
+.svcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 4px}
+.svcg-c{background:#fff;padding:15px 17px 16px;min-width:0}
+.svcg-c b{display:block;font-family:"Newsreader",Georgia,serif;font-size:17px;
+  font-weight:500;color:var(--navy-deep);margin-bottom:7px;letter-spacing:-.01em}
+.svcg-c i{display:block;font-style:normal;font-size:12.5px;line-height:1.5;color:var(--slate)}
+
+@media(max-width:860px){
+  .svc-r{grid-template-columns:1fr 92px;gap:9px}
+  .svc-w{grid-column:1 / -1}
+}
+
 @media(prefers-reduced-motion:reduce){.arc-c,.sd-r,.bd-c{opacity:1}}
 
 /* -- v1.8.0: silicon, inverse ladder, boundary register ------------- */
@@ -857,6 +890,41 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       </div>
 
       <p class="reveal note" style="margin-top:26px">Some capabilities are about the whole rather than about a step within it &mdash; the disagreement reading, the single pass over everything, the history. Those are not filed under a stage, because filing them under one would be the same category error the arc was written to fix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad paper2" id="services">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE CATEGORY<br>AND ITS VOCABULARY</div>
+    <div style="width:100%">
+      <h2 class="reveal">Buyers shop this category in a settled vocabulary. VYUHA answers all of it, and then <span class="em">keeps going</span>.</h2>
+      <p class="reveal">Anyone evaluating an AI infrastructure platform arrives with a list: multi-tenancy and governance, infrastructure orchestration, self-service access, packaging capacity as sellable units, metering that reaches the billing system, and inference served from the fleet. That list is how the category talks about itself, and a platform that cannot be read against it does not get evaluated, however good it is underneath.</p>
+      <p class="reveal">So here is the register in that vocabulary. Each row names what the platform actually holds, not a category it would like credit for.</p>
+
+      <div class="inst reveal" id="svcI">
+        <div class="inst-hd"><span>THE CATEGORY FRAME &middot; WHAT THE REGISTER HOLDS</span><span class="st mono" id="svcSt">idle</span></div>
+        <div class="svc" id="svcRows"></div>
+        <div class="vd" id="svcVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="svcWhy">awaiting the register</span></div>
+      </div>
+      <p class="note reveal">Read from the capability register. A row is listed only where a built capability answers it; the one the register does not answer is listed as not built rather than left off the table.</p>
+
+      <h3 class="reveal">What you can launch on it</h3>
+      <p class="reveal">Capacity leaves this platform in the shapes operators actually sell. Bare metal, Kubernetes clusters, SLURM partitions and virtual machines are adjudicated as consumption modes rather than as separate products with separate control planes, which is why a batch estate gets walltime ceilings and reservations while a Kubernetes estate gets quota, borrowing and reclaim, and both settle against the same envelope.</p>
+      <div class="svcg reveal">
+        <div class="svcg-c"><b>Bare metal</b><i>Elastic allocation with tenant isolation, inventory and metering, from the same inventory the build was planned against</i></div>
+        <div class="svcg-c"><b>Kubernetes</b><i>Virtual cluster per tenant, each with its own API server and etcd, so cluster-scoped objects do not leak between them</i></div>
+        <div class="svcg-c"><b>SLURM and batch</b><i>Partitions, walltime ceilings and reservations adjudicated for an estate that was never going to be Kubernetes</i></div>
+        <div class="svcg-c"><b>Virtual machines</b><i>A consumption mode alongside the others rather than a parallel stack with its own quota arithmetic</i></div>
+        <div class="svcg-c"><b>Inference endpoints</b><i>Model catalog with version promotion, managed endpoints and autoscaling that reaches zero when demand does</i></div>
+        <div class="svcg-c"><b>Token-metered serving</b><i>Routing with per-team budgets, priced against rates that carry a term, prepared for the billing platform</i></div>
+      </div>
+
+      <h3 class="reveal">Where the category stops</h3>
+      <p class="reveal">Every platform in this vocabulary begins at bare metal that already exists, in a hall that is already energized, bought with money already committed. That is the whole of their frame, and it is the easier half.</p>
+      <p class="reveal">Three things sit outside it and decide whether the estate was worth building. The first is that <em>available</em> conflates six states: racked, imaged, drivers installed, fabric joined, burned in, accepted &mdash; each with a date behind it, and a fleet reported as available when it is merely racked has sold capacity that cannot be served. The second is that a GPU is not a GPU: how a device was divided, what one of its advertised units actually is, and which of those divisions isolate, decide whether a quota means anything. The third is the envelope itself, spent across accelerators, storage and everything else in priority order, because a floor does not have separate power for each claim on it.</p>
+      <p class="reveal">And at both ends, the stages no orchestration platform touches. What capital is available and what each movement is bound by. What the iron is worth against what is still owed on it. An operator who can answer those two in the same system that places the workload is holding a different instrument from one who can orchestrate a cluster.</p>
     </div>
   </div>
 </section>
@@ -1727,6 +1795,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           <a href="#market">The market residual</a>
           <a href="#strand">Stranded</a>
           <a href="#inverse">The inverse solve</a>
+          <a href="#services">The category</a>
           <a href="#derive">Derivation</a>
           <a href="#ladder">What it draws</a>
           <a href="#proof">Proved or bounded</a>
@@ -1737,7 +1806,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication &middot; patent pending</span>
-      <span class="r">vyuha.live &middot; site v1.10.0 &middot; engine v0.24.0</span>
+      <span class="r">vyuha.live &middot; site v1.12.0 &middot; engine v0.26.0</span>
     </div>
   </div>
 </footer>
@@ -3409,6 +3478,69 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
           if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},6000));
         }
       },reduce?0:340+i*900));
+    });
+  }
+  onView(root,go,.2);
+})();
+
+
+/* ============================================================
+   26 — THE CATEGORY FRAME: the register read in the market's
+   own vocabulary. Rows come from platform.capabilities; the
+   row the register does not answer is shown, not dropped.
+   ============================================================ */
+(function(){
+  var rows=$("svcRows");if(!rows)return;
+  var st=$("svcSt"),vd=$("svcVd"),why=$("svcWhy"),root=$("svcI");
+  var S=[
+    {k:"Multi-tenancy and governance",
+     w:"Tenants hold quotas on partitioned GPUs \u2014 MIG, time-slicing or fractional \u2014 each with its own API server and etcd, and a VPC and subnet of its own, so separation sits below the policy layer rather than on top of it.",
+     e:"Multi-tenancy and GPU partitioning \u00b7 Virtual cluster per tenant \u00b7 Tenant network segmentation",s:"BUILT"},
+    {k:"Infrastructure orchestration",
+     w:"Terraform, Helm and manifests emitted, planned and applied with a run record and a check that a second pass changes nothing. Bare metal, SLURM and virtual machines adjudicated alongside Kubernetes rather than beside it.",
+     e:"Cluster provisioning and operation \u00b7 Estates that are not Kubernetes",s:"BUILT"},
+    {k:"Self-service access",
+     w:"Engineers request capacity from a catalog of shapes without filing a ticket, and the request is adjudicated against the quota tree rather than against whoever reads it first.",
+     e:"Self-service developer portal \u00b7 Departments, projects, and what they deliver",s:"BUILT"},
+    {k:"Packaging capacity as SKUs",
+     w:"Published profiles and consumption modes, priced against rates that carry a term, with the isolation posture of each stated rather than implied.",
+     e:"Offer stage \u00b7 published profiles, consumption modes, isolation posture",s:"BUILT"},
+    {k:"Metering and billing",
+     w:"Per-tenant consumption metered and priced, shown back or billed, and prepared for an external billing platform with what could not be sourced named rather than estimated.",
+     e:"Cost showback and chargeback \u00b7 Reaching the system that issues the invoice",s:"BUILT"},
+    {k:"Inference and serving",
+     w:"Model versions registered and promoted, traffic reaching them through a managed endpoint, scaling with demand and to zero when there is none, with token routing against per-team budgets.",
+     e:"Model catalog and endpoint promotion \u00b7 Endpoint autoscaling",s:"BUILT"},
+    {k:"Notebooks and workbenches",
+     w:"Not in the register. Governed notebook environments are a real line on every evaluation in this category and nothing here answers it, so it is listed rather than quietly left off the table.",
+     e:"no capability answers this",s:"NOT BUILT",none:true}
+  ];
+  var h="";
+  S.forEach(function(x){
+    h+='<div class="svc-r'+(x.none?" none":"")+'"><span class="svc-k">'+x.k+'</span>'+
+       '<span class="svc-w">'+x.w+'<i>'+x.e+'</i></span>'+
+       '<span class="svc-s">'+x.s+'</span></div>';
+  });
+  rows.innerHTML=h;
+  var R=rows.querySelectorAll(".svc-r"),t=[],run=false;
+  function go(){
+    if(run)return;run=true;t.forEach(clearTimeout);t=[];
+    R.forEach(function(r){r.classList.remove("on");});
+    st.textContent="reading";vd.textContent="\u2014";vd.className="vd";
+    why.innerHTML="reading the register against the category's own list\u2026";
+    S.forEach(function(x,i){
+      t.push(setTimeout(function(){
+        R[i].classList.add("on");
+        why.innerHTML=x.k.toLowerCase()+" \u00b7 "+(x.none?"nothing answers it":"answered");
+        if(i===S.length-1){
+          vd.textContent="6 of 7 answered \u00b7 1 named as not built";
+          vd.className="vd";
+          why.innerHTML="a category a platform cannot answer is <span class=\"w\">listed, not dropped</span>\n"+
+            "an evaluation finds the gap anyway, and finds it later, in front of the buyer";
+          st.textContent="complete";run=false;
+          if(!reduce)t.push(setTimeout(function(){if(vis(root))go();else run=false;},6400));
+        }
+      },reduce?0:300+i*620));
     });
   }
   onView(root,go,.2);

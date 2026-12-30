@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.11.0"
+VERSION = "1.12.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -99,6 +99,25 @@ assert_("draws no random numbers and computes no distribution" in src,
 # There is no FAIL. The third outcome is VIOLATION.
 assert_("PASS / FAIL" not in src and "FAIL / UNEVALUABLE" not in src,
         "the third outcome is VIOLATION, not FAIL")
+
+# --- v1.12.0: the category frame ----------------------------------------
+# The footer read v1.10.0 through the whole of v1.11.0, so the string is
+# now checked against VERSION rather than maintained by hand.
+assert_("site v%s " % VERSION in src.replace("&middot;", "").replace("  ", " "),
+        "the footer version string does not match VERSION (%s)" % VERSION)
+
+# A category the register cannot answer is listed, not dropped: an
+# evaluation finds it anyway, and finds it later, in front of the buyer.
+assert_('s:"NOT BUILT"' in js, "the unanswered category must be named on the page")
+assert_(js.count('s:"BUILT"') == 6 and js.count('s:"NOT BUILT"') == 1,
+        "the category frame is 6 answered and 1 not built")
+assert_("Notebooks and workbenches" in js,
+        "the category the register does not answer is notebooks")
+
+# Competitor names stay out of the product surface; the vocabulary is the
+# market's, the name is not on the page.
+for _v in ("rafay", "simplismart"):
+    assert_(_v not in src.lower(), "a competitor name is on the page: %s" % _v)
 
 # the sunburst selector regression: CSS must match the element's class, not only its id
 assert_('class="burst" id="burst"' in src, "burst element must carry both class and id")
