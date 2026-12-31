@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.12.0"
+VERSION = "1.13.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
@@ -118,6 +118,51 @@ assert_("Notebooks and workbenches" in js,
 # market's, the name is not on the page.
 for _v in ("rafay", "simplismart"):
     assert_(_v not in src.lower(), "a competitor name is on the page: %s" % _v)
+
+# ---- v1.13.0: the plane, admissibility and precedence ----
+# The three outcomes are vyuha.conformance.Outcome. There is no FAIL, and
+# UNEVALUABLE is never folded into either of the others — a page that listed
+# two values would describe a different engine from the one that ships.
+for _o in ("PASS", "VIOLATION", "UNEVALUABLE"):
+    assert_(_o in src, "admissibility outcome missing from the page: %s" % _o)
+assert_("not a check that passed" in src,
+        "the unevaluable argument has gone from the admissibility section")
+
+# The five classes, their order and their glosses are vyuha.orchestrator.
+# Precedence. The order is the product's central rule: an economic argument
+# never overrides a legal one, at any magnitude.
+_ladder = ["LEGALITY", "PHYSICS", "DELIVERABILITY", "ECONOMICS", "PREFERENCE"]
+assert_(" > ".join(_ladder) in js,
+        "the precedence ladder is not stated in the engine's order")
+_seen = re.findall(r'cls:"([A-Z]+)"', js)
+assert_(_seen == _ladder,
+        "precedence rows are out of order: %r" % (_seen,))
+for _g in ("jurisdiction, regulatory admissibility",
+           "memory, throughput, SLO feasibility",
+           "energization, capacity, lead time",
+           "TCO, unit economics, option value",
+           "carbon, vendor preference, tidiness"):
+    assert_(_g in js, "precedence gloss does not match the engine: %s" % _g)
+assert_("a ladder" in src and "not a weighting" in src.replace("</span>", ""),
+        "the ladder-not-a-weighting claim has gone")
+assert_("escalates to a human" in src,
+        "same-class conflicts must be stated as escalating, not tie-broken")
+
+# Four layers, and the claim that the plane replaces nothing below it. The
+# execution and physical rows name systems VYUHA emits to, so the page must
+# say so rather than leaving them to read as things it contains.
+assert_(js.count('{k:"') >= 4, "the four-layer stack is not in instruments.js")
+for _l in ("Demand and commercial intent", "VYUHA intelligence plane",
+           "Infrastructure execution", "Physical and operational"):
+    assert_(_l in js, "architecture layer missing: %s" % _l)
+assert_("emits to and reads from, not systems it contains" in src,
+        "the page must say the execution layer is emitted to, not contained")
+assert_("replaces no scheduler" in src and "no provisioner" in src,
+        "the replaces-nothing line has gone from the hero")
+assert_("INTELLIGENCE PLANE FOR AI FACTORIES" in src,
+        "the hero no longer names the category")
+assert_("Engineer the decision. Automate the factory." in src,
+        "the positioning line has gone from the hero")
 
 # the sunburst selector regression: CSS must match the element's class, not only its id
 assert_('class="burst" id="burst"' in src, "burst element must carry both class and id")

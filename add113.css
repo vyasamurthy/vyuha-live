@@ -1,0 +1,47 @@
+
+/* ---- v1.13.0: the intelligence plane, admissibility and precedence ---- */
+
+/* the positioning line under the hero lede */
+.hero .lede.sub{margin-top:18px;padding-top:17px;border-top:1px solid rgba(240,144,24,.3);
+  font-size:15.5px;line-height:1.62;color:var(--slate);max-width:78ch}
+@media(max-width:700px){.hero .lede.sub{font-size:14.5px}}
+
+/* the four layers, stacked as they sit */
+.pln{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.pln-r{background:var(--navy-ink);padding:14px 16px 15px;opacity:.24;
+  transition:opacity .5s,background .5s;min-width:0;border-left:3px solid transparent}
+.pln-r.on{opacity:1;background:#141C44}
+.pln-r.on.core{background:#1A2250;border-left-color:var(--gold)}
+.pln-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-bottom:8px;flex-wrap:wrap}
+.pln-k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--gold-lt)}
+.pln-r.on.core .pln-k{color:var(--gold)}
+.pln-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;
+  color:#7A83A6}
+.pln-w{font-size:12.5px;line-height:1.5;color:#9AA3C4;margin-bottom:9px}
+.pln-t{display:flex;flex-wrap:wrap;gap:5px}
+.pln-t span{font-family:"IBM Plex Mono",monospace;font-size:10px;padding:3px 8px;
+  border-radius:2px;background:rgba(154,163,196,.13);color:#B6BEDC;white-space:nowrap}
+.pln-r.core .pln-t span{background:rgba(240,144,24,.15);color:var(--gold-lt)}
+
+/* the precedence ladder: strongest at the top */
+.adm{display:grid;gap:1px;background:var(--rule);margin-top:4px}
+.adm-r{display:grid;grid-template-columns:36px 150px 1fr;gap:14px;align-items:center;
+  background:var(--paper);padding:13px 15px;opacity:.3;
+  transition:opacity .45s,background .45s;min-width:0}
+.adm-r.on{opacity:1;background:#fff}
+.adm-n{font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--navy);
+  text-align:center;font-variant-numeric:tabular-nums}
+.adm-r.on:first-child .adm-n{color:var(--gold-deep)}
+.adm-k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;
+  color:var(--navy-deep);font-weight:500}
+.adm-w{font-size:12.5px;line-height:1.5;color:var(--slate);min-width:0}
+.adm-b{display:block;height:5px;max-width:320px;border-radius:2px;background:var(--navy);margin-top:7px;width:0;
+  transition:width .65s cubic-bezier(.4,0,.2,1)}
+
+@media(max-width:860px){
+  .adm-r{grid-template-columns:30px 1fr;gap:10px}
+  .adm-w{grid-column:1 / -1}
+  .pln-h{gap:6px}
+}

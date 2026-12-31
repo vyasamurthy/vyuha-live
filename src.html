@@ -802,6 +802,53 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   .bk-n{grid-column:1 / -1}
 }
 @media(prefers-reduced-motion:reduce){.att-s,.bk-r{opacity:1}}
+
+/* ---- v1.13.0: the intelligence plane, admissibility and precedence ---- */
+
+/* the positioning line under the hero lede */
+.hero .lede.sub{margin-top:18px;padding-top:17px;border-top:1px solid rgba(240,144,24,.3);
+  font-size:15.5px;line-height:1.62;color:var(--slate);max-width:78ch}
+@media(max-width:700px){.hero .lede.sub{font-size:14.5px}}
+
+/* the four layers, stacked as they sit */
+.pln{display:grid;gap:1px;background:var(--rule-dk);margin-top:4px}
+.pln-r{background:var(--navy-ink);padding:14px 16px 15px;opacity:.24;
+  transition:opacity .5s,background .5s;min-width:0;border-left:3px solid transparent}
+.pln-r.on{opacity:1;background:#141C44}
+.pln-r.on.core{background:#1A2250;border-left-color:var(--gold)}
+.pln-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-bottom:8px;flex-wrap:wrap}
+.pln-k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--gold-lt)}
+.pln-r.on.core .pln-k{color:var(--gold)}
+.pln-o{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;
+  color:#7A83A6}
+.pln-w{font-size:12.5px;line-height:1.5;color:#9AA3C4;margin-bottom:9px}
+.pln-t{display:flex;flex-wrap:wrap;gap:5px}
+.pln-t span{font-family:"IBM Plex Mono",monospace;font-size:10px;padding:3px 8px;
+  border-radius:2px;background:rgba(154,163,196,.13);color:#B6BEDC;white-space:nowrap}
+.pln-r.core .pln-t span{background:rgba(240,144,24,.15);color:var(--gold-lt)}
+
+/* the precedence ladder: strongest at the top */
+.adm{display:grid;gap:1px;background:var(--rule);margin-top:4px}
+.adm-r{display:grid;grid-template-columns:36px 150px 1fr;gap:14px;align-items:center;
+  background:var(--paper);padding:13px 15px;opacity:.3;
+  transition:opacity .45s,background .45s;min-width:0}
+.adm-r.on{opacity:1;background:#fff}
+.adm-n{font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--navy);
+  text-align:center;font-variant-numeric:tabular-nums}
+.adm-r.on:first-child .adm-n{color:var(--gold-deep)}
+.adm-k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;
+  color:var(--navy-deep);font-weight:500}
+.adm-w{font-size:12.5px;line-height:1.5;color:var(--slate);min-width:0}
+.adm-b{display:block;height:5px;max-width:320px;border-radius:2px;background:var(--navy);margin-top:7px;width:0;
+  transition:width .65s cubic-bezier(.4,0,.2,1)}
+
+@media(max-width:860px){
+  .adm-r{grid-template-columns:30px 1fr;gap:10px}
+  .adm-w{grid-column:1 / -1}
+  .pln-h{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -813,11 +860,12 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
       <a href="#workflow">Workflow</a>
       <a href="#problem">Where it breaks</a>
       <a href="#arc">The arc</a>
+      <a href="#plane">The plane</a>
       <a href="#chain">The chain</a>
-      <a href="#adjudication">Adjudication</a><a href="#enact">Enactment</a>
-      <a href="#energization">Energization</a><a href="#instrument">Release</a>
+      <a href="#adjudication">Adjudication</a><a href="#admit">Admissibility</a><a href="#enact">Enactment</a>
+      <a href="#energization">Energization</a>
       <a href="#fabric">Lab fabric</a>
-      <a href="#budget">Measurement</a>
+      
       <a href="#evidence">Evidence</a>
       <a href="#insights">Insights</a>
     </div>
@@ -827,9 +875,10 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 <section class="hero" id="top">
   <svg class="burst" id="burst" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
   <div class="wrap">
-    <span class="kick">&#2357;&#2381;&#2351;&#2370;&#2361; &middot; VYUHA &middot; THE STRATEGIC ARRAY</span>
+    <span class="kick">&#2357;&#2381;&#2351;&#2370;&#2361; &middot; VYUHA &middot; THE INTELLIGENCE PLANE FOR AI FACTORIES</span>
     <h1>An AI factory is decided once, in a spreadsheet, <span class="em">and never decided again.</span></h1>
     <p class="lede">Before a single GPU is bought, an enterprise has to answer which workloads, how much silicon, sited where, powered when, under whose law, and structured how. That answer takes four scarce people six to fourteen weeks, lands as a spreadsheet nobody can reproduce, and is stale within ninety days &mdash; while the capital it justifies is committed for five years.</p>
+    <p class="lede sub">Engineer the decision. Automate the factory. VYUHA is the layer above execution: it decides which workloads are admissible, whether the floor can physically carry them, whether the commitment is legal where it lands, and what it costs against what was promised elsewhere &mdash; then hands the survivors down as blueprints. It replaces no scheduler, no orchestrator and no provisioner.</p>
   </div>
 </section>
 
@@ -1037,6 +1086,26 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad dark" id="plane">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE PLANE<br>WHERE IT SITS</div>
+    <div style="width:100%">
+      <h2 class="reveal">Everything below the decision already has a tool. <span class="em">The decision does not.</span></h2>
+      <p class="reveal">Kubernetes schedules. Terraform provisions. SLURM queues. GitOps reconciles. Observability tells you what happened. Each of those owns its link truthfully, and VYUHA replaces none of them. What nothing owns is the layer above: whether a workload should be admitted at all, whether the floor can physically carry it, whether the commitment is legal where it lands, and what it costs against what was promised to somebody else.</p>
+      <p class="reveal">That is the intelligence plane. It sits between what the business intends and what the infrastructure executes, and it decides which of the things the business wants are admissible, achievable and worth doing &mdash; then hands the surviving ones down as blueprints the execution layer already knows how to apply.</p>
+
+      <div class="inst dk reveal" id="plnI">
+        <div class="inst-hd"><span>THE FOUR LAYERS &middot; WHAT EACH ONE OWNS</span><span class="st mono" id="plnSt">idle</span></div>
+        <div class="pln" id="plnRows"></div>
+        <div class="vd" id="plnVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="plnWhy">awaiting the stack</span></div>
+      </div>
+      <p class="note reveal">The execution and physical layers name the systems VYUHA emits to and reads from, not systems it contains. A capability listed in the intelligence plane is one the register holds as built; the two the register refuses are named in the boundary section rather than shown here as present.</p>
+
+      <p class="reveal">Read the stack downward and the division of labour is clear. Demand arrives as intent, which is not yet a decision. The plane turns intent into an adjudicated placement with the evidence behind it. Execution turns that into applied state. The physical layer is where the power actually goes, and the only layer that cannot be reconciled by trying again.</p>
+    </div>
+  </div>
+</section>
 <section class="pad" id="chain">
   <div class="wrap act">
     <div class="act-tag reveal">STAGES 2&ndash;5<br>THE CHAIN</div>
@@ -1106,6 +1175,30 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
   </div>
 </section>
 
+<section class="pad paper2" id="admit">
+  <div class="wrap act">
+    <div class="act-tag reveal">ADMISSIBILITY<br>AND PRECEDENCE</div>
+    <div style="width:100%">
+      <h2 class="reveal">A check that cannot be evaluated is <span class="em">not a check that passed</span>.</h2>
+      <p class="reveal">Most tooling in this space is binary. A constraint is satisfied or it is violated, and anything the system could not actually test quietly lands in the first bucket, because that is the bucket with no alarm attached to it. The result is a green board over an estate nobody has verified, and the gap only surfaces when something that was never checked turns out to matter.</p>
+      <p class="reveal">This engine has three values rather than two. PASS means the constraint was evaluated and held. VIOLATION means it was evaluated and did not. UNEVALUABLE means the inputs to decide it were not there &mdash; and it is reported as its own outcome, never folded into either of the others.</p>
+
+      <div class="inst reveal" id="admI">
+        <div class="inst-hd"><span>CONSTRAINT PRECEDENCE &middot; WHICH ARGUMENT WINS</span><span class="st mono" id="admSt">idle</span></div>
+        <div class="adm" id="admRows"></div>
+        <div class="vd" id="admVd">&mdash;</div>
+        <div class="inst-ft"><span class="mono" id="admWhy">awaiting the ladder</span></div>
+      </div>
+      <p class="note reveal">The five classes and their glosses are the engine's own. A claim is argued at exactly one class, and the comparison is made through the engine rather than by reading the numbers, because two modules number the same ladder in opposite directions and a finding moved between them would silently invert the rule.</p>
+
+      <h3 class="reveal">Where two claims sit in the same class</h3>
+      <p class="reveal">The conflict is genuine, and it escalates to a human rather than being resolved by tie-break. A platform that always returns an answer has decided something it had no basis to decide, and the operator cannot tell which answers those were. Two claims of equal standing that disagree is a real disagreement, and it is reported as one.</p>
+
+      <h3 class="reveal">An economic argument never overrides a legal one</h3>
+      <p class="reveal">That is the whole point of a ladder rather than a weighting. Weights let a sufficiently large cost saving outvote a jurisdictional constraint, which is how estates end up serving regulated data from the wrong country because the spreadsheet said it was cheaper. Here, a schedule argument never overrides physics and an economic one never overrides legality, at any magnitude. The ladder is a stated position, not a tuned parameter.</p>
+    </div>
+  </div>
+</section>
 <section class="pad" id="enact">
   <div class="wrap act">
     <div class="act-tag reveal">STAGE 5<br>ENACTMENT</div>
@@ -1799,6 +1892,8 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
           <a href="#derive">Derivation</a>
           <a href="#ladder">What it draws</a>
           <a href="#proof">Proved or bounded</a>
+          <a href="#plane">The plane</a>
+          <a href="#admit">Admissibility</a>
           <a href="#boundary">What it will not do</a><a href="#budget">Error budget</a><a href="#provenance">Provenance</a>
         <a href="#evidence">Evidence</a><a href="#insights">Insights</a>
       </div>
@@ -1806,7 +1901,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication &middot; patent pending</span>
-      <span class="r">vyuha.live &middot; site v1.12.0 &middot; engine v0.26.0</span>
+      <span class="r">vyuha.live &middot; site v1.13.0 &middot; engine v0.26.0</span>
     </div>
   </div>
 </footer>
