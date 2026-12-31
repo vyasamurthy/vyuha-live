@@ -16,7 +16,7 @@
   --slate:#5A6488; --slate-lt:#8A93B4;
   --crit:#C7382B; --crit-lt:#FF7A68; --ok:#1F6F5C; --ok-lt:#5BD1AE;
   --rule:rgba(36,48,108,.18); --rule-soft:rgba(36,48,108,.10); --rule-dk:rgba(246,247,251,.15);
-  --gut:clamp(20px,5vw,72px); --maxw:1240px;
+  --gut:clamp(20px,5vw,72px); --maxw:1440px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -57,7 +57,7 @@ h4{font-family:"IBM Plex Sans";font-size:15px;font-weight:600;margin:0 0 7px;col
   letter-spacing:.06em;color:var(--gold-deep);margin-bottom:18px;text-transform:uppercase}
 .dark .kick{color:var(--gold-lt)}
 .lede{font-size:19px;line-height:1.58;color:var(--slate);max-width:68ch;margin:22px 0 0}
-p{margin:0 0 18px;max-width:72ch}
+p{margin:0 0 18px;max-width:76ch}
 .pad{padding:clamp(54px,7vw,98px) 0}
 .pad-s{padding:clamp(34px,4vw,56px) 0}
 section{border-bottom:1px solid var(--rule)}
@@ -79,9 +79,9 @@ section{border-bottom:1px solid var(--rule)}
 .hero .wrap{position:relative;z-index:1}
 
 /* sticky act tag */
-.act{display:flex;gap:clamp(22px,4vw,56px);align-items:flex-start}
+.act{display:flex;gap:clamp(20px,2.6vw,40px);align-items:flex-start}
 .act>*{min-width:0}
-.act-tag{flex:0 0 118px;position:sticky;top:92px;font-family:"IBM Plex Mono",monospace;
+.act-tag{flex:0 0 104px;position:sticky;top:92px;font-family:"IBM Plex Mono",monospace;
   font-size:10px;letter-spacing:.09em;color:var(--gold-deep);line-height:1.8;
   border-top:2px solid var(--gold);padding-top:10px}
 .dark .act-tag{color:var(--gold-lt)}
@@ -831,7 +831,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 
 /* the precedence ladder: strongest at the top */
 .adm{display:grid;gap:1px;background:var(--rule);margin-top:4px}
-.adm-r{display:grid;grid-template-columns:36px 150px 1fr;gap:14px;align-items:center;
+.adm-r{display:grid;grid-template-columns:40px 158px minmax(190px,26ch) minmax(0,1fr);gap:16px;align-items:center;
   background:var(--paper);padding:13px 15px;opacity:.3;
   transition:opacity .45s,background .45s;min-width:0}
 .adm-r.on{opacity:1;background:#fff}
@@ -841,12 +841,13 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
 .adm-k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;
   color:var(--navy-deep);font-weight:500}
 .adm-w{font-size:12.5px;line-height:1.5;color:var(--slate);min-width:0}
-.adm-b{display:block;height:5px;max-width:320px;border-radius:2px;background:var(--navy);margin-top:7px;width:0;
+.adm-b{display:block;height:6px;border-radius:3px;background:var(--navy);width:0;
   transition:width .65s cubic-bezier(.4,0,.2,1)}
 
 @media(max-width:860px){
   .adm-r{grid-template-columns:30px 1fr;gap:10px}
   .adm-w{grid-column:1 / -1}
+  .adm-b{grid-column:1 / -1}
   .pln-h{gap:6px}
 }
 </style>
@@ -1901,7 +1902,7 @@ blockquote{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--gold);
     <div class="foot-bot">
       <span>&copy; 2026 Venture Vertex LLC</span>
       <span>VYUHA &mdash; physics-constrained placement and continuous re-adjudication &middot; patent pending</span>
-      <span class="r">vyuha.live &middot; site v1.13.0 &middot; engine v0.26.0</span>
+      <span class="r">vyuha.live &middot; site v1.14.0 &middot; engine v0.26.0</span>
     </div>
   </div>
 </footer>
@@ -3717,7 +3718,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   P.forEach(function(x){
     h+='<div class="adm-r"><span class="adm-n">'+x.n+'</span>'+
        '<span class="adm-k">'+x.cls+'</span>'+
-       '<span class="adm-w">'+x.w+'<span class="adm-b"></span></span></div>';
+       '<span class="adm-w">'+x.w+'</span>'+
+       '<span class="adm-b"></span></div>';
   });
   rows.innerHTML=h;
   var R=rows.querySelectorAll(".adm-r"),t=[],run=false;

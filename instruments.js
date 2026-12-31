@@ -1685,7 +1685,8 @@ function vis(el){if(!el)return false;var r=el.getBoundingClientRect();
   P.forEach(function(x){
     h+='<div class="adm-r"><span class="adm-n">'+x.n+'</span>'+
        '<span class="adm-k">'+x.cls+'</span>'+
-       '<span class="adm-w">'+x.w+'<span class="adm-b"></span></span></div>';
+       '<span class="adm-w">'+x.w+'</span>'+
+       '<span class="adm-b"></span></div>';
   });
   rows.innerHTML=h;
   var R=rows.querySelectorAll(".adm-r"),t=[],run=false;

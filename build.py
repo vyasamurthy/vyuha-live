@@ -8,7 +8,7 @@ before writing anything.
 import base64, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.13.0"
+VERSION = "1.14.0"
 
 src = (HERE / "src.html").read_text()
 js = (HERE / "instruments.js").read_text()
